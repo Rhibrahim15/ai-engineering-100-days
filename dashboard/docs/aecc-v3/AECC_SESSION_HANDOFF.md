@@ -11,7 +11,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Roadmap: AECC Roadmap v4.0
 - Backlog: AECC Implementation Backlog v4.0
 - Multi-user policy: AECC Multi-User Platform v1.2
-- Decisions: AECC Decision Register v3.3 (includes D-019 and D-020)
+- Decisions: AECC Decision Register v3.4 (includes D-019 through D-021)
 - Data Model: AECC Data Model v4.0 (reconcile/approve tenant-aware model during Phase 1)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
@@ -26,11 +26,11 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - The inspected GitHub main baseline has no backend, database, or durable workspace persistence.
 - The planning branch `docs/aecc-personal-workspace-v3` is 24 commits ahead of `main`, 0 behind at the latest comparison (30 Nov 2026).
 - The planning branch contains documentation only; no application code was added through those planning commits.
-- Local working tree was previously inspected: modified `dashboard/src/App.tsx`, `day01/README.md`, `day01/notes.md`, `day01/reflection.md`; untracked `dashboard/src/hooks/useWorkspaceClock.ts`.
+- Local working tree was inspected after reconciliation: modified `dashboard/src/App.tsx`, `day01/README.md`, `day01/notes.md`, `day01/reflection.md`; untracked `dashboard/src/hooks/useWorkspaceClock.ts`. The earlier Day 01 edits are superseded by the agreed fresh challenge restart; preserve them as historical/uncommitted material until safely reviewed, but do not treat them as active work.
 - The local App change integrates the clock hook. Preserve it; do not replace it with a guessed implementation.
 - Dashboard production build passed with the local clock hook integrated.
-- Day 01 Python unit tests passed 4/4.
-- Day 01 must remain in progress until progress-state/reporting flags and all required evidence are reconciled; do not mark complete based only on the four passing tests.
+- The earlier Day 01 Python tests passed 4/4, but that attempt is now superseded and must not be counted toward the fresh 100-day challenge.
+- The new 100-day challenge baseline is 0/100; do not carry forward the old `in_progress_days: 1` state. Preserve historical files and automation until a deliberate compatible reset/adaptation is planned.
 - Existing challenge directories, progress files, update script, and GitHub Actions workflow must be preserved.
 
 ## Approved product decisions
@@ -46,7 +46,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - One successful redemption permanently consumes the link.
 - Each member receives a fresh isolated workspace and independent challenge instance.
 - Shared templates and personal progress remain separate.
-- Admin access to private member content is not automatic.
+- Routine admin access to private member content is prohibited. The approved exception is break-glass emergency access for serious support/security incidents, with documented justification, narrow scope, strict automatic expiry, comprehensive audit logging, member notification, and post-incident review.
 - GitHub integration is optional per member.
 - AI Mentor access requires usage/cost controls and privacy boundaries.
 - Academy is deferred pending explicit approval.
@@ -72,8 +72,8 @@ The repository and local working tree were inspected in the prior session. Do no
 
 The GitHub planning branch is remote and ahead of main. The local working tree is not accessible through the GitHub connector. To reconcile locally, use a safe Git operation that preserves the dirty working tree; do not claim the local merge has happened until the user or a connected local execution environment verifies it.
 
-The v4 roadmap, architecture, product scope, backlog, data model, test strategy, multi-user policy, authentication/entry UX, decision register v3.3, and this handoff are the canonical planning documents. Their GitHub commits do not modify local files or merge the planning branch into main.
+The v4 roadmap, architecture, product scope, backlog, data model, test strategy, multi-user policy, authentication/entry UX, decision register v3.4, and this handoff are the canonical planning documents. Their GitHub commits do not modify local files or merge the planning branch into main.
 
 ## Next execution step
 
-Complete Phase 0 by reconciling the remote planning branch into a local implementation branch while preserving the inspected dirty working tree. After confirming the docs are present locally and the working tree is intact, close Phase 0 and begin Phase 1 with domain boundaries, data model, threat model, and architecture decision records. Do not begin feature implementation or choose a backend provider before Phase 1 decisions are accepted.
+Complete Phase 0 by reconciling the remote planning branch into a local implementation branch while preserving the inspected dirty working tree. After confirming the docs are present locally and the working tree is intact, close Phase 0 and continue Phase 1 with domain boundaries, data model, threat model, break-glass controls, and architecture decision records. Do not begin feature implementation or choose a backend provider before Phase 1 decisions are accepted.
