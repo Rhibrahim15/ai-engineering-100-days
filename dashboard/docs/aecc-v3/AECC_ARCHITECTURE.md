@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Architecture v4.1
+# AECC Personal Workspace — Architecture v4.2
 
 **Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
 **Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
@@ -98,14 +98,14 @@ This is a target organisation, not a claim about current folders. Keep the first
 Treat the following as distinct security and ownership domains:
 
 1. **Founder private workspace:** owned by the founder; never used as member seed data.
-2. **Member private workspace:** one isolated workspace per member, with server-enforced ownership.
+2. **Member private workspace:** each account receives one default isolated personal workspace. The model supports additional workspaces for an account later through explicit membership relationships; this does not imply shared/team workspaces or multi-owner collaboration.
 3. **Shared platform resources:** versioned curriculum, challenge templates, and approved resources.
 4. **Platform administration:** invitation state, account status, entitlements, aggregate usage, and operational metadata.
 5. **Audit records:** security-relevant administrative and consequential action events.
 6. **Public portfolio projection:** explicitly selected, sanitised, approved content.
 7. **Optional cohort/facilitator spaces:** not in initial pilot; require a separate product and access decision.
 
-Every private record and query must be scoped to an authenticated owner/workspace. Never trust a client-supplied owner ID as authority. Resolve the authenticated principal and authorised workspace on the trusted server boundary.
+Every private record and query must be scoped to an authenticated principal and an authorised workspace membership. Never trust a client-supplied owner ID or workspace ID as authority. Resolve the authenticated principal, membership, role, and active workspace on the trusted server boundary. Each account has one default personal workspace; additional workspaces may be added later without changing the ownership model. Multi-owner collaboration is out of scope unless separately approved.
 
 Platform Owner privileges do not grant routine access to private journals, files, research, or conversations. The approved exception is a break-glass path for serious support/security incidents: require a documented justification, least-privilege scope, automatic short expiry, comprehensive tamper-evident audit events, member notification, and post-incident review. The exact activation, approval, duration, notification, and review controls must be specified and threat-modelled in Phase 1. Break-glass access must never become standing permission or ordinary content browsing.
 
@@ -113,7 +113,7 @@ Platform Owner privileges do not grant routine access to private journals, files
 
 Expected bounded contexts include:
 - Identity and membership: Account, Membership, Role, Invitation, Verification, Session.
-- Workspace: Workspace, WorkspaceSettings, WorkspaceProvisioning.
+- Workspace: Workspace, WorkspaceMembership, WorkspaceSettings, WorkspaceProvisioning. An account has one default personal workspace at onboarding; the account-to-workspace relationship supports additional workspaces later.
 - Shared learning: CurriculumVersion, LearningPathTemplate, ChallengeTemplate, Resource.
 - Personal learning: CurriculumEnrollment, LearningProgress, PlanItem, StudySession, PracticeAttempt, Assessment, JournalEntry, Evidence.
 - Challenge: ChallengeInstance, ChallengeDay, ChallengeEvidence, VerificationState.
