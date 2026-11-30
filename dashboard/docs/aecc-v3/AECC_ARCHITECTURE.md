@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Architecture v4.3
+# AECC Personal Workspace — Architecture v4.4
 
 **Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
 **Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
@@ -108,6 +108,10 @@ Treat the following as distinct security and ownership domains:
 Every private record and query must be scoped to an authenticated principal and an authorised workspace membership. Never trust a client-supplied owner ID or workspace ID as authority. Resolve the authenticated principal, membership, role, and active workspace on the trusted server boundary. Each account has one default personal workspace; additional workspaces may be added later without changing the ownership model. Multi-owner collaboration is out of scope unless separately approved.
 
 Platform Owner privileges do not grant routine access to private journals, files, research, or conversations. The approved exception is the hybrid break-glass path for serious support/security incidents: dual-control approval by a distinct authorised administrator is the default when available; a single authorised administrator may activate only for a serious, time-critical incident when a second approver is unavailable or unsafe to wait for. Both paths require documented justification, least-privilege scope, automatic expiry, tamper-evident audit events, member notification (with narrowly justified and reviewed delay only), and post-incident review. Every single-operator activation requires independent retrospective review. Exact eligible roles, maximum duration, notification exceptions/SLA, reviewer/SLA, and audit retention remain Phase 1 decisions. Break-glass must never become standing permission or ordinary content browsing.
+
+## 5.1 Authorization and permission model
+
+The canonical Phase 1 role and permission matrix is maintained in `AECC_AUTHORIZATION_MODEL.md` v1.0. Apply deny-by-default, server-derived identity, explicit active workspace membership, resource-level permissions, and contextual checks to every request. Platform roles and workspace roles are separate scopes. The Platform Owner has no routine private-content access. Break-glass is a temporary incident-bound capability grant, not a standing role; approvers and reviewers do not receive content access merely by holding those responsibilities. AI and integration identities operate only through explicit, purpose-bound, revocable delegation.
 
 ## 6. Domain boundaries and core entities
 
