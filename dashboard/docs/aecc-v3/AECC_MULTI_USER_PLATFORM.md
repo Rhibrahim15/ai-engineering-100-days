@@ -1,4 +1,4 @@
-# AECC Multi-User Platform — Product Proposal v1.5
+# AECC Multi-User Platform — Product Proposal v1.6
 
 **Status:** Proposed expansion with invitation policy and default lifetime approved. Other platform decisions remain open.  
 **Relationship:** Extends AECC Personal Workspace v3.0. The founder's personal workspace remains private and is not the template data for members.
@@ -76,6 +76,10 @@ Initial role proposal:
 Use tenant-aware authorization on every server operation. A member must never be able to access another member's workspace by changing a URL, ID, or request payload.
 
 The founder's own personal workspace should be treated as a distinct private tenant or owner account. Administrator privileges must not imply invisible access to private member content. Any support access must be explicit, scoped, time-limited, and audited.
+
+## 4.1 Roles and permission boundaries
+
+The canonical permission matrix is `AECC_AUTHORIZATION_MODEL.md` v1.0. Initial platform operations are limited to invitations, account/membership status, shared resources, entitlements, and operational metadata. Platform Owner status does not grant routine access to private member content. Workspace access requires an explicit active WorkspaceMembership. Second approver and independent reviewer are separate capabilities, not unrestricted admin roles. An approver does not gain content access by approving; a reviewer receives incident and audit evidence, not private content by default. AI services receive only member-selected, server-authorised, purpose-bound and revocable context.
 
 ## 5. Workspace provisioning
 
