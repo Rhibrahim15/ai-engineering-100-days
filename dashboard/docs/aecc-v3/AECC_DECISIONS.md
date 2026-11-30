@@ -20,6 +20,8 @@
 | D-016 | Default invitation link expiry is seven days | Agreed | Admin may choose a custom expiry per invitation and revoke an unused link |
 | D-017 | Architecture must be tenant-aware before persistence is selected | Agreed direction | Founder workspace first; member isolation and server-side authorization designed before Phase 2 persistence implementation |
 | D-018 | Implementation follows the 13-phase roadmap v4.0 | Agreed | Phase-gated delivery; no phase marked complete without evidence and user acceptance |
+| D-019 | AECC entry flow is animated brand splash → login → authenticated workspace | Agreed | Applies to founder and future members; existing valid sessions pass through session validation without repeated login |
+| D-020 | Authentication and protected workspace routing are core foundation requirements | Agreed | Auth provider is selected in Phase 1; founder sign-in and session-aware routing are implemented in Phase 2; invitation registration remains Phase 11 |
 
 ## Decision process
 
