@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.5
+# AECC Personal Workspace — Session Handoff v4.6
 
 ## Current objective
 
@@ -11,7 +11,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Roadmap: AECC Roadmap v4.2
 - Backlog: AECC Implementation Backlog v4.3
 - Multi-user policy: AECC Multi-User Platform v1.5
-- Decisions: AECC Decision Register v3.6 (includes D-019 through D-023)
+- Decisions: AECC Decision Register v3.7 (includes D-019 through D-024)
 - Data Model: AECC Data Model v4.3 (continue Phase 1 review)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
@@ -91,7 +91,11 @@ The proposed Phase 1 permission matrix is documented in `AECC_AUTHORIZATION_MODE
 
 ## Data governance and trust-boundary status
 
-The user approved proceeding with data classification, trust boundaries, data lifecycle, and threat severity. These are documented in `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0 and referenced by the architecture, data model, authorization model, and test strategy. Initial risk ratings are qualitative inherent-risk estimates, not measured residual risk. Retention periods, deletion grace/legal holds, backup expiry, provider residency/AI terms, encryption/key management, RPO/RTO, incident SLAs, and residual-risk ownership remain open Phase 1 decisions.
+The user approved proceeding with data classification, trust boundaries, data lifecycle, and threat severity. These are documented in `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.1 and referenced by the architecture, data model, authorization model, and test strategy. Initial risk ratings are qualitative inherent-risk estimates, not measured residual risk. D-024 now approves a short, clearly disclosed account-deletion recovery grace period, followed by permanent deletion from active systems; backup copies expire under a defined lifecycle, with only authorised, narrowly scoped, documented, and reviewed legal/security holds allowed to delay deletion. The exact grace-period duration, hard-delete schedule, hold procedure, backup expiry, provider residency/AI terms, encryption/key management, RPO/RTO, incident SLAs, and residual-risk ownership remain open Phase 1 decisions.
+
+## Latest approved decision
+
+D-024 records the user's approval of the account-deletion policy described above. The policy is approved at the principle level; exact timing and operational procedures remain open and must be defined before implementation. The remote working branch has been updated; the user's local branch has not yet fetched these latest documentation commits.
 
 ## Next execution step
 
