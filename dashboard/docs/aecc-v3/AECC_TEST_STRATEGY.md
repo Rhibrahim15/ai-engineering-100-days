@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Test Strategy v2.0
+# AECC Personal Workspace — Test Strategy v2.1
 
 ## Principles
 
@@ -44,6 +44,14 @@
 - Tampering with workspace IDs or record IDs does not bypass authorization.
 - Platform admin cannot automatically read private journals, files, research, or conversations.
 - Any approved support access is scoped, time-limited, visible, and audited.
+- Break-glass request cannot expose content before approval; when a second authorised approver is available, distinct requester and approver identities are required.
+- The single-operator emergency path is available only under the documented serious/time-critical exception; it records why dual approval was unavailable and why delay was unsafe.
+- Break-glass scope cannot exceed approved member/workspace, data categories, actions, or incident purpose.
+- Break-glass access expires automatically; extension requires a new approval/activation decision; expired/revoked sessions cannot continue accessing content.
+- Member notification is sent according to policy; any delay is justified, recorded, time-limited, and followed by notification.
+- Every single-operator activation receives independent retrospective review; review outcome and remediation are recorded.
+- Audit events capture request, approval/emergency rationale, scope, activation, access/actions, expiry/revocation, notification, and review without copying unnecessary private content.
+- Tampering with or deleting audit events is prevented or detected.
 - Invitation secrets are high entropy and not stored/logged in redeemable plaintext.
 - Expired, revoked, invalid, and redeemed invitation links are rejected server-side.
 - Invitation replay and concurrent redemption produce at most one membership/workspace.
