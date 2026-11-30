@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Architecture v4.2
+# AECC Personal Workspace — Architecture v4.3
 
 **Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
 **Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
@@ -243,3 +243,35 @@ For each major decision, record:
 - Decision owner and date.
 
 The architecture should be multi-tenant aware from the beginning while delivering the founder's personal workspace first. Do not prematurely implement the entire distributed platform before the domain and workflow requirements are understood.
+
+
+## 10. Threat model and break-glass control requirements
+
+The following threats are in scope for Phase 1 design. These are requirements and test targets, not claims that controls are implemented.
+
+| Threat / abuse case | Required control | Verification evidence |
+|---|---|---|
+| Member changes workspace or record identifiers | Server derives actor identity from authenticated session and checks active membership plus resource-level permission on every operation | Cross-tenant read/write/delete/export denial tests |
+| Missing tenant predicate in a repository query | Tenant-scoped repository interfaces; fail closed when workspace context is absent; prohibit unscoped private-data queries in application paths | Repository contract tests and query review |
+| Privilege escalation through role or membership mutation | Only authorised server-side use cases may change roles/memberships; enforce separation of duties and audit consequential changes | Role matrix tests and negative API tests |
+| Session theft, fixation, or stale sessions | Secure cookie/session configuration, rotation where supported, expiry, revocation, CSRF protections where applicable, re-authentication for sensitive actions | Session lifecycle and security tests |
+| Account recovery takeover | Verified recovery channels, single-use expiring recovery tokens, rate limits, user notifications, session revocation after recovery | Recovery abuse and replay tests |
+| Invitation guessing, leakage, replay, or concurrent redemption | High-entropy secrets, hashed storage, rate limits, server-side expiry/revocation, atomic single-use redemption and idempotent provisioning | Entropy/storage inspection, replay and concurrency tests |
+| Administrator browses private member content | Operational admin interfaces expose metadata only; content access denied by default | Admin negative-access tests |
+| Break-glass abused, over-scoped, or left active | Hybrid dual-control by default; documented single-operator emergency exception; incident binding; least privilege; automatic expiry; tamper-evident audit; member notification; independent retrospective review | Approval-path, scope, expiry, audit-integrity, notification and review tests |
+| AI retrieval crosses workspace boundary | Authorize context before retrieval and again before tool/action execution; tenant-filter vector and document stores; no cross-member private retrieval/training by default | Adversarial retrieval and tool authorization tests |
+| File/object URL shared across tenants | Short-lived scoped access, server authorization before issuance, non-guessable object keys, malware/type/size validation | Cross-tenant object access and upload validation tests |
+| Secrets exposed in browser, logs, analytics, or errors | Provider secrets server-side; redaction; least-privilege tokens; rotation and revocation | Secret scanning and log-redaction tests |
+| Data loss, corruption, ransomware, or malicious import | Versioned backups, isolated backup credentials, tested restore, validated import, retention and deletion policy | Restore drills, import fuzz/negative tests |
+| Abuse, denial of service, or unexpected AI spend | Per-account/workspace rate limits, quotas, global spend caps, alerts, kill switch, abuse monitoring | Load, quota-boundary and kill-switch tests |
+| Audit log tampering or sensitive-data overcollection | Append-only/tamper-evident audit design, restricted audit access, integrity checks, data minimisation and retention policy | Tamper detection and audit access tests |
+
+### 10.1 Break-glass state machine
+
+`requested → approved → active → expired/revoked → reviewed`
+
+The emergency single-operator route is `requested → emergency-activated → active → expired/revoked → independent-review`. It must record why a second approver was unavailable and why delay was unsafe. Failed, rejected, expired-pending, and cancelled requests must also be auditable. No request may expose content before the required approval path is satisfied.
+
+### 10.2 Threat-model design work still open
+
+Phase 1 must assign severity/likelihood, identify trust boundaries and data classifications, define the role/permission matrix, specify session and recovery controls, model account/workspace lifecycle abuse, set incident response and notification SLAs, choose audit retention/integrity mechanism, define backup threat separation, and evaluate provider controls. Exact break-glass duration, role eligibility, notification exceptions, reviewer SLA, and retention must be decided before implementation.
