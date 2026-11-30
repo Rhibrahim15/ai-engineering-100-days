@@ -1,4 +1,4 @@
-# AECC Multi-User Platform — Product Proposal v1.4
+# AECC Multi-User Platform — Product Proposal v1.5
 
 **Status:** Proposed expansion with invitation policy and default lifetime approved. Other platform decisions remain open.  
 **Relationship:** Extends AECC Personal Workspace v3.0. The founder's personal workspace remains private and is not the template data for members.
@@ -157,6 +157,20 @@ Keep these areas separate:
 6. Platform administration and audit metadata.
 
 Platform administrators should see operational metadata necessary to manage access (account status, invitation history, entitlement, usage totals), not automatically browse private journals, files, conversations, or research notes. The only approved exception is the controlled break-glass process defined in Section 4; ordinary administration and support must not expose private content.
+
+## 9.1 Break-glass approval and oversight
+
+The approved approval model is hybrid:
+- Two-person control is the default: an initiating administrator requests access and a distinct authorised administrator approves it before private content is exposed, where a second approver is available.
+- A single authorised administrator may activate emergency access only when the incident is serious and time-critical and a second approver is unavailable or would cause unacceptable delay. The initiator must record why dual approval was unavailable and why immediate access was necessary.
+- The emergency path is not a convenience bypass. It must be flagged as single-operator activation and trigger mandatory independent retrospective review.
+- Both paths require a specific incident/ticket reference, purpose, affected member/workspace, requested data categories and actions, least-privilege scope, start time, automatic expiry, and auditable approval/activation events.
+- Access must be technically constrained to the approved scope and automatically revoked at expiry. Extensions require a new approval/activation decision; no standing access.
+- Member notification is required. Any delay must be exceptional, justified, recorded, limited to the minimum necessary period, and reviewed; notification must follow as soon as the risk that justified delay has passed.
+- Audit records must be tamper-evident and include requester, approver (or single-operator reason), incident reference, scope, timestamps, access/actions, expiry/revocation, notification, and review outcome. Audit logs must not unnecessarily duplicate private content.
+- A reviewer independent of the initiating administrator must examine every single-operator activation and any flagged exception. Review records findings, scope compliance, notification, remediation, and closure.
+
+The following are still Phase 1 design decisions, not yet fixed: eligible roles and approver eligibility, maximum activation duration, whether a short pending approval window is permitted, exact notification-delay criteria and SLA, reviewer assignment and review SLA, audit retention, and emergency escalation if no independent reviewer exists.
 
 ## 10. Rollout strategy
 
