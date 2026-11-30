@@ -1,64 +1,65 @@
-# AECC Personal Workspace — Architecture v3.0
+# AECC Personal Workspace — Architecture v4.0
 
-**Status:** Proposed architecture baseline; implementation not yet present.
+**Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
+**Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
+**Product direction:** founder's private workspace first; invitation-only multi-user capability follows on a tenant-aware foundation.
 
-## 1. Current-state boundary
+## 1. Verified current-state boundary
 
-The existing application is a React 19 + TypeScript + Vite 8 frontend using React Router 7. The current workspace shell and navigation exist, but most workspace destinations are placeholders/generic module pages. No workspace backend, database, or durable workspace persistence has been implemented in the inspected repository baseline. A previously prepared local clock hook was not present on GitHub main at inspection time; reconcile local working files before implementation.
+The inspected GitHub baseline uses React 19, TypeScript, Vite 8, and React Router 7. The public portfolio and workspace shell/navigation exist; most private workspace destinations are placeholders or generic module pages. The inspected baseline has no workspace backend, database, or durable workspace persistence.
 
-Do not interpret this document as proof that any proposed layer has been built.
+The previously inspected local working tree contains uncommitted dashboard and Day 01 changes plus an untracked `dashboard/src/hooks/useWorkspaceClock.ts`. The dashboard production build passed, and the Day 01 Python unit suite passed four tests. These local changes must be preserved and reconciled; they are not assumed to exist on GitHub main.
 
-## 2. Logical architecture
+Do not interpret proposed architecture below as implemented functionality.
+
+## 2. Architectural principles
+
+- Domain and application logic must not depend on React, browser storage, or a particular database.
+- Persistence and external services sit behind explicit ports/adapters.
+- Every private record has an owner/workspace boundary.
+- Authorization is enforced server-side for every remote operation; hiding UI controls is not authorization.
+- Shared templates are immutable/versioned publication inputs; member progress is separately owned.
+- Public portfolio content is an explicitly approved projection, never a direct view of private workspace tables.
+- Admin operations and audit metadata are separate from private member content.
+- AI context is explicitly selected and authorised.
+- Prefer incremental migration over wholesale rewrite.
+
+## 3. Logical architecture
 
 ```
-React UI / Routes
+Web UI / Routes
       |
-Feature modules and view models
+Feature modules + view models
       |
-Application use-cases
+Application use-cases / commands / queries
       |
-Domain model + validation + domain events
+Domain model + validation + business rules
       |
-Repository interfaces
+Ports: repositories, clock, IDs, files, AI, auth context
       |
-IndexedDB adapter (planned first persistence adapter)
+Adapters
+  |-- approved server-side persistence
+  |-- optional local/offline cache (e.g. IndexedDB)
+  |-- file/object storage
+  |-- AI providers
+  |-- GitHub and other integrations
       |
-Export / import / backup boundary
-
-AI Mentor and external integrations
-      |
-Permission-aware adapters / explicit user actions
+Trusted server boundary
+  |-- authentication and account lifecycle
+  |-- tenant-aware authorization
+  |-- invitation redemption and provisioning
+  |-- AI entitlements, quotas, and secrets
+  |-- audit, rate limits, monitoring
 ```
 
-The UI must not depend directly on IndexedDB APIs. Domain logic should be testable without a browser or storage engine.
+The exact deployment topology and provider choices remain subject to Phase 1 decisions. Do not assume a specific backend, database, auth provider, or hosting platform.
 
-## 3. Suggested code organisation
+## 4. Suggested code organisation
 
 ```
 dashboard/src/
   app/                 # app shell, router, providers
-  features/
-    live-workspace/
-    curriculum/
-    planner/
-    study-tracker/
-    practice/
-    thinking/
-    communication/
-    research/
-    projects/
-    problem-bank/
-    innovation/
-    opportunities/
-    assessments/
-    journal/
-    evidence/
-    knowledge/
-    mentor/
-    search/
-    notifications/
-    analytics/
-    settings/
+  features/            # user-facing modules
   domain/
     models/
     events/
@@ -69,8 +70,7 @@ dashboard/src/
     ports/
   infrastructure/
     persistence/
-      indexeddb/
-      migrations/
+    cache/
     integrations/
     ai/
   shared/
@@ -78,93 +78,168 @@ dashboard/src/
     hooks/
     utilities/
   tests/
+
+server/                 # location/name decided in implementation design
+  auth/
+  tenancy/
+  invitations/
+  workspaces/
+  entitlements/
+  audit/
+  ai/
+  integrations/
+  tests/
 ```
 
-This is a target structure, not a claim about current folders. Refactor incrementally; avoid a disruptive rewrite.
+This is a target organisation, not a claim about current folders. Keep the first refactor small and evidence-led.
 
-## 4. Persistence strategy
+## 5. Tenancy and data boundaries
 
-### First adapter: IndexedDB (planned)
-- Versioned database schema.
-- Explicit object stores and indexes.
-- Repository implementations behind interfaces.
-- Transaction boundaries for multi-record operations.
-- Migration functions with tests.
-- Export/import format with schema version.
-- Backup and restore validation.
-- Graceful handling of unavailable storage, quota errors, and corrupted imports.
+Treat the following as distinct security and ownership domains:
 
-Do not introduce real user data until migration and export strategy are in place. Do not use localStorage as the primary store for structured workspace records.
+1. **Founder private workspace:** owned by the founder; never used as member seed data.
+2. **Member private workspace:** one isolated workspace per member, with server-enforced ownership.
+3. **Shared platform resources:** versioned curriculum, challenge templates, and approved resources.
+4. **Platform administration:** invitation state, account status, entitlements, aggregate usage, and operational metadata.
+5. **Audit records:** security-relevant administrative and consequential action events.
+6. **Public portfolio projection:** explicitly selected, sanitised, approved content.
+7. **Optional cohort/facilitator spaces:** not in initial pilot; require a separate product and access decision.
 
-### Future adapter decision
-A remote backend may be warranted for cross-device sync, secure shared services, remote agents, or server-side integrations. Select provider and architecture only after requirements, threat model, cost, and deployment needs are documented. The Neon/PostgreSQL choice made for a separate project must not be assumed for AECC.
+Every private record and query must be scoped to an authenticated owner/workspace. Never trust a client-supplied owner ID as authority. Resolve the authenticated principal and authorised workspace on the trusted server boundary.
 
-## 5. Domain boundaries
+Platform Owner privileges do not imply invisible access to private journals, files, research, or conversations. Support access, if later required, must be explicitly authorised, narrowly scoped, time-limited, visible, and audited.
 
-Keep separate aggregates or bounded contexts for:
-- Learning curriculum and learning evidence.
-- Daily plans and actual study sessions.
-- 100-day challenge progress.
-- Projects and engineering work.
-- Research records.
-- Problem discovery and innovation pipeline.
-- Opportunities and applications.
-- Knowledge assets and files.
-- Mentor conversations and user-approved memory.
-- Notifications and reminder rules.
-- Portfolio publication selections.
+## 6. Domain boundaries and core entities
 
-Cross-module references should use stable IDs, not duplicated mutable copies of records.
+Expected bounded contexts include:
+- Identity and membership: Account, Membership, Role, Invitation, Verification, Session.
+- Workspace: Workspace, WorkspaceSettings, WorkspaceProvisioning.
+- Shared learning: CurriculumVersion, LearningPathTemplate, ChallengeTemplate, Resource.
+- Personal learning: CurriculumEnrollment, LearningProgress, PlanItem, StudySession, PracticeAttempt, Assessment, JournalEntry, Evidence.
+- Challenge: ChallengeInstance, ChallengeDay, ChallengeEvidence, VerificationState.
+- Research: ResearchQuestion, Paper, LiteratureNote, Hypothesis, Method, Dataset, Experiment, Finding, Citation.
+- Engineering: Project, RepositoryLink, Task, Milestone, IssueReference, ArchitectureDecision, Release.
+- Innovation: Problem, ValidationEvidence, InnovationStage.
+- Opportunities: Opportunity, Application, Requirement, FollowUp.
+- Knowledge: FileAsset, Note, ExternalReference.
+- AI: Conversation, Message, ContextSelection, UserMemory, AIUsage, AIEntitlement.
+- Platform operations: AuditEvent, Notification, ReminderRule, UsageAggregate.
+- Publishing: PublicationCandidate, PublicationApproval, PublishedProjection.
 
-## 6. Event model
+This list is a modelling starting point, not a final schema. Define relationships and lifecycle constraints during Phase 1.
 
-Record meaningful user actions as domain events, e.g.:
-- StudySessionStarted / Paused / Resumed / Completed
+## 7. Persistence strategy and decision gate
+
+Do not lock the system to IndexedDB-only persistence.
+
+Evaluate a coherent model for:
+- Authoritative server-side identity, membership, invitations, and authorization.
+- Authoritative private workspace records and shared template versions.
+- Optional local cache/offline capability.
+- File/object storage and lifecycle.
+- Cross-device access and sync expectations.
+- Export, deletion, backup, restore, and migration.
+- Local development and deployment operations.
+
+IndexedDB may be used as a cache/offline adapter or a limited local capability. It must not be the authority for invitation validity, account identity, member entitlements, or cross-member access control.
+
+Before selecting a provider, compare viable options using:
+- Tenant isolation and authorization primitives.
+- Authentication and account recovery.
+- Data model fit and transaction semantics.
+- Security controls, encryption, secrets, and audit.
+- Backup, restore, export, and portability.
+- Operational complexity and maintainability.
+- Free-tier limits, expected cost, and scaling risks.
+- Deployment fit and environment support.
+
+No backend, database, authentication, or hosting provider is selected by this architecture. A provider selected for another project must not be assumed.
+
+## 8. Invitation and workspace provisioning boundary
+
+Invitation links are enrolment credentials only. They are not login credentials, API tokens, or enduring membership credentials.
+
+Required server-side behaviour:
+- Generate a unique, high-entropy, single-use secret.
+- Store a secure verifier/hash rather than a redeemable plaintext secret where feasible.
+- Apply a seven-day default expiry; allow administrator-selected expiry per invitation.
+- Allow revocation of unused invitations.
+- Check expiry, revocation, and prior redemption using an authoritative server clock.
+- Atomically consume a valid invitation and provision exactly one account membership/workspace.
+- Make retries idempotent; reject replay and duplicate provisioning.
+- Rate-limit attempts and avoid account-enumeration leaks.
+- Record creation, redemption, expiry, revocation, and provisioning audit events.
+
+The browser may display invitation state but is never the enforcement authority.
+
+## 9. Shared templates versus member progress
+
+Shared curriculum and challenge templates are versioned platform resources. Each member has separate enrollment/progress records referencing a specific template version. Updating a template must not overwrite a member's history, completion evidence, or personal customisations.
+
+Every provisioned member receives a new independent challenge instance. Founder progress, private notes, projects, files, GitHub credentials, conversations, and analytics are never copied to members.
+
+## 10. Domain event model
+
+Record meaningful successful operations, for example:
 - PlanItemCreated / Updated / Completed
+- StudySessionStarted / Paused / Resumed / Completed
 - LearningEvidenceAdded
+- ChallengeDayVerified
 - ProjectStatusChanged
 - ResearchFindingRecorded
-- OpportunityDeadlineUpdated
+- InvitationCreated / Redeemed / Revoked / Expired
+- WorkspaceProvisioned
+- MemberEntitlementChanged
 - ReminderTriggered / Dismissed
 - PortfolioItemApproved / Revoked
 
-Events should be generated by successful domain operations, not inferred from page views. Analytics, recent activity, and notifications consume these events or authoritative records. Avoid premature event-sourcing complexity: persisted domain records remain the source of truth; an activity log is an auditable derived trail.
+Events are generated by successful domain operations, not inferred from page views. Persisted domain records remain the source of truth; an activity log is an auditable trail, not a premature event-sourcing mandate.
 
-## 7. AI and integration boundaries
+## 11. AI and integration boundaries
 
-- Define an AI provider interface and capability model.
-- Keep provider keys and privileged operations out of browser bundles.
-- Explicitly select context for each Mentor request.
-- Separate retrieval from generation.
-- Preserve source references and provenance.
+- Keep provider credentials and privileged operations server-side.
+- Explicitly select and authorise context for each AI request.
+- Enforce tenant scope during retrieval, not merely after generation.
+- Separate retrieval from generation and preserve source provenance.
 - Treat model output as untrusted suggestions.
-- Require user confirmation for writes, publishing, external messages, destructive actions, and tool execution.
-- Add audit records for consequential tool actions.
-- Voice, browser/computer operation, scheduled agents, and external integrations are later capabilities, not Phase 1 dependencies.
+- Require confirmation for writes, publishing, external messages, destructive actions, and consequential tool execution.
+- Keep conversation history separate from user-approved long-term memory.
+- Apply per-member rate/usage limits and platform spending caps.
+- Provide a platform emergency disable control.
+- Disclose what context is transmitted to each AI provider.
+- Do not use private member records for cross-member retrieval or training by default.
 
-## 8. Public portfolio boundary
+## 12. GitHub integration boundary
 
-The public portfolio reads a curated publication projection, not private workspace stores. Publishing requires preview and approval. Revocation must remove the item from the publication projection. Never expose private notes, file contents, reminders, conversations, or personal analytics through portfolio APIs or static builds.
+GitHub connection is optional and belongs to an individual member. Prefer OAuth or GitHub App installation with minimum permissions. Read-only access is the default where possible. Store credentials securely on the trusted server side, support revocation/disconnection, and require explicit confirmation for write operations. One member's credentials and repository access must never be visible to another.
 
-## 9. Security and resilience
+## 13. Public portfolio boundary
 
+The public portfolio consumes only an approved, sanitised publication projection. Publishing requires preview and explicit approval. Revocation removes an item from the public projection. Private workspace records, notes, files, reminders, conversations, and personal analytics are never public by default.
+
+## 14. Security, privacy, and resilience
+
+- Server-side authorization on every member-scoped read and write.
 - Validate imported data and external responses.
-- Escape rendered user content.
-- Avoid unsafe HTML rendering.
+- Escape rendered user content; avoid unsafe HTML rendering.
 - No secrets in source control or client bundles.
-- Minimise AI context transmission.
-- Provide explicit data export and deletion workflows.
-- Test migration rollback/recovery strategy.
-- Document local-device privacy limitations; local-first is not equivalent to encrypted-at-rest protection against a compromised device.
+- Rate-limit authentication, invitation redemption, and expensive AI operations.
+- Minimise AI context transmission and retain only necessary operational metadata.
+- Define retention, deletion, export, backup, restore, and incident-response procedures.
+- Test migration rollback/recovery and cross-tenant isolation.
+- Document local-device privacy limitations; local-first is not equivalent to protection on a compromised device.
+- Make consequential administrator/support access visible and auditable.
 
-## 10. Architecture decision gates
+## 15. Architecture decision record requirements
 
-Before implementation of each major layer, record:
-- Problem being solved.
+For each major decision, record:
+- Problem and constraints.
 - Options considered.
-- Chosen approach and rationale.
+- Chosen approach and rationale, or explicit deferral.
 - Security/privacy implications.
+- Cost and operational implications.
 - Migration and rollback plan.
 - Tests and acceptance criteria.
+- Decision owner and date.
 
-Architecture is deliberately conservative: deliver a reliable personal workspace before introducing distributed systems or autonomous agents.
+The architecture should be multi-tenant aware from the beginning while delivering the founder's personal workspace first. Do not prematurely implement the entire distributed platform before the domain and workflow requirements are understood.
