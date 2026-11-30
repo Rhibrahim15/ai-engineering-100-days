@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.1
+# AECC Implementation Backlog v4.2
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -17,7 +17,7 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 ## Phase 1 — Architecture, tenancy, and security decisions (P0)
 
 - [ ] Define founder workspace, member workspace, shared-template, admin, audit, and public-publication boundaries.
-- [ ] Define account, membership, workspace, role, and tenant ownership semantics.
+- [ ] Define account, membership, workspace, role, and tenant ownership semantics, including one default personal workspace per account and a relationship model that can support additional workspaces later.
 - [ ] Define server-side authorization rules and tenant-scoped repository contracts.
 - [ ] Define shared curriculum/challenge template versioning and separate member progress.
 - [ ] Define domain entities, stable IDs, timestamps, status vocabulary, provenance, and relationships.
