@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.3
+# AECC Personal Workspace — Session Handoff v4.4
 
 ## Current objective
 
@@ -12,10 +12,11 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Backlog: AECC Implementation Backlog v4.3
 - Multi-user policy: AECC Multi-User Platform v1.5
 - Decisions: AECC Decision Register v3.6 (includes D-019 through D-023)
-- Data Model: AECC Data Model v4.1 (continue Phase 1 review)
+- Data Model: AECC Data Model v4.2 (continue Phase 1 review)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
-- Test strategy: AECC Test Strategy v2.1 (extend with implementation-specific auth/session tests as needed)
+- Test strategy: AECC Test Strategy v2.2
+- Authorization model: AECC Authorization and Permission Model v1.0 (extend with implementation-specific auth/session tests as needed)
 
 ## Verified current-state facts
 
@@ -82,6 +83,10 @@ The v4.2 roadmap, architecture, product scope, backlog, data model v4.1, test st
 D-023 records the user's approval of the hybrid break-glass model. The architecture and test strategy now describe the default dual-control path and constrained single-operator emergency exception. Exact eligible roles, maximum duration, notification-delay criteria/SLA, reviewer assignment/SLA, and audit retention remain open Phase 1 design items.
 
 D-021 approves break-glass emergency administrator access under strict controls. D-022 approves one default personal workspace per account with a relationship model that can support additional workspaces later. Exact workspace-creation, membership, and role constraints remain part of Phase 1 design.
+
+## Authorization model status
+
+The proposed Phase 1 permission matrix is documented in `AECC_AUTHORIZATION_MODEL.md` v1.0. It separates platform roles, workspace membership, break-glass requester/approver/reviewer capabilities, and delegated AI/service identities. The matrix is a security-design baseline, not an implementation claim. Remaining decisions include exact role eligibility, step-up authentication, break-glass duration, notification/review SLAs, audit retention, and emergency escalation. The user has agreed to proceed with this design work; no specific permission exceptions beyond previously approved decisions should be treated as separately approved without confirmation.
 
 ## Next execution step
 
