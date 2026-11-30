@@ -1,4 +1,4 @@
-# AECC Personal Workspace Roadmap v4.0
+# AECC Personal Workspace Roadmap v4.1
 
 **Priority:** complete and accept the founder's private Personal Workspace before beginning Academy development.  
 **Delivery model:** phase-gated, evidence-based implementation.  
