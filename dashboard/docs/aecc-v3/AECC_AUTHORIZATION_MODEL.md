@@ -1,4 +1,4 @@
-# AECC Authorization and Permission Model v1.0
+# AECC Authorization and Permission Model v1.1
 
 **Status:** Phase 1 security design proposal. This document defines the proposed authorization baseline; it is not an implementation claim. Role eligibility, provider-specific enforcement, and remaining break-glass parameters require Phase 1 closure.
 
@@ -110,6 +110,10 @@ Still open for Phase 1: eligible requester/approver roles, maximum activation du
 | Delegated context | Member-selected records temporarily sent to AI or tools | Only the named service and purpose during the grant; minimise retention |
 
 Data classification does not replace record-level authorization. A public-looking URL or unguessable file key is not a permission.
+
+## Data classification and trust-boundary reference
+
+Use `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0 as the canonical definition of C0–C6 data classes, classification inheritance, trust boundaries TB-1 through TB-8, lifecycle controls, and preliminary threat prioritisation. Authorization checks must be applied before every boundary crossing. A delegated AI context retains the highest classification of its source data; a service transfer is not a publication or classification downgrade.
 
 ## 8. Required negative tests
 
