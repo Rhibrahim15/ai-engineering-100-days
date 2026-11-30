@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.5
+# AECC Implementation Backlog v4.6
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -35,7 +35,9 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Define trust boundaries, data classification, severity/likelihood ratings, permission matrix, incident response, and security verification evidence.
 - [ ] Finalise per-class retention, archival, deletion, legal hold, backup expiry, and deletion propagation requirements.
 - [ ] Define provider data residency, AI retention/training/subprocessor requirements, and cross-boundary transfer review.
-- [ ] Define export protection, temporary artifact expiry, backup RPO/RTO, restore frequency, and named residual-risk acceptance authority.
+- [ ] Implement D-026 export: account/workspace-scoped JSON and applicable CSV, originals and saved artifacts, AI conversation history and relevant settings, manifest/checksums, explicit exclusions, step-up verification, encrypted asynchronous archive, single-use 24-hour download, revocation, and metadata-only audit.
+- [ ] Validate legal data-portability obligations and selected-provider export limitations before release.
+- [ ] Define backup RPO/RTO, restore frequency, and named residual-risk acceptance authority.
 - [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
 - [ ] Record Architecture Decision Records; do not assume another project's provider choice.
 
