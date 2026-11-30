@@ -1,11 +1,11 @@
-# AECC Personal Workspace — Decision Register v3.2
+# AECC Personal Workspace — Decision Register v3.3
 
 | ID | Decision | Status | Notes |
 |---|---|---|---|
 | D-001 | Complete private personal workspace before Academy development | Agreed | Academy is deferred until workspace acceptance and a separate go-ahead |
 | D-002 | Preserve existing public portfolio | Agreed | Do not replace or expose private workspace records |
 | D-003 | Preserve 100-day challenge automation | Agreed | Maintain compatibility with current progress script/workflow |
-| D-004 | No backend/database/persistent workspace storage currently implemented | Current-state fact | Verify repository/local tree before coding; do not imply otherwise |
+| D-004 | No backend/database/persistent workspace storage currently implemented | Current-state fact | Applies to inspected GitHub baseline; local working tree has separate uncommitted work |
 | D-005 | IndexedDB is a possible local persistence/cache layer | Under review | Do not lock Phase 1 to IndexedDB-only; evaluate personal and multi-user architecture together |
 | D-006 | Local-first workspace architecture | Under review | Multi-user access requires trusted server-side identity, tenancy, and authorization |
 | D-007 | Hybrid, context-aware AI Mentor | Agreed direction | Must support learning, practice, engineering, research, communication, and teaching |
@@ -18,6 +18,9 @@
 | D-014 | Invitation links are unique, single-use, and expiring | Agreed | Admin can set custom expiry and revoke unused links; redeemed links cannot be reused |
 | D-015 | Invitation links are enrolment credentials, not login/API credentials | Agreed | Members authenticate through their own account after registration |
 | D-016 | Default invitation link expiry is seven days | Agreed | Admin may choose a custom expiry per invitation and revoke an unused link |
+| D-017 | Architecture must be tenant-aware before persistence is selected | Agreed direction | Founder workspace first; member isolation and server-side authorization designed before Phase 2 persistence implementation |
+| D-018 | Implementation follows the 13-phase roadmap v4.0 | Agreed | Phase-gated delivery; no phase marked complete without evidence and user acceptance |
 
 ## Decision process
+
 New architectural or product decisions must record context, options, consequences, and migration impact. Proposed decisions remain proposals until explicitly approved. This register should be updated when the user confirms or changes a decision.
