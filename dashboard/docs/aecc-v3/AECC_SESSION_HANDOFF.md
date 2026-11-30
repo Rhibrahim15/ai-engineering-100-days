@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v5.0
+# AECC Personal Workspace — Session Handoff v5.1
 
 ## Current objective
 
@@ -112,3 +112,14 @@ A preliminary free/no-cost-first provider evaluation is recorded in `AECC_PROVID
 ## Next execution step
 
 Continue Phase 1 by finalising entity relationships, authorization rules, threat model, break-glass activation and oversight controls, and provider evaluation using `AECC_PROVIDER_EVALUATION.md`, applying D-027 free/no-cost-first selection and cost controls. Next, create a weighted comparison and propose disposable proof-of-fit tests; obtain explicit approval before provisioning any provider resources. Do not begin feature implementation or select a backend/auth provider before the Phase 1 decision gate is satisfied.
+
+
+## Provider scorecard and proof-of-fit status
+
+A weighted, provisional comparison is recorded in `AECC_PROVIDER_SCORECARD_AND_POF.md` v0.1. Current desk-research scores: Candidate A (Cloudflare Pages + Workers + Neon PostgreSQL + Better Auth) 77/100; Candidate B (Cloudflare Pages + Supabase Free) 73/100; Candidate C (Cloudflare Pages + Workers + D1) 65/100. These are transparent engineering judgments, not measured benchmarks or security approvals. Candidate A is recommended as the first proof-of-fit target only; no provider is selected.
+
+The document defines mandatory pass/fail gates and ten disposable proof-of-fit tests covering billing boundaries, runtime/database compatibility, authentication, invitation redemption, tenant isolation, backup/restore, export/deletion, file access, quota exhaustion, and operational recovery. Tests must use synthetic data only. No hosted test resource is authorised yet; obtain explicit approval for the exact disposable resources and account requirements before provisioning. No payment method, paid service, production domain, or production data may be introduced under the current approval.
+
+## Next execution step
+
+Review the weighted criteria and scores, then decide whether to approve the narrowly scoped Candidate A disposable proof-of-fit. If approved, specify only the minimum test resources and use synthetic data. If Candidate A fails a mandatory gate, test the same requirements against Candidate B or C rather than relaxing security, backup, privacy, or cost controls. Feature implementation and provider selection remain blocked until the Phase 1 decision gate is satisfied.
