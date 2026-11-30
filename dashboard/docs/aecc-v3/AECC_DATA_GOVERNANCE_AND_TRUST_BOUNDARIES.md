@@ -1,4 +1,4 @@
-# AECC Data Governance and Trust Boundaries v1.0
+# AECC Data Governance and Trust Boundaries v1.1
 
 **Status:** Phase 1 security-design baseline. These are target requirements, not claims of implemented controls. Classification labels, lifecycle rules, and preliminary threat ratings must be reviewed before implementation and revisited as the platform evolves.
 
@@ -68,7 +68,7 @@ Boundary rules:
 | Backup / recovery | Encrypt backups, isolate credentials, restrict restore authority, test restore and tenant boundaries; define RPO/RTO before launch | Restore rehearsal, integrity checks, recovery runbook |
 | Disposal | Revoke credentials, expire temporary grants, remove temporary files and keys safely | Revocation/deletion logs and periodic review |
 
-Deletion is not complete merely because a UI row disappears. The system must account for copies in search/vector indexes, object storage, caches, exports, AI-provider retention where contractually controllable, and backups. Exact retention periods, legal holds, backup expiry, and RPO/RTO remain open Phase 1 decisions.
+Deletion is not complete merely because a UI row disappears. The system must account for copies in search/vector indexes, object storage, caches, exports, AI-provider retention where contractually controllable, and backups. **Approved account-deletion policy (D-024):** member-initiated account deletion enters a short, clearly disclosed recovery grace period. After that period, the account and its private data are permanently deleted from active systems. Backup copies expire under a defined backup lifecycle rather than being represented as immediately erased. A legal or serious security hold may delay deletion only when authorised, narrowly scoped, documented, and reviewed. The exact grace-period duration, hard-delete execution schedule, backup expiry, and hold procedure remain open Phase 1 design items.
 
 ## 5. Threat severity and prioritisation method
 
@@ -110,7 +110,7 @@ Threat owners and risk acceptance authority must be assigned before launch. A Cr
 ## 7. Open Phase 1 decisions
 
 - Per-class retention periods and archival triggers.
-- Deletion grace period, hard-delete schedule, legal hold process, and backup expiry.
+- Exact account-deletion grace-period duration, hard-delete execution schedule, legal/security hold process, and backup expiry.
 - Export format, export confirmation and download-link lifetime.
 - Data residency and acceptable provider jurisdictions.
 - AI provider retention/training requirements and acceptable subprocessors.
