@@ -19,12 +19,12 @@
 
 **Goal:** safely establish the implementation baseline using the inspections already completed.
 
-- Preserve the known local uncommitted dashboard changes, Day 01 edits, and untracked `useWorkspaceClock.ts`.
+- Preserve the known local uncommitted dashboard changes and untracked `useWorkspaceClock.ts`; earlier Day 01 edits are superseded by the fresh challenge restart and are not active completion work.
 - Preserve the public portfolio and existing 100-day challenge automation.
 - Bring the AECC planning documents into the implementation working branch without overwriting local work.
 - Reconcile differences between local files and GitHub main.
 - Update the roadmap, architecture, product scope, backlog, and handoff to this approved sequence.
-- Record the current build/test evidence and outstanding Day 01 verification state.
+- Record current dashboard build evidence; define a fresh 100-day challenge baseline without carrying forward the superseded Day 01 progress.
 - Confirm branch strategy and a safe backup/recovery route before any local branch operation.
 
 **Exit gate:** local changes are preserved and accounted for; planning baseline is consistent; the implementation branch contains the agreed docs; no destructive operation or accidental portfolio/automation change occurred.
@@ -40,7 +40,8 @@
 - Evaluate local persistence, remote persistence, offline/cache needs, authentication, hosting, and deployment as one coherent design.
 - Evaluate backend/database/auth providers against security, operational burden, cost, portability, backups, and recovery.
 - Define invitation, account lifecycle, workspace provisioning, and account recovery requirements.
-- Define data export, deletion, retention, support access, audit, and incident-response requirements.
+- Define data export, deletion, retention, and incident-response requirements.
+- Specify the approved break-glass administrator access process, including incident threshold, justification, scope, expiry, audit, member notification, and post-incident review.
 - Define AI context boundaries, provider-secret handling, quotas, and spending controls.
 - Record approved architecture decisions and rejected alternatives. Do not assume Neon/PostgreSQL or any other provider.
 
