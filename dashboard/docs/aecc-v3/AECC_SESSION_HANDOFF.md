@@ -1,40 +1,78 @@
-# AECC Personal Workspace — Session Handoff
+# AECC Personal Workspace — Session Handoff v4.0
 
 ## Current objective
-Finish the complete private AECC personal workspace before beginning any Academy implementation.
 
-## Planning baseline
-- Product Specification: AECC Product v3.0
-- Architecture: AECC Architecture v3.0
-- Roadmap: AECC Roadmap v3.0
-- Backlog: AECC Backlog v3.0
-- Data Model: AECC Data Model v3.0
+Complete the founder's private AECC Personal Workspace, then run an invitation-only multi-user pilot on the tenant-aware architecture. Academy remains deferred until Personal Workspace acceptance and separate explicit approval.
+
+## Canonical planning documents
+
+- Product Specification: AECC Product v4.0
+- Architecture: AECC Architecture v4.0
+- Roadmap: AECC Roadmap v4.0
+- Backlog: AECC Implementation Backlog v4.0
+- Multi-user policy: AECC Multi-User Platform v1.2
+- Decisions: AECC Decision Register v3.2 (update when new decisions are approved)
+- Data Model: AECC Data Model v3.0 (must be reconciled with tenant-aware architecture during Phase 1)
 - AI Mentor contract: AECC AI Mentor v1.0
-- Decisions: AECC Decisions v3.0
-- Test strategy: AECC Test Strategy v1.0
+- Test strategy: AECC Test Strategy v1.0 (must be extended for tenancy/invitation tests)
 
-## Important current-state facts
-- Existing app uses React 19, TypeScript, Vite 8, and React Router 7.
+## Verified current-state facts
+
+- Repository: `Rhibrahim15/ai-engineering-100-days`.
+- Existing application stack: React 19, TypeScript 7, Vite 8, React Router 7.
 - Public portfolio and workspace shell/navigation exist.
 - Most private workspace routes are placeholders or generic module pages.
-- No backend, database, or durable workspace persistence is implemented in the inspected GitHub main baseline.
-- IndexedDB is planned, not implemented.
-- A local clock hook prepared in an earlier session was not present on GitHub main at inspection time; reconcile local files before replacing or merging anything.
-- Existing 100-day challenge directories, progress files, script, and GitHub Actions workflow must be preserved.
-- Existing challenge automation supports a narrower status vocabulary than the proposed workspace. Do not change its contract casually.
-- The user's local working tree may differ from GitHub main. Inspect before any destructive operation.
+- The inspected GitHub main baseline has no backend, database, or durable workspace persistence.
+- The planning branch `docs/aecc-personal-workspace-v3` is 14 commits ahead of `main`, 0 behind at the last comparison.
+- The planning branch contains documentation only; no application code was added through those planning commits.
+- Local working tree was previously inspected: modified `dashboard/src/App.tsx`, `day01/README.md`, `day01/notes.md`, `day01/reflection.md`; untracked `dashboard/src/hooks/useWorkspaceClock.ts`.
+- The local App change integrates the clock hook. Preserve it; do not replace it with a guessed implementation.
+- Dashboard production build passed with the local clock hook integrated.
+- Day 01 Python unit tests passed 4/4.
+- Day 01 must remain in progress until progress-state/reporting flags and all required evidence are reconciled; do not mark complete based only on the four passing tests.
+- Existing challenge directories, progress files, update script, and GitHub Actions workflow must be preserved.
+
+## Approved product decisions
+
+- Complete founder's private workspace first.
+- Preserve public portfolio and existing 100-day automation.
+- Design for multi-tenancy before finalising persistence.
+- IndexedDB may be an offline/cache adapter; it is not the authority for identity, invitation, entitlement, or access control.
+- Do not assume a backend/database provider from another project.
+- Initial membership is invitation-only; no public self-registration.
+- Invitation links are unique, single-use, expiring enrolment credentials, not login/API credentials.
+- Default invitation expiry is seven days; administrator can customise expiry and revoke unused links.
+- One successful redemption permanently consumes the link.
+- Each member receives a fresh isolated workspace and independent challenge instance.
+- Shared templates and personal progress remain separate.
+- Admin access to private member content is not automatic.
+- GitHub integration is optional per member.
+- AI Mentor access requires usage/cost controls and privacy boundaries.
+- Academy is deferred pending explicit approval.
 
 ## Working rules
-1. Read the relevant source and current files before editing.
-2. Never overwrite user changes without inspecting and reconciling them.
-3. Work on a feature branch; do not force-push or rewrite history.
-4. Implement one phase and one coherent workflow at a time.
-5. Run the relevant build, lint, unit, and integration tests; report exact results.
-6. Do not mark a module complete because its route or UI exists.
-7. Do not invent activity, progress, reminders, analytics, or test results.
-8. Keep private workspace data separate from the public portfolio.
-9. Academy remains deferred until explicit user approval.
-10. Prefer complete, reviewable file changes and explain exactly what changed.
 
-## Next engineering step
-Review and approve the v3 planning baseline, then reconcile the local working tree with GitHub. Only after that begin Phase 1 domain types, repository interfaces, and persistence design. Do not start by adding a backend or choosing a hosted database.
+1. Do not repeat inspections already completed unless new changes make them necessary.
+2. Read the exact current file before editing it.
+3. Preserve uncommitted work; never reset, clean, force-push, or discard local changes.
+4. Work on a feature branch; no destructive branch operation without a preservation plan.
+5. Implement one coherent workflow at a time.
+6. Run relevant build, lint, unit, integration, and end-to-end tests; report exact results.
+7. Do not mark a module complete because its route or UI exists.
+8. Do not invent activity, progress, reminders, analytics, or test results.
+9. Keep private workspace data separate from the public portfolio.
+10. Keep the existing 100-day automation contract compatible.
+11. Academy remains deferred until explicit user approval.
+12. Prefer complete, reviewable file changes and explain exactly what changed.
+
+## Phase 0 status and remaining action
+
+The repository and local working tree were inspected in the prior session. Do not ask the user to repeat those commands. The known local modifications and test results above are the preservation baseline.
+
+The GitHub planning branch is remote and ahead of main. The local working tree is not accessible through the GitHub connector. To reconcile locally, use a safe Git operation that preserves the dirty working tree; do not claim the local merge has happened until the user or a connected local execution environment verifies it.
+
+The v4 roadmap, architecture, product scope, backlog, and this handoff are the canonical planning updates. Their GitHub commits do not modify local files or merge the planning branch into main.
+
+## Next execution step
+
+Complete Phase 0 by reconciling the remote planning branch into a local implementation branch while preserving the inspected dirty working tree. After confirming the docs are present locally and the working tree is intact, close Phase 0 and begin Phase 1 with domain boundaries, data model, threat model, and architecture decision records. Do not begin feature implementation or choose a backend provider before Phase 1 decisions are accepted.
