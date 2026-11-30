@@ -1,49 +1,75 @@
-# AECC Personal Workspace Backlog v3.0
+# AECC Implementation Backlog v4.0
 
-This is an initial, dependency-ordered backlog. Items are proposed work, not completed work. Priority: P0 = prerequisite, P1 = core, P2 = later enhancement.
+This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
+Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
 
-## P0 — Governance and safety
-- [ ] Reconcile local working tree with GitHub main; inventory uncommitted files.
-- [ ] Record protected files and existing 100-day automation contract.
-- [ ] Approve product specification and module boundaries.
-- [ ] Define stable ID, timestamp, status, and provenance conventions.
-- [ ] Define data classification and public publication boundary.
-- [ ] Define test gates and evidence required for completion.
+## Phase 0 — Repository preservation and baseline reconciliation (P0)
 
-## P0 — Domain and persistence foundation
+- [ ] Preserve local uncommitted dashboard changes, Day 01 edits, and untracked clock hook.
+- [ ] Preserve public portfolio and 100-day challenge directories, progress schema, script, and GitHub Actions workflow.
+- [ ] Reconcile planning branch documents with the local implementation branch without overwriting work.
+- [ ] Record verified current branch/base and local-vs-remote differences.
+- [ ] Record current evidence: dashboard production build passed; Day 01 unit tests passed 4/4.
+- [ ] Reconcile Day 01 progress-state/reporting flags; do not mark Day 01 complete until all required evidence and human verification are satisfied.
+- [ ] Update roadmap, architecture, product, backlog, decisions, and session handoff consistently.
+- [ ] Establish a repeatable test and acceptance process.
+
+## Phase 1 — Architecture, tenancy, and security decisions (P0)
+
+- [ ] Define founder workspace, member workspace, shared-template, admin, audit, and public-publication boundaries.
+- [ ] Define account, membership, workspace, role, and tenant ownership semantics.
+- [ ] Define server-side authorization rules and tenant-scoped repository contracts.
+- [ ] Define shared curriculum/challenge template versioning and separate member progress.
+- [ ] Define domain entities, stable IDs, timestamps, status vocabulary, provenance, and relationships.
+- [ ] Define repository ports and application service contracts independent of storage.
+- [ ] Evaluate persistence topology for authoritative server data and optional offline/cache support.
+- [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
+- [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
+- [ ] Define export, deletion, retention, support-access, audit, and incident-response requirements.
+- [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
+- [ ] Record Architecture Decision Records; do not assume another project's provider choice.
+
+## Phase 2 — Core application and data foundation (P0)
+
+- [ ] Incrementally modularise app shell and routing.
 - [ ] Define domain types and validation schemas.
-- [ ] Define repository interfaces and application use-cases.
-- [ ] Define IndexedDB schema, indexes, versioning, and migrations.
-- [ ] Implement migration tests and transaction handling.
-- [ ] Implement export/import format and validation.
-- [ ] Implement backup/restore and recovery tests.
-- [ ] Implement device-local clock and timezone behaviour.
-- [ ] Implement settings persistence.
-- [ ] Implement activity-event recording.
+- [ ] Define repository interfaces and application use cases.
+- [ ] Implement approved persistence adapter(s), versioned schemas, and migrations.
+- [ ] Implement transaction boundaries and migration/recovery tests.
+- [ ] Add optional local/offline cache only behind an adapter.
+- [ ] Implement settings and device-local clock/timezone behaviour.
+- [ ] Implement domain activity events and audit-relevant event handling.
+- [ ] Implement validated export/import, backup, restore, and recovery.
+- [ ] Add unit, integration, migration, and data-integrity tests.
 
-## P1 — Live Workspace
+## Phase 3 — Live Workspace (P1)
+
 - [ ] Replace static overview data with real repository queries.
 - [ ] Implement daily plan CRUD and completion.
 - [ ] Implement study-session lifecycle and timer.
 - [ ] Build activity timeline from real events.
 - [ ] Add real quick actions.
+- [ ] Add real project, research, and opportunity summaries.
 - [ ] Add deadline and reminder rules.
-- [ ] Add notification centre and read/snooze/dismiss.
+- [ ] Add notification centre with read/snooze/dismiss.
 - [ ] Add daily summary derived from actual records.
-- [ ] Add empty/loading/error states.
+- [ ] Add honest empty/loading/error/success states.
 
-## P1 — Learning
+## Phase 4 — Learning operations (P1)
+
 - [ ] Curriculum taxonomy and seven-pillar explorer.
-- [ ] Learning paths, topics, objectives, and prerequisites.
-- [ ] Study tracker history and filters.
-- [ ] Practice exercises, attempts, and feedback.
+- [ ] Learning paths, topics, objectives, resources, and prerequisites.
+- [ ] Daily planner and study tracker history/filters.
+- [ ] Practice exercises, attempts, tests, and feedback.
 - [ ] Assessments, rubrics, and review records.
 - [ ] Learning journal.
 - [ ] Evidence records and GitHub references.
 - [ ] Challenge progress adapter preserving current automation schema.
-- [ ] Separate curriculum, challenge, and project progress views.
+- [ ] Separate curriculum, challenge, and project progress.
+- [ ] Verify Day 01 completion state only when all required evidence is present.
 
-## P1 — Thinking, communication, teaching
+## Phase 5 — Thinking, communication, and teaching (P1)
+
 - [ ] Eight-stage Thinking Lab records.
 - [ ] Technical writing and English practice records.
 - [ ] Presentation and speaking practice.
@@ -52,28 +78,30 @@ This is an initial, dependency-ordered backlog. Items are proposed work, not com
 - [ ] Assignment and rubric builder.
 - [ ] Teaching activity and learner feedback records.
 
-## P1 — Research and projects
+## Phase 6 — Research and engineering management (P1)
+
 - [ ] Research question and paper library.
 - [ ] Literature notes with source attribution.
 - [ ] Hypothesis, method, experiment, and finding records.
 - [ ] Dataset and benchmark registry.
-- [ ] Project brief and repository links.
+- [ ] Project briefs and repository links.
 - [ ] Tasks, milestones, issues, and architecture decisions.
 - [ ] Project evidence and release records.
 
-## P1 — Innovation and opportunities
-- [ ] Problem bank with source and validation state.
+## Phase 7 — Innovation and opportunities (P1)
+
+- [ ] Problem bank with source, context, and validation state.
 - [ ] Innovation pipeline and stage-transition criteria.
 - [ ] Opportunity records and source URLs.
 - [ ] Eligibility and deadline tracking.
 - [ ] Application documents checklist.
 - [ ] Follow-up reminders and application history.
 
-## P1 — AI Mentor
+## Phase 8 — AI Mentor (P1)
+
 - [ ] Define provider-neutral Mentor request/response contracts.
 - [ ] Define conversation and message records.
-- [ ] Build explicit context picker.
-- [ ] Add retrieval over approved workspace records.
+- [ ] Build explicit context picker and tenant-aware retrieval.
 - [ ] Add learning and practice workflows.
 - [ ] Add code and project assistance workflow.
 - [ ] Add research and dataset assistance workflow.
@@ -81,26 +109,56 @@ This is an initial, dependency-ordered backlog. Items are proposed work, not com
 - [ ] Add source/provenance and uncertainty presentation.
 - [ ] Require confirmation for record writes and external actions.
 - [ ] Separate conversation history from user-approved memory.
-- [ ] Add provider settings and privacy disclosure.
+- [ ] Add secure provider settings and privacy disclosure.
+- [ ] Add member quotas, platform spending caps, and emergency disable before multi-user AI access.
 
-## P2 — Intelligence and integrations
-- [ ] Universal search and indexing strategy.
+## Phase 9 — Intelligence and productivity (P2)
+
+- [ ] Universal search and permission-aware indexing.
 - [ ] Transparent analytics and metric definitions.
 - [ ] AI-generated recommendations, clearly labelled.
 - [ ] Knowledge library and file-aware context.
+- [ ] Saved views and cross-module summaries.
+- [ ] Configurable notifications and reminders.
+
+## Phase 10 — Advanced tools and integrations (P2)
+
 - [ ] File generation and export formats.
 - [ ] Voice interface.
 - [ ] Narrow-scope agents and tool permissions.
 - [ ] Scheduled workflows and external integrations.
 - [ ] Browser/computer operations with approval and audit.
 
-## P0 before release
-- [ ] End-to-end tests for critical journeys.
-- [ ] Accessibility and responsive review.
+## Phase 11 — Invitation-only multi-user pilot (P0 for member launch)
+
+- [ ] Account registration only through valid invitation.
+- [ ] Secure sign-in, verification, and account recovery.
+- [ ] Invitation generation with unique high-entropy one-time secret.
+- [ ] Seven-day default expiry and administrator-customisable expiry.
+- [ ] Revocation of unused invitations.
+- [ ] Server-side expiry, replay, and redemption enforcement.
+- [ ] Atomic, idempotent invitation redemption and workspace provisioning.
+- [ ] Fresh isolated workspace and independent 100-day challenge per member.
+- [ ] Shared versioned templates separated from member progress.
+- [ ] Platform admin console for operational metadata and invitations.
+- [ ] Optional member-level GitHub OAuth/App connection and revocation.
+- [ ] Member-level AI entitlements, quotas, rate limits, spending caps, and kill switch.
+- [ ] Cross-tenant access-denial and data-leakage tests.
+- [ ] Export, deletion, retention, and support-access tests.
+- [ ] Pilot runbook and member onboarding.
+
+## Phase 12 — Hardening, deployment, and acceptance (P0 release gate)
+
+- [ ] End-to-end tests for founder and member critical journeys.
+- [ ] Data integrity, migration, export, restore, and recovery rehearsal.
 - [ ] Security and privacy review.
-- [ ] Export/restore rehearsal.
-- [ ] Performance and error handling review.
-- [ ] Documentation and user acceptance.
+- [ ] Cross-tenant isolation and invitation-abuse review.
+- [ ] Accessibility and responsive review.
+- [ ] Performance and error-handling review.
+- [ ] Monitoring, logging, and incident-response runbook.
+- [ ] Documentation and deployment/rollback plan.
+- [ ] User acceptance.
 
 ## Definition of done
-A backlog item is done only when implementation exists, tests pass, the relevant user workflow is verified, data behaviour is documented, and the user accepts it. A visual placeholder, mock record, or generated suggestion is not evidence of completion.
+
+A backlog item is done only when implementation exists, relevant tests pass, the user workflow is verified, data/privacy behaviour is documented, and acceptance is recorded. A visual placeholder, mock record, plan, or generated suggestion is not completion evidence.
