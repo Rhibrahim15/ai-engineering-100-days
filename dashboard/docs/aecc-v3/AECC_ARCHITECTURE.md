@@ -107,7 +107,7 @@ Treat the following as distinct security and ownership domains:
 
 Every private record and query must be scoped to an authenticated owner/workspace. Never trust a client-supplied owner ID as authority. Resolve the authenticated principal and authorised workspace on the trusted server boundary.
 
-Platform Owner privileges do not imply invisible access to private journals, files, research, or conversations. Support access, if later required, must be explicitly authorised, narrowly scoped, time-limited, visible, and audited.
+Platform Owner privileges do not grant routine access to private journals, files, research, or conversations. The approved exception is a break-glass path for serious support/security incidents: require a documented justification, least-privilege scope, automatic short expiry, comprehensive tamper-evident audit events, member notification, and post-incident review. The exact activation, approval, duration, notification, and review controls must be specified and threat-modelled in Phase 1. Break-glass access must never become standing permission or ordinary content browsing.
 
 ## 6. Domain boundaries and core entities
 
