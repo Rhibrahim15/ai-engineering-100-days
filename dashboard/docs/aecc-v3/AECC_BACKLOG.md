@@ -9,8 +9,8 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Preserve public portfolio and 100-day challenge directories, progress schema, script, and GitHub Actions workflow.
 - [ ] Reconcile planning branch documents with the local implementation branch without overwriting work.
 - [ ] Record verified current branch/base and local-vs-remote differences.
-- [ ] Record current evidence: dashboard production build passed; Day 01 unit tests passed 4/4.
-- [ ] Reconcile Day 01 progress-state/reporting flags; do not mark Day 01 complete until all required evidence and human verification are satisfied.
+- [ ] Treat the earlier Day 01 attempt as superseded by the agreed fresh challenge restart; do not carry its progress into the new baseline.
+- [ ] Preserve historical files and existing automation until the new challenge baseline and compatible automation changes are deliberately designed.
 - [ ] Update roadmap, architecture, product, backlog, decisions, and session handoff consistently.
 - [ ] Establish a repeatable test and acceptance process.
 
@@ -25,7 +25,8 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Evaluate persistence topology for authoritative server data and optional offline/cache support.
 - [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
 - [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
-- [ ] Define export, deletion, retention, support-access, audit, and incident-response requirements.
+- [ ] Define export, deletion, retention, and incident-response requirements.
+- [ ] Specify break-glass access: eligible administrators, incident threshold, documented justification, least-privilege scope, activation/approval flow, automatic expiry, tamper-evident audit, member notification, retention, and post-incident review.
 - [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
 - [ ] Record Architecture Decision Records; do not assume another project's provider choice.
 
