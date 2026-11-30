@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Test Strategy v2.2
+# AECC Personal Workspace — Test Strategy v2.3
 
 ## Principles
 
@@ -69,6 +69,18 @@
 - AI/service identity can access only explicitly delegated context and actions; delegation expiry/revocation is enforced at execution time.
 - Platform role does not imply WorkspaceMembership; workspace membership does not imply platform administration.
 - Background jobs, search, exports, file URLs, embeddings, and tool calls repeat server-side authorization.
+
+### Data governance and trust-boundary tests
+
+- Verify C0 publication includes only approved, sanitised fields and does not expose the private source record.
+- Verify derived summaries, embeddings, previews, exports, logs, caches, and backups inherit source classification unless a documented review permits otherwise.
+- Verify AI/provider transfers contain only selected, authorised, minimum-necessary context and are attributed to the requesting member.
+- Verify unauthorised and malformed inputs are rejected at each trust boundary, including uploads, imports, external API responses, and model outputs.
+- Verify deletion and revocation propagate to primary records, object storage, previews, caches, search/vector indexes, and provider deletion interfaces where supported.
+- Verify temporary export archives and download links expire and cannot be accessed by another account.
+- Verify backup restore does not cross tenant boundaries or restore revoked access contrary to policy.
+- Verify logs contain no credentials, recovery secrets, or unnecessary private prompt/file content.
+- Verify public cache invalidation after unpublishing and the handling of already distributed exports/backups is documented.
 
 ### UI/component tests
 
