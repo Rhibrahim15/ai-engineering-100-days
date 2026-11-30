@@ -1,6 +1,6 @@
-# AECC Multi-User Platform — Product Proposal v1.1
+# AECC Multi-User Platform — Product Proposal v1.2
 
-**Status:** Proposed expansion with invitation policy approved. Other platform decisions remain open.  
+**Status:** Proposed expansion with invitation policy and default lifetime approved. Other platform decisions remain open.  
 **Relationship:** Extends AECC Personal Workspace v3.0. The founder's personal workspace remains private and is not the template data for members.
 
 ## 1. Vision
@@ -14,18 +14,21 @@ The platform combines:
 - Optional AI Mentor access with transparent limits and privacy controls.
 - Optional GitHub connection for each individual member.
 
-## 2. Approved registration policy
+## 2. Approved registration and invitation policy
 
 **AECC membership is invitation-only.** Public self-registration is not enabled for the initial rollout.
 
 The approved invitation model is:
 - An administrator creates a unique invitation link from the administrator panel.
 - Each link is single-use: one successful redemption only.
-- Each link has a configured expiry date/time.
+- **Default invitation lifetime: 7 days from creation.**
+- The administrator may choose a different expiry for an individual invitation.
 - The administrator can revoke an unused link before it expires.
 - Once successfully redeemed, the link is permanently consumed.
 - Expired, revoked, invalid, or already-used links cannot create an account or provision a workspace.
 - A recipient who misses the expiry or loses a link must request a newly generated invitation.
+
+The seven-day default is a configurable default, not a hard maximum. The administrator's chosen expiry is stored as an absolute timestamp and displayed in the administrator's local timezone with clear timezone context. Server-side expiry checks use an authoritative server clock.
 
 The link is an enrolment credential, not a login credential, API token, or permanent membership token. After registration, members sign in through their own account authentication method.
 
@@ -44,7 +47,9 @@ Invitation redemption and workspace provisioning must be atomic and idempotent. 
 
 The administrator console should support:
 - Create invitation link.
-- Set expiry at creation, with a clear displayed timezone.
+- Apply a seven-day default expiry automatically.
+- Allow administrator to set a custom expiry date/time for each invitation.
+- Show the exact expiry timestamp and timezone before creation.
 - Optionally bind the invitation to a specified email address.
 - View status: pending, accepted, expired, revoked.
 - Revoke an unused invitation.
@@ -164,7 +169,8 @@ Recommended sequence:
 
 ## 11. Acceptance criteria for a future pilot
 
-- Administrator can create a unique invitation link with an expiry.
+- Administrator can create a unique invitation link with a seven-day default expiry.
+- Administrator can override the default expiry for an individual invitation.
 - A valid link can be redeemed exactly once.
 - Administrator can revoke an unused link.
 - Expired, revoked, invalid, or redeemed links are rejected server-side.
@@ -187,6 +193,5 @@ The following remain undecided:
 - Is GitHub read-only integration sufficient for the first release?
 - What retention, deletion, and support-access policies should apply?
 - Which backend, database, authentication provider, and hosting model meet the requirements and budget?
-- What default invitation lifetime should the administrator panel offer? The administrator must be able to set an expiry; a default duration still needs approval.
 
 Do not silently treat these open questions as approved decisions.
