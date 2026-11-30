@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Decision Register v3.6
+# AECC Personal Workspace — Decision Register v3.7
 
 | ID | Decision | Status | Notes |
 |---|---|---|---|
@@ -25,6 +25,7 @@
 | D-021 | Platform Owner emergency access to private member content uses a break-glass model | Agreed | Only for serious support/security incidents; requires documented justification, narrowly scoped access, strict time limit, comprehensive audit logging, and member notification. It is not routine browsing or standing access. Detailed controls are a Phase 1 security-design requirement. |
 | D-022 | Each account has one default personal workspace and may have additional workspaces later | Agreed | Keep onboarding centred on one default personal workspace. Model account-to-workspace membership as a relationship so optional additional workspaces can be introduced later without redesign. Multi-user personal workspaces remain isolated; shared platform resources are not personal workspaces. Multi-owner collaboration is not implied. |
 | D-023 | Break-glass approval uses a hybrid dual-control model | Agreed | Require a second authorised administrator's approval when available. If a serious, time-critical incident requires action and no second approver is available, one authorised administrator may activate break-glass with documented urgency and justification, minimum necessary scope, strict automatic expiry, tamper-evident audit, prompt member notification subject to narrowly documented notification-delay exceptions, and mandatory independent retrospective review. Exact role, duration, notification and review SLAs remain Phase 1 design items. |
+| D-024 | Account deletion includes a short, disclosed recovery grace period before permanent deletion | Agreed | A member-initiated deletion enters a clearly disclosed, time-limited recovery period; the account and private data are then permanently deleted from active systems. Copies in backups expire under a defined backup lifecycle. A legal or serious security hold may delay deletion only when authorised, narrowly scoped, documented, and reviewed. The exact grace-period duration, hard-delete execution schedule, backup expiry, and hold procedure remain Phase 1 design items. |
 
 ## Decision process
 
