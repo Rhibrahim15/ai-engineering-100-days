@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Architecture v4.5
+# AECC Personal Workspace — Architecture v4.6
 
 **Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
 **Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
@@ -159,9 +159,11 @@ Before selecting a provider, compare viable options using:
 - Backup, restore, export, and portability.
 - Operational complexity and maintainability.
 - Free-tier limits, expected cost, and scaling risks.
+- Zero-cost-first suitability: free-tier sustainability, quota ceilings, inactivity policies, payment-card requirements, overage/auto-upgrade behaviour, and whether the service can be safely disabled before charges accrue.
+- Affordability and cost governance: no paid activation without explicit user approval; budget caps, per-member quotas, alerts, rate limits, and kill switches for metered services.
 - Deployment fit and environment support.
 
-No backend, database, authentication, or hosting provider is selected by this architecture. A provider selected for another project must not be assumed.
+No backend, database, authentication, or hosting provider is selected by this architecture. A provider selected for another project must not be assumed. Under D-027, compare free/no-cost options first. A free tier is acceptable only if its security, privacy, reliability, data export, and operational constraints are understood; never rely on a nominally free tier whose overage or automatic upgrade can create an unapproved charge. Do not enable paid services without the user's explicit prior approval and a cost estimate.
 
 ## 8. Invitation and workspace provisioning boundary
 
