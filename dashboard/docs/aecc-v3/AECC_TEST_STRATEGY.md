@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Test Strategy v2.1
+# AECC Personal Workspace — Test Strategy v2.2
 
 ## Principles
 
@@ -58,6 +58,17 @@
 - Redemption is rate-limited and does not leak account-existence information.
 - Member GitHub credentials and AI context cannot cross tenant boundaries.
 - AI entitlements, per-member quotas, platform spending caps, and emergency disable are enforced server-side.
+
+### Authorization matrix tests
+
+- Unauthenticated visitor can read only explicitly public resources.
+- Workspace Owner can perform permitted actions in their own workspace but cannot access another workspace.
+- Platform Owner can manage approved operational metadata but cannot read member private content by default.
+- Second approver can approve/reject a qualifying request but cannot read private content merely by approving.
+- Independent reviewer can inspect incident/audit evidence but cannot browse private member content by default.
+- AI/service identity can access only explicitly delegated context and actions; delegation expiry/revocation is enforced at execution time.
+- Platform role does not imply WorkspaceMembership; workspace membership does not imply platform administration.
+- Background jobs, search, exports, file URLs, embeddings, and tool calls repeat server-side authorization.
 
 ### UI/component tests
 
