@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.7
+# AECC Implementation Backlog v4.8
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -25,7 +25,9 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Define domain entities, stable IDs, timestamps, status vocabulary, provenance, and relationships.
 - [ ] Define repository ports and application service contracts independent of storage.
 - [ ] Evaluate persistence topology for authoritative server data and optional offline/cache support.
+- [ ] Complete the free-first provider comparison in `AECC_PROVIDER_EVALUATION.md`; validate current quotas, billing/card requirements, terms, regions, overage behaviour, and export/deletion guarantees.
 - [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
+- [ ] Run approved disposable proof-of-fit tests for the shortlisted stack before any provider selection; no production setup or paid activation without explicit approval.
 - [ ] Apply D-027 free/no-cost-first evaluation to every infrastructure and AI provider; document quotas, inactivity/expiry rules, payment-card requirements, overage/auto-upgrade behaviour, regional limits, export paths, and safe shutdown before selecting.
 - [ ] Define cost ceilings, per-member quotas, rate limits, budget alerts, and kill switches; obtain explicit user approval before enabling any paid plan or metered service.
 - [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
