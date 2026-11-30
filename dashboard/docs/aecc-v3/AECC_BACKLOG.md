@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.4
+# AECC Implementation Backlog v4.5
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -28,7 +28,8 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
 - [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
 - [ ] Implement the approved account-deletion lifecycle: clearly disclose the recovery grace period, permanently delete account/private data from active systems after expiry, propagate deletion to derived stores/providers where supported, and expire backup copies under the defined backup lifecycle; support only authorised, documented, narrowly scoped legal/security holds.
-- [ ] Define exact grace-period duration, hard-delete execution schedule, legal/security hold workflow, per-class retention, backup expiry, and incident-response requirements.
+- [ ] Implement and test D-025 retention schedule: 30-day account-deletion recovery window; 35-day rolling backups; 12-month security audit and authentication-event retention; 24-hour temporary export lifetime; 90-day minimal invitation evidence and post-closure operational-metadata cleanup; source-bound file/preview retention; task-bound AI context; and public-cache invalidation.
+- [ ] Define archival triggers and legal/security hold authority/workflow; verify the full schedule against applicable law and selected-provider contracts before release.
 - [ ] Specify hybrid break-glass approval: dual approval by default; documented single-operator emergency path only when serious/time-critical and second approver unavailable; define eligible roles, maximum duration, notification exceptions/SLA, independent reviewer/SLA, audit retention, and escalation.
 - [ ] Threat-model session theft/fixation, account recovery takeover, role escalation, missing tenant filters, invitation leakage/replay, AI retrieval leakage, object-storage access, secret exposure, denial of service/AI spend, audit tampering, and backup compromise.
 - [ ] Define trust boundaries, data classification, severity/likelihood ratings, permission matrix, incident response, and security verification evidence.
