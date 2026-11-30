@@ -1,6 +1,6 @@
 # AECC Provider Scorecard and Proof-of-Fit Plan v0.1
 
-**Status:** Provisional desk-research scorecard, 30 November 2026. This is not a provider selection, provisioning request, security approval, or production-readiness finding.
+**Status:** Provisional desk-research scorecard, 30 November 2026. The user approved a narrowly scoped disposable Candidate A proof-of-fit on 30 November 2026. This is not a provider selection, production deployment, billing approval, or production-readiness finding.
 
 ## 1. Decision boundary
 
@@ -105,4 +105,4 @@ All tests use synthetic accounts and synthetic content. No real personal journal
 
 Proceed with **Candidate A as the first proof-of-fit target only**, because its PostgreSQL foundation best matches AECC's relational and portability needs while retaining a no-license-cost auth path. This is a recommendation to test, not to select or provision. Candidate B remains a credible integrated fallback if its pause and backup constraints can be safely handled. Candidate C remains a lower-ranked option unless all-Cloudflare simplicity becomes more important than PostgreSQL portability.
 
-**No provider is selected. No hosted test is authorised yet.** The next approval request should be limited to a specific disposable proof-of-fit, with its exact resources, account requirements, data, and deletion plan stated before anything is created.
+**Candidate A disposable proof-of-fit is approved in principle by the user.** The approved boundary is Cloudflare Workers + Neon PostgreSQL, synthetic data only, disposable resources, no R2, no production domain, no production data, no payment method, no paid plan, and no automatic upgrade. Stop if either provider requires billing activation or the free-tier boundary is unclear. This approval does not authorise a paid service, billing method, or production use. Actual hosted provisioning remains pending account access and verification of each provider's no-charge setup path.
