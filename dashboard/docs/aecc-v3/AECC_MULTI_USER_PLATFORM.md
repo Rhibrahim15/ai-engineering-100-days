@@ -1,11 +1,11 @@
-# AECC Multi-User Platform — Product Proposal v1.3
+# AECC Multi-User Platform — Product Proposal v1.4
 
 **Status:** Proposed expansion with invitation policy and default lifetime approved. Other platform decisions remain open.  
 **Relationship:** Extends AECC Personal Workspace v3.0. The founder's personal workspace remains private and is not the template data for members.
 
 ## 1. Vision
 
-Evolve AECC from a single-user personal command centre into a multi-user learning and engineering platform. The platform owner invites colleagues and learners. Each accepted member receives a newly provisioned, isolated personal workspace with shared platform capabilities and optional integrations.
+Evolve AECC from a single-user personal command centre into a multi-user learning and engineering platform. The platform owner invites colleagues and learners. Each accepted member receives one default, newly provisioned, isolated personal workspace with shared platform capabilities and optional integrations. The account/workspace model may support additional workspaces later; creating them is not part of the initial member onboarding flow.
 
 The platform combines:
 - A private personal workspace for every member.
@@ -70,7 +70,7 @@ Security requirements:
 
 Initial role proposal:
 - Platform Owner: controls platform configuration, invitations, member administration, shared resources, and operational policies.
-- Member: owns and manages their private workspace.
+- Member: owns and manages their default personal workspace; future additional workspaces require explicit membership and authorization rules.
 - Future Mentor/Facilitator: may access only explicitly shared cohort or teaching records, if that product is later approved.
 
 Use tenant-aware authorization on every server operation. A member must never be able to access another member's workspace by changing a URL, ID, or request payload.
@@ -78,6 +78,10 @@ Use tenant-aware authorization on every server operation. A member must never be
 The founder's own personal workspace should be treated as a distinct private tenant or owner account. Administrator privileges must not imply invisible access to private member content. Any support access must be explicit, scoped, time-limited, and audited.
 
 ## 5. Workspace provisioning
+
+Initial account provisioning creates one default personal workspace and an explicit owner membership. The account-to-workspace relationship is modelled separately so additional workspaces can be supported later without schema redesign. Any future additional workspace must have explicit membership, role, selection, and authorization rules. This decision does not approve shared/team workspaces or multi-owner collaboration.
+
+Every new member receives one default personal workspace. The model may later support additional workspaces for the same account, but the initial pilot does not imply team or multi-owner collaboration.
 
 Every new member receives:
 - Empty personal plans, sessions, journal, projects, research, and analytics.
