@@ -11,10 +11,11 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Roadmap: AECC Roadmap v4.0
 - Backlog: AECC Implementation Backlog v4.0
 - Multi-user policy: AECC Multi-User Platform v1.2
-- Decisions: AECC Decision Register v3.2 (update when new decisions are approved)
-- Data Model: AECC Data Model v3.0 (must be reconciled with tenant-aware architecture during Phase 1)
+- Decisions: AECC Decision Register v3.3 (includes D-019 and D-020)
+- Data Model: AECC Data Model v4.0 (reconcile/approve tenant-aware model during Phase 1)
+- Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
-- Test strategy: AECC Test Strategy v1.0 (must be extended for tenancy/invitation tests)
+- Test strategy: AECC Test Strategy v2.0 (extend with implementation-specific auth/session tests as needed)
 
 ## Verified current-state facts
 
@@ -23,7 +24,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Public portfolio and workspace shell/navigation exist.
 - Most private workspace routes are placeholders or generic module pages.
 - The inspected GitHub main baseline has no backend, database, or durable workspace persistence.
-- The planning branch `docs/aecc-personal-workspace-v3` is 14 commits ahead of `main`, 0 behind at the last comparison.
+- The planning branch `docs/aecc-personal-workspace-v3` is 24 commits ahead of `main`, 0 behind at the latest comparison (30 Nov 2026).
 - The planning branch contains documentation only; no application code was added through those planning commits.
 - Local working tree was previously inspected: modified `dashboard/src/App.tsx`, `day01/README.md`, `day01/notes.md`, `day01/reflection.md`; untracked `dashboard/src/hooks/useWorkspaceClock.ts`.
 - The local App change integrates the clock hook. Preserve it; do not replace it with a guessed implementation.
@@ -71,7 +72,7 @@ The repository and local working tree were inspected in the prior session. Do no
 
 The GitHub planning branch is remote and ahead of main. The local working tree is not accessible through the GitHub connector. To reconcile locally, use a safe Git operation that preserves the dirty working tree; do not claim the local merge has happened until the user or a connected local execution environment verifies it.
 
-The v4 roadmap, architecture, product scope, backlog, and this handoff are the canonical planning updates. Their GitHub commits do not modify local files or merge the planning branch into main.
+The v4 roadmap, architecture, product scope, backlog, data model, test strategy, multi-user policy, authentication/entry UX, decision register v3.3, and this handoff are the canonical planning documents. Their GitHub commits do not modify local files or merge the planning branch into main.
 
 ## Next execution step
 
