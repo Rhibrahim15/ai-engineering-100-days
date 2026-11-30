@@ -1,4 +1,4 @@
-# AECC Data Governance and Trust Boundaries v1.1
+# AECC Data Governance and Trust Boundaries v1.2
 
 **Status:** Phase 1 security-design baseline. These are target requirements, not claims of implemented controls. Classification labels, lifecycle rules, and preliminary threat ratings must be reviewed before implementation and revisited as the platform evolves.
 
@@ -70,6 +70,28 @@ Boundary rules:
 
 Deletion is not complete merely because a UI row disappears. The system must account for copies in search/vector indexes, object storage, caches, exports, AI-provider retention where contractually controllable, and backups. **Approved account-deletion policy (D-024):** member-initiated account deletion enters a short, clearly disclosed recovery grace period. After that period, the account and its private data are permanently deleted from active systems. Backup copies expire under a defined backup lifecycle rather than being represented as immediately erased. A legal or serious security hold may delay deletion only when authorised, narrowly scoped, documented, and reviewed. The exact grace-period duration, hard-delete execution schedule, backup expiry, and hold procedure remain open Phase 1 design items.
 
+**Approved baseline retention schedule (D-025):**
+
+| Data category | Approved baseline | Handling notes |
+|---|---|---|
+| Personal workspace records | Retain while the account is active | Subject to member controls and the approved account-deletion lifecycle |
+| Uploaded files and derived previews | Retain while the source file is retained | Delete previews and derivatives when the source is deleted, subject to backup expiry and provider capabilities |
+| AI conversations | Retain until the member deletes them or deletes their account | Temporary delegated context is separate and must not be retained as conversation history by default |
+| AI delegated/transient context | Only for the authorised task | Discard temporary copies when the task expires or completes, unless the member separately saves an output as a record |
+| Invitations | Until redeemed, revoked, or expired | Retain only minimal redemption/security evidence for 90 days |
+| Session and authentication records | 12 months | Retain security-relevant events; never retain plaintext credentials or session secrets |
+| Operational metadata | Only while needed for service operation | Review after account closure and remove unnecessary records within 90 days |
+| Security audit records | 12 months | Restrict access, minimise content, and preserve integrity |
+| Temporary exports and download links | 24 hours after generation | Expire both the link and temporary archive; require fresh authorisation for a new export |
+| Backups | Rolling 35-day retention | Restrict and encrypt; deletion from active systems does not imply immediate erasure from existing backup snapshots |
+| Public portfolio content | Until authorised unpublication or removal | Invalidate CDN/public caches after unpublication or removal |
+
+**Account-deletion timeline:** a verified member request enters a 30-day recovery window. During that period, normal account access is disabled, active sessions and credentials are revoked, and the member may cancel deletion through verified recovery. At the end of the window, permanently delete the account and private data from active systems and propagate deletion to supported indexes, object storage, caches, previews, derived records, and provider interfaces. Backup copies expire through the rolling 35-day schedule. Restores must reapply deletion records so deleted accounts are not silently resurrected. Any legal or serious security hold must be authorised, narrowly scoped, documented, time-bounded, and reviewed.
+
+**Release condition:** legal and provider-specific validation of this schedule is mandatory before launch. Confirm applicable law, contractual retention/deletion capabilities, provider regions and subprocessors, and any mandatory retention or erasure requirements. Where a provider cannot meet the approved handling requirements, do not transfer the affected data to that provider.
+
+The schedule is an approved baseline, not a claim that retention/deletion controls are implemented. Exact legal-hold authority/workflow, provider-specific deletion guarantees, backup restore procedures, and any legally required exceptions must be resolved before release.
+
 ## 5. Threat severity and prioritisation method
 
 Use a qualitative risk model until asset inventory, deployment topology, provider controls, and realistic exposure are known.
@@ -109,8 +131,8 @@ Threat owners and risk acceptance authority must be assigned before launch. A Cr
 
 ## 7. Open Phase 1 decisions
 
-- Per-class retention periods and archival triggers.
-- Exact account-deletion grace-period duration, hard-delete execution schedule, legal/security hold process, and backup expiry.
+- Define archival triggers and verify the approved D-025 retention schedule against applicable law and selected-provider contracts before release.
+- Implement and test the 30-day deletion recovery window, hard-delete execution, 35-day backup expiry, legal/security hold workflow, and restore-time deletion replay.
 - Export format, export confirmation and download-link lifetime.
 - Data residency and acceptable provider jurisdictions.
 - AI provider retention/training requirements and acceptable subprocessors.
