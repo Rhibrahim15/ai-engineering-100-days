@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.0
+# AECC Personal Workspace — Session Handoff v4.1
 
 ## Current objective
 
@@ -7,10 +7,10 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 ## Canonical planning documents
 
 - Product Specification: AECC Product v4.0
-- Architecture: AECC Architecture v4.0
-- Roadmap: AECC Roadmap v4.0
-- Backlog: AECC Implementation Backlog v4.0
-- Multi-user policy: AECC Multi-User Platform v1.2
+- Architecture: AECC Architecture v4.1
+- Roadmap: AECC Roadmap v4.1
+- Backlog: AECC Implementation Backlog v4.1
+- Multi-user policy: AECC Multi-User Platform v1.3
 - Decisions: AECC Decision Register v3.4 (includes D-019 through D-021)
 - Data Model: AECC Data Model v4.0 (reconcile/approve tenant-aware model during Phase 1)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
@@ -24,7 +24,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Public portfolio and workspace shell/navigation exist.
 - Most private workspace routes are placeholders or generic module pages.
 - The inspected GitHub main baseline has no backend, database, or durable workspace persistence.
-- The planning branch `docs/aecc-personal-workspace-v3` is 24 commits ahead of `main`, 0 behind at the latest comparison (30 Nov 2026).
+- The documentation branch `docs/aecc-personal-workspace-v3` is 24 commits ahead of `main`, 0 behind at its latest comparison. The working branch `work/aecc-personal-workspace-v3` is 6 commits ahead of the documentation branch and 0 behind at the latest comparison.
 - The planning branch contains documentation only; no application code was added through those planning commits.
 - Local working tree was inspected after reconciliation: modified `dashboard/src/App.tsx`, `day01/README.md`, `day01/notes.md`, `day01/reflection.md`; untracked `dashboard/src/hooks/useWorkspaceClock.ts`. The earlier Day 01 edits are superseded by the agreed fresh challenge restart; preserve them as historical/uncommitted material until safely reviewed, but do not treat them as active work.
 - The local App change integrates the clock hook. Preserve it; do not replace it with a guessed implementation.
