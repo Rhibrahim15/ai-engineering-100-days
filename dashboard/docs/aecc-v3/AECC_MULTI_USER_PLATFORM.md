@@ -152,7 +152,7 @@ Keep these areas separate:
 5. Public portfolio publication projection.
 6. Platform administration and audit metadata.
 
-Platform administrators should see operational metadata necessary to manage access (account status, invitation history, entitlement, usage totals), not automatically browse private journals, files, conversations, or research notes.
+Platform administrators should see operational metadata necessary to manage access (account status, invitation history, entitlement, usage totals), not automatically browse private journals, files, conversations, or research notes. The only approved exception is the controlled break-glass process defined in Section 4; ordinary administration and support must not expose private content.
 
 ## 10. Rollout strategy
 
