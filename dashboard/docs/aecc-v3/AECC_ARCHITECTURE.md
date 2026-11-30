@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Architecture v4.4
+# AECC Personal Workspace — Architecture v4.5
 
 **Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
 **Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
@@ -112,6 +112,10 @@ Platform Owner privileges do not grant routine access to private journals, files
 ## 5.1 Authorization and permission model
 
 The canonical Phase 1 role and permission matrix is maintained in `AECC_AUTHORIZATION_MODEL.md` v1.0. Apply deny-by-default, server-derived identity, explicit active workspace membership, resource-level permissions, and contextual checks to every request. Platform roles and workspace roles are separate scopes. The Platform Owner has no routine private-content access. Break-glass is a temporary incident-bound capability grant, not a standing role; approvers and reviewers do not receive content access merely by holding those responsibilities. AI and integration identities operate only through explicit, purpose-bound, revocable delegation.
+
+## 5.2 Data governance and trust boundaries
+
+The canonical classification, trust-boundary, lifecycle, and preliminary risk model is `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0. Apply its rules to primary records and all derived copies, including caches, logs, exports, backups, previews, search indexes, embeddings, and AI-provider transfers. Data classification follows source sensitivity unless a documented review justifies a reduction. Publication creates a separate sanitised projection; it never changes the source record's privacy. Provider selection must consider data residency, retention, subprocessors, deletion guarantees, and security controls.
 
 ## 6. Domain boundaries and core entities
 
