@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.1
+# AECC Personal Workspace — Session Handoff v4.2
 
 ## Current objective
 
@@ -7,12 +7,12 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 ## Canonical planning documents
 
 - Product Specification: AECC Product v4.0
-- Architecture: AECC Architecture v4.1
-- Roadmap: AECC Roadmap v4.1
-- Backlog: AECC Implementation Backlog v4.1
-- Multi-user policy: AECC Multi-User Platform v1.3
-- Decisions: AECC Decision Register v3.4 (includes D-019 through D-021)
-- Data Model: AECC Data Model v4.0 (reconcile/approve tenant-aware model during Phase 1)
+- Architecture: AECC Architecture v4.2
+- Roadmap: AECC Roadmap v4.2
+- Backlog: AECC Implementation Backlog v4.2
+- Multi-user policy: AECC Multi-User Platform v1.4
+- Decisions: AECC Decision Register v3.5 (includes D-019 through D-022)
+- Data Model: AECC Data Model v4.1 (continue Phase 1 review)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
 - Test strategy: AECC Test Strategy v2.0 (extend with implementation-specific auth/session tests as needed)
@@ -47,6 +47,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Each member receives a fresh isolated workspace and independent challenge instance.
 - Shared templates and personal progress remain separate.
 - Routine admin access to private member content is prohibited. The approved exception is break-glass emergency access for serious support/security incidents, with documented justification, narrow scope, strict automatic expiry, comprehensive audit logging, member notification, and post-incident review.
+- Each account receives one default personal workspace. The account-to-workspace membership model supports additional workspaces later; this does not approve shared/team workspaces or multi-owner collaboration.
 - GitHub integration is optional per member.
 - AI Mentor access requires usage/cost controls and privacy boundaries.
 - Academy is deferred pending explicit approval.
@@ -66,14 +67,20 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 11. Academy remains deferred until explicit user approval.
 12. Prefer complete, reviewable file changes and explain exactly what changed.
 
-## Phase 0 status and remaining action
+## Phase 0 status
 
-The repository and local working tree were inspected in the prior session. Do not ask the user to repeat those commands. The known local modifications and test results above are the preservation baseline.
+Local branch reconciliation was verified by the user: `work/aecc-personal-workspace-v3` was created from `main`, the remote documentation branch was fast-forwarded into it, and the previously uncommitted dashboard/Day 01 files plus untracked clock hook remained present. No local destructive operation was performed.
 
-The GitHub planning branch is remote and ahead of main. The local working tree is not accessible through the GitHub connector. To reconcile locally, use a safe Git operation that preserves the dirty working tree; do not claim the local merge has happened until the user or a connected local execution environment verifies it.
+The working branch contains subsequent documentation commits recording the break-glass policy, fresh challenge restart, and multi-workspace ownership decision. The GitHub connector updates the remote branch; the user's local branch must fetch and fast-forward these later commits when ready. Do not claim those commits are already present locally.
 
-The v4 roadmap, architecture, product scope, backlog, data model, test strategy, multi-user policy, authentication/entry UX, decision register v3.4, and this handoff are the canonical planning documents. Their GitHub commits do not modify local files or merge the planning branch into main.
+The earlier Day 01 attempt is superseded. The fresh challenge baseline is 0/100; do not carry forward the old progress state. Preserve historical files and reusable automation until a deliberate compatible adaptation is designed.
+
+The v4.2 roadmap, architecture, product scope, backlog, data model v4.1, test strategy, multi-user policy v1.4, authentication/entry UX, decision register v3.5, and this handoff are the canonical planning documents.
+
+## Phase 1 status
+
+D-021 approves break-glass emergency administrator access under strict controls. D-022 approves one default personal workspace per account with a relationship model that can support additional workspaces later. Exact workspace-creation, membership, and role constraints remain part of Phase 1 design.
 
 ## Next execution step
 
-Complete Phase 0 by reconciling the remote planning branch into a local implementation branch while preserving the inspected dirty working tree. After confirming the docs are present locally and the working tree is intact, close Phase 0 and continue Phase 1 with domain boundaries, data model, threat model, break-glass controls, and architecture decision records. Do not begin feature implementation or choose a backend provider before Phase 1 decisions are accepted.
+Continue Phase 1 by finalising entity relationships, authorization rules, threat model, break-glass activation and oversight controls, and provider evaluation. Do not begin feature implementation or select a backend/auth provider before the Phase 1 decision gate is satisfied.
