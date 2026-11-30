@@ -1,24 +1,41 @@
-# AECC Personal Workspace — Data Model Baseline v3.0
+# AECC Personal Workspace — Data Model Baseline v4.0
 
-**Status:** Conceptual model for review; no database or persistence implementation is implied.
+**Status:** Conceptual model for Phase 1 review; no database or persistence implementation is implied.  
+**Important:** this model must be finalised with the tenant-aware architecture before implementation.
 
 ## Shared conventions
+
 - Every persisted entity has a stable ID, createdAt, updatedAt, and schemaVersion where applicable.
-- Timestamps are stored as unambiguous instants (ISO 8601 UTC); display uses device-local timezone unless the user configures otherwise.
+- Timestamps are stored as unambiguous instants (ISO 8601 UTC); display uses the user's configured/device-local timezone.
 - User-authored, imported, externally sourced, and AI-generated content carry provenance.
 - Status values are explicit enums with documented transitions.
 - Relationships use IDs; avoid copying mutable records across modules.
-- Deletion and archival semantics must be defined before implementation.
+- Deletion, archival, retention, and export semantics must be defined before implementation.
+- Every private workspace record is owned by a workspace and must be scoped to its authenticated owner.
+- Never trust a client-supplied ownerId or workspaceId as authorization.
 
-## Proposed entities
+## Platform and tenancy entities
 
 | Domain | Entities | Key relationships |
 |---|---|---|
-| Profile/settings | WorkspaceProfile, Preference, ReminderRule | Owns workspace preferences |
-| Curriculum | Pillar, Subject, LearningPath, CurriculumItem, LearningEvidence | Item belongs to path/pillar; evidence references item |
+| Identity | Account, AccountVerification, AuthSession, RecoveryRequest | Account owns memberships |
+| Membership | Membership, Role, Permission | Membership joins account to workspace/platform scope |
+| Workspace | Workspace, WorkspaceSettings, WorkspaceProvisioning | Workspace is the security boundary for personal records |
+| Invitations | Invitation, InvitationRedemption | Invitation created by admin; one successful redemption |
+| Shared resources | CurriculumTemplate, CurriculumVersion, ChallengeTemplate, ResourceVersion | Versioned shared content; no member progress stored here |
+| Administration | AdminOperation, Entitlement, UsageAggregate | Operational metadata only |
+| Audit | AuditEvent | Actor, action, target, timestamp, outcome |
+| Public publishing | PublicationCandidate, PublicationApproval, PublishedProjection | Explicitly approved sanitised projection |
+
+## Proposed personal workspace entities
+
+| Domain | Entities | Key relationships |
+|---|---|---|
+| Profile/settings | WorkspaceProfile, Preference, ReminderRule | Owned by a workspace |
+| Curriculum | Pillar, Subject, LearningPath, CurriculumItem, LearningEvidence, CurriculumEnrollment | Enrollment references a shared curriculum version |
 | Planning | Plan, PlanItem | PlanItem may reference curriculum/project/opportunity |
 | Study | StudySession, SessionNote | Session may reference plan item and curriculum item |
-| Practice | Exercise, PracticeAttempt, Feedback | Attempt references exercise; feedback references attempt |
+| Practice | Exercise, PracticeAttempt, Feedback | Attempt references exercise |
 | Assessment | Assessment, Rubric, AssessmentSubmission, Review | Submission references assessment |
 | Journal | JournalEntry | Optional links to sessions, projects, research |
 | Thinking | ProblemStatement, ReasoningRecord, DecisionRecord | Uses AECC eight-stage method |
@@ -27,24 +44,42 @@
 | Projects | Project, Task, Milestone, Issue, ArchitectureDecision, Release, Evidence | Tasks and milestones belong to project |
 | Innovation | ProblemRecord, InnovationCase, Prototype, Validation | Innovation case traces to problem evidence |
 | Opportunities | Opportunity, Application, ApplicationDocument, FollowUp | Application references opportunity |
-| Knowledge | KnowledgeAsset, FileReference, ExternalLink, Collection | Asset may link to any domain record |
+| Knowledge | KnowledgeAsset, FileReference, ExternalLink, Collection | Asset may link to domain records |
 | Mentor | Conversation, Message, ContextSelection, MemoryItem, MentorAction | Context selection records what was shared |
 | Notifications | Notification, ReminderRule, NotificationPreference | Notification links to triggering event |
 | Activity | ActivityEvent | References source entity and action |
-| Publishing | PortfolioItem, PublicationApproval | Approved projection only |
+| Challenge | ChallengeInstance, ChallengeDay, ChallengeEvidence | Each member has an independent instance |
+| Integrations | IntegrationConnection, CredentialReference, PermissionGrant | Scoped to one account/workspace |
+| AI usage | AIEntitlement, AIUsageRecord | Member-level quota and usage; platform aggregate separately |
+
+## Ownership and access rules
+
+- Private workspace entities must carry workspace ownership, directly or through an unambiguous parent relation.
+- Every remote query and mutation must derive the authorized workspace from the authenticated server-side principal.
+- Platform admin records do not grant access to private workspace content.
+- Shared templates are read-only/versioned platform resources; personal progress and customisations belong to the member workspace.
+- Founder workspace data is never copied into member workspaces.
+- Integration credentials are never shared between members.
+- Audit events record consequential administrative and security actions without unnecessarily copying private content.
+- Public portfolio data is a separate projection built only from approved publication records.
 
 ## Important distinctions
+
 - PlanItem is intended work; StudySession is actual work.
 - CurriculumItem completion is not a challenge-day completion.
-- Challenge progress remains a separate imported/maintained record with compatibility mapping.
+- Each member's ChallengeInstance is independent and references a shared ChallengeTemplate version.
 - Project status is not a learning progress metric.
 - AI-generated drafts are not verified evidence.
-- A URL to a repository is not proof that a task passed tests.
+- A repository URL is not proof that a task passed tests.
 - Opportunity deadline and follow-up dates are distinct.
 - Conversation history is not automatically long-term memory.
 - Portfolio publication is a separate approval record, not a boolean on arbitrary private data.
+- Invitation redemption is not authentication; a redeemed invitation cannot be reused as a login credential.
 
 ## Status examples (to be finalised per domain)
+
+- Invitation: pending, redeemed, expired, revoked.
+- Membership: invited, active, suspended, revoked.
 - Learning evidence: draft, submitted, verified, needs_revision.
 - Plan item: planned, in_progress, completed, skipped.
 - Study session: active, paused, completed, abandoned.
@@ -52,15 +87,19 @@
 - Opportunity: discovered, researching, eligible, preparing, submitted, interviewing, awarded, declined, expired, archived.
 - Publication: private, pending_review, approved, revoked.
 
-These are proposed workspace vocabularies. The existing challenge automation's supported states must remain compatible until an explicit migration is designed.
+These are proposed workspace vocabularies. Existing challenge automation states must remain compatible until an explicit migration is designed.
 
 ## Derived data
-Analytics, streaks, totals, summaries, and timelines should be computed from authoritative records or reproducible materialised views. Any cache must be rebuildable. Never persist a manually typed aggregate as if it were an independently verified fact.
+
+Analytics, streaks, totals, summaries, and timelines should be computed from authoritative records or reproducible materialised views. Any cache must be rebuildable. Never persist a manually typed aggregate as an independently verified fact. AI usage aggregates must not expose private prompt content to platform administrators by default.
 
 ## Migration requirements
+
 - Numbered, deterministic migrations.
 - Backup before destructive transformations.
 - Validation after each migration.
 - Import preview and conflict handling.
-- Tests for older supported schema versions.
+- Tests for every supported schema version.
 - No silent dropping of unknown fields during import/export.
+- Explicit owner/workspace assignment for legacy single-user records.
+- Tenant migration must be tested for cross-workspace leakage and orphaned records.
