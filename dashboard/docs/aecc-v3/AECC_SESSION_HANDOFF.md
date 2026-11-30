@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v5.1
+# AECC Personal Workspace — Session Handoff v5.2
 
 ## Current objective
 
@@ -123,3 +123,14 @@ The document defines mandatory pass/fail gates and ten disposable proof-of-fit t
 ## Next execution step
 
 Review the weighted criteria and scores, then decide whether to approve the narrowly scoped Candidate A disposable proof-of-fit. If approved, specify only the minimum test resources and use synthetic data. If Candidate A fails a mandatory gate, test the same requirements against Candidate B or C rather than relaxing security, backup, privacy, or cost controls. Feature implementation and provider selection remain blocked until the Phase 1 decision gate is satisfied.
+
+
+## Candidate A proof-of-fit approval
+
+On 30 November 2026, the user approved a narrowly scoped disposable Candidate A proof-of-fit: Cloudflare Workers + Neon PostgreSQL, synthetic data only, disposable resources, no R2, no production domain, no production data, no payment method, no paid plan, and no automatic upgrade. Stop immediately if either provider requires billing activation or the free-tier boundary is unclear. This is not provider selection, production deployment, or permission to incur charges.
+
+The available connected tools do not provide direct Cloudflare or Neon account provisioning. Hosted setup is therefore pending the user's provider account access and verification of the no-charge onboarding path. Do not claim resources have been created. Continue with preparation and local/no-account test harness work where possible; do not request or accept passwords, API tokens, or secrets in chat. Use a secure provider interface for any secret entry if a supported workflow becomes available.
+
+## Immediate next step
+
+Prepare the minimal Worker + Neon test harness and setup checklist, with synthetic fixtures and explicit teardown instructions. Before creating hosted resources, verify account eligibility, card/billing requirements, plan limits, overage behaviour, and region from the provider's current UI/docs. If the free-only path cannot be confirmed, stop and ask the user before proceeding.
