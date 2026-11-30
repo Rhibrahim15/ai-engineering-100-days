@@ -1,120 +1,203 @@
-# AECC Personal Workspace Roadmap v3.0
+# AECC Personal Workspace Roadmap v4.0
 
-**Priority rule:** finish and accept the private personal workspace before beginning Academy development.  
-**Status:** Planned. No phase below should be marked complete without implementation evidence and user acceptance.
+**Priority:** complete and accept the founder's private Personal Workspace before beginning Academy development.  
+**Delivery model:** phase-gated, evidence-based implementation.  
+**Status:** Approved implementation sequence; phases remain not started until verified evidence and user acceptance exist.
 
-## Phase 0 — Product baseline and repository reconciliation
-**Goal:** remove ambiguity before coding.
-- Confirm current GitHub baseline against the user's local working tree.
-- Preserve the public portfolio and existing 100-day automation.
-- Approve product specification, architecture, data model, decisions, backlog, and test strategy.
-- Define module contracts, data boundaries, terminology, and completion rules.
-- Record known gaps between repository main and local uncommitted work.
+## Product boundary and non-negotiable constraints
 
-**Exit gate:** one agreed source of truth; no destructive changes; implementation sequence and acceptance tests defined.
+- The public portfolio remains preserved and separate from private workspace records.
+- Existing 100-day challenge files, progress schema, scripts, and GitHub Actions automation remain compatible.
+- The founder's workspace is private and is not a source of copied personal data for members.
+- Future membership is invitation-only. Each member receives an isolated workspace.
+- Shared curriculum/challenge templates are separate from each member's progress.
+- Platform administration does not automatically grant access to private member journals, files, research, or conversations.
+- No backend, database, authentication provider, or hosting provider is selected by this roadmap.
+- Academy remains deferred until Phase 12 acceptance and a separate explicit approval.
 
-## Phase 1 — Application and data foundation
-- Incremental modularisation of the React app.
-- Domain types, validation, IDs, repository interfaces, and application use-cases.
-- Versioned IndexedDB adapter and migration framework (first persistence layer; not currently implemented).
-- Settings and local clock/timezone handling.
-- Domain activity events.
-- Export/import and backup/restore baseline.
-- Unit and migration tests.
+## Phase 0 — Repository preservation and baseline reconciliation
 
-**Exit gate:** create, read, update, delete, reload, export, and restore representative records without data loss.
+**Goal:** safely establish the implementation baseline using the inspections already completed.
 
-## Phase 2 — Live Workspace
-- Real overview assembled from saved records.
-- Daily plan and actual sessions shown separately.
-- Study timer/session lifecycle.
-- Activity timeline and quick actions.
-- Real deadlines, reminder rules, notifications, and daily summary.
-- Empty states that honestly reflect no recorded activity.
+- Preserve the known local uncommitted dashboard changes, Day 01 edits, and untracked `useWorkspaceClock.ts`.
+- Preserve the public portfolio and existing 100-day challenge automation.
+- Bring the AECC planning documents into the implementation working branch without overwriting local work.
+- Reconcile differences between local files and GitHub main.
+- Update the roadmap, architecture, product scope, backlog, and handoff to this approved sequence.
+- Record the current build/test evidence and outstanding Day 01 verification state.
+- Confirm branch strategy and a safe backup/recovery route before any local branch operation.
 
-**Exit gate:** every visible metric and timeline item traces to persisted data or a clearly labelled configured rule.
+**Exit gate:** local changes are preserved and accounted for; planning baseline is consistent; the implementation branch contains the agreed docs; no destructive operation or accidental portfolio/automation change occurred.
 
-## Phase 3 — Learning operations
-- Seven-pillar curriculum explorer.
-- Daily planner workflows.
-- Study tracker.
-- Practice Lab and attempts.
-- Assessments and review.
+## Phase 1 — Architecture, tenancy, and security decisions
+
+**Goal:** decide the system boundaries before committing to persistence or backend technology.
+
+- Define founder, member, shared-template, platform-admin, audit, and public-publication data boundaries.
+- Define tenant ownership and authorization requirements for every server operation.
+- Define domain entities, stable IDs, timestamps, status vocabularies, provenance, and relationships.
+- Define repository ports and application service contracts independent of storage.
+- Evaluate local persistence, remote persistence, offline/cache needs, authentication, hosting, and deployment as one coherent design.
+- Evaluate backend/database/auth providers against security, operational burden, cost, portability, backups, and recovery.
+- Define invitation, account lifecycle, workspace provisioning, and account recovery requirements.
+- Define data export, deletion, retention, support access, audit, and incident-response requirements.
+- Define AI context boundaries, provider-secret handling, quotas, and spending controls.
+- Record approved architecture decisions and rejected alternatives. Do not assume Neon/PostgreSQL or any other provider.
+
+**Exit gate:** approved architecture, data model, threat model, authorization model, provider decision (or explicit deferred decision with a safe interim boundary), and testable contracts.
+
+## Phase 2 — Core application and data foundation
+
+**Goal:** build the reusable domain and application foundation.
+
+- Incrementally modularise the existing React application; avoid a disruptive rewrite.
+- Implement domain types, validation, IDs, repository interfaces, and application use cases.
+- Implement the approved persistence adapter(s), schema versioning, and migrations.
+- Keep browser storage behind adapters; IndexedDB may be used for offline/cache/local capability where appropriate, not as authority for membership or access control.
+- Implement settings and device-local clock/timezone behaviour.
+- Implement domain activity events and auditable activity records.
+- Implement validated export/import, backup, restore, and recovery.
+- Add unit, integration, migration, and data-integrity tests.
+
+**Exit gate:** representative records can be created, read, updated, deleted, reloaded, exported, restored, and migrated without loss; ownership boundaries are enforced by the architecture.
+
+## Phase 3 — Live Workspace
+
+- Build the operational overview from real saved records.
+- Show planned work separately from completed/actual sessions.
+- Implement study-session lifecycle: start, pause, resume, finish.
+- Build activity timeline and quick actions from real events.
+- Show real project, research, and opportunity updates.
+- Implement configured deadlines, reminders, notifications, and daily summaries.
+- Provide honest empty, loading, error, and success states.
+
+**Exit gate:** every visible metric, timeline item, and notification traces to a saved record or an explicit configured rule.
+
+## Phase 4 — Learning operations
+
+- Seven-pillar Curriculum Explorer.
+- Learning paths, topics, objectives, prerequisites, and resources.
+- Daily Planner and Study Tracker.
+- Practice Lab, attempts, and feedback.
+- Assessments, rubrics, and review.
 - Learning Journal.
 - Evidence & GitHub links.
-- Preserve separate 100-day challenge data and current automation contract.
+- Challenge progress adapter that preserves the current automation contract.
+- Separate curriculum, 100-day challenge, and project progress.
 
-**Exit gate:** a learning item can be selected, planned, practised, evidenced, reviewed, and reported without conflating challenge progress.
+**Exit gate:** a learning item can be selected, planned, practised, evidenced, reviewed, and reported without conflating progress systems.
 
-## Phase 4 — Thinking, communication, and teaching workflows
+## Phase 5 — Thinking, communication, and teaching
+
 - Eight-stage Thinking Lab.
-- Writing and communication practice.
+- Writing and English communication practice.
 - Presentation and speaking preparation.
 - Teaching preparation workflow: learn → practise → prepare → teach → assign → assess.
 - Lesson outlines, slide/handout drafts, assignments, and rubrics.
+- Record delivered teaching separately from generated drafts and plans.
 
-**Exit gate:** a complete teaching-preparation cycle can be recorded with generated drafts distinguished from delivered work.
+**Exit gate:** a complete teaching-preparation cycle can be recorded and reviewed with clear evidence of what was actually delivered.
 
-## Phase 5 — Research and engineering management
-- Research questions, papers, literature notes, hypotheses, methods, datasets, experiments, findings, citations.
-- Project briefs, repositories, tasks, milestones, issues, architecture decisions, documentation, releases.
-- Link research and project evidence to learning records.
+## Phase 6 — Research and engineering management
 
-**Exit gate:** research and project lifecycle records persist and link to evidence; statuses are derived from explicit rules.
+- Research questions, papers, literature notes, hypotheses, methods, datasets, experiments, findings, and citations.
+- Project briefs, repositories, tasks, milestones, issues, architecture decisions, documentation, releases, and evidence.
+- Link research and project evidence to learning records without duplicating mutable records.
 
-## Phase 6 — Problem discovery, innovation, and opportunities
-- Global Problem Bank with provenance and validation.
-- Innovation Pipeline with stage gates.
-- Opportunity Tracker for jobs, grants, scholarships, competitions, and clients.
-- Application records, required documents, deadlines, and follow-ups.
+**Exit gate:** research and project lifecycles persist with traceable evidence and explicit status rules.
 
-**Exit gate:** problem and opportunity records have traceable sources, explicit status, and real reminders.
+## Phase 7 — Innovation and opportunities
 
-## Phase 7 — AI Mentor
-- Mentor interface and conversation history.
-- Context selection and retrieval from approved workspace records.
-- Learning, practice, code, research, project, writing, and teaching workflows.
-- Source attribution, uncertainty labels, and action confirmation.
-- Provider abstraction and configuration.
+- Global Problem Bank with provenance, stakeholder context, and validation.
+- Innovation Pipeline with explicit stage gates.
+- Opportunity Tracker for jobs, grants, scholarships, competitions, clients, and fellowships.
+- Application records, required documents, deadlines, status history, and follow-ups.
+
+**Exit gate:** problems and opportunities have traceable sources, explicit status, and actionable reminders.
+
+## Phase 8 — AI Mentor
+
+- Hybrid Mentor interface and conversation history.
+- Explicit context selection and retrieval from authorised workspace records.
+- Learning, practice, code, research, project, dataset, writing, and teaching workflows.
+- Source attribution, uncertainty labels, and clear distinction between generated and verified results.
+- Provider abstraction and secure server-side configuration.
 - User-controlled memory separated from conversation history.
+- Confirmation before writes, publishing, external messages, or consequential tool actions.
 
-**Exit gate:** Mentor can answer from selected workspace context with provenance, and cannot silently mutate records or expose private content.
+**Exit gate:** Mentor uses only authorised context, cites available sources, respects tenant boundaries, and cannot silently mutate records or expose private content.
 
-## Phase 8 — Intelligence and productivity layer
+## Phase 9 — Intelligence and productivity
+
 - Universal search across authorised records.
 - Cross-module summaries and recommendations.
-- Analytics with transparent definitions.
-- Real notification centre and configurable reminders.
+- Analytics with transparent metric definitions.
 - Knowledge retrieval and saved views.
+- Real notification centre and configurable reminders.
 
-**Exit gate:** search respects boundaries; analytics reconcile with source records; recommendations are labelled as suggestions.
+**Exit gate:** search respects permissions; analytics reconcile with source records; recommendations are clearly labelled as suggestions.
 
-## Phase 9 — Advanced tools and integrations
-- Specialised agents with narrow permissions.
+## Phase 10 — Advanced tools and integrations
+
 - File generation and attachment workflows.
 - Voice interaction.
+- Specialised agents with narrow permissions.
 - External service integrations.
 - Scheduled workflows and monitoring.
 - Browser/computer operation where justified.
 - Action approvals, audit trail, and revocation.
 
-**Exit gate:** every integration has scoped permissions, visible data disclosure, failure handling, and auditable user approval.
+**Exit gate:** each integration has scoped permissions, visible data disclosure, failure handling, and auditable user approval.
 
-## Phase 10 — Hardening, release, and acceptance
-- End-to-end workflow tests.
-- Data integrity, migration, export, restore, and recovery tests.
-- Security and privacy review.
+## Phase 11 — Invitation-only multi-user pilot
+
+**Goal:** introduce members only after the founder's core workspace and multi-tenant foundations are stable.
+
+- Implement account authentication, verification, recovery, and lifecycle.
+- Implement invitation administration and redemption.
+- Enforce unique, high-entropy, single-use invitation links server-side.
+- Default expiry is seven days; administrator may customise each invitation's expiry and revoke unused invitations.
+- Treat invitation links as enrolment credentials, never login credentials or API tokens.
+- Make redemption and workspace provisioning atomic and idempotent.
+- Provision a fresh isolated workspace and independent 100-day challenge for each member.
+- Publish shared curriculum/challenge templates separately from member progress.
+- Provide member-level optional GitHub connection with minimum permissions.
+- Add member-level AI entitlements, quotas, rate limits, platform spending caps, and emergency disable controls.
+- Expose operational administration metadata without granting automatic access to private member content.
+- Test cross-tenant access denial, invitation replay, expiry, revocation, provisioning retries, export, and deletion.
+
+**Exit gate:** at least two test members can use separate workspaces; no cross-member access is possible; invitation lifecycle and AI controls pass security tests before real invitations are issued.
+
+## Phase 12 — Hardening, deployment, and acceptance
+
+- End-to-end tests for critical founder and member journeys.
+- Data integrity, migration, export, restore, and recovery rehearsals.
+- Security, privacy, and cross-tenant isolation review.
 - Accessibility and responsive QA.
-- Performance and error monitoring.
-- Documentation and user acceptance.
-- Deployment decision and rollback plan.
+- Performance, logging, monitoring, and error handling.
+- Documentation, deployment plan, rollback plan, and operational runbook.
+- User acceptance against the agreed product scope.
 
-**Exit gate:** user explicitly accepts the complete personal workspace.
+**Exit gate:** the Personal Workspace is complete, tested, recoverable, and explicitly accepted by the user.
 
-## After Phase 10 — Academy (deferred)
-Academy planning and implementation begin only after explicit user approval. Existing future Academy notes are retained as deferred requirements; they are not part of this workspace release.
+## After Phase 12 — Academy (deferred)
+
+Academy planning and implementation begin only after Phase 12 acceptance and separate explicit user approval. Academy is not an automatic follow-on task.
 
 ## Dependency order
-Foundation → Live Workspace → Learning operations → Thinking/teaching → Research/projects → Innovation/opportunities → AI Mentor → intelligence → integrations → hardening.
 
-Some design work can overlap, but implementation must respect data and security dependencies. AI Mentor may be prototyped earlier only with mock data and must not be presented as a production feature before its context, privacy, and persistence contracts are ready.
+Repository preservation → architecture/tenancy/security → core application/data foundation → Live Workspace → learning operations → thinking/teaching → research/projects → innovation/opportunities → AI Mentor → intelligence → advanced integrations → invitation-only pilot → hardening and acceptance.
+
+Design work may overlap when useful, but implementation must respect dependencies. Mock-only AI prototypes may be explored earlier, but must not be represented as production features or use real private records before the context, persistence, security, and privacy contracts are ready.
+
+## Phase completion policy
+
+A phase is complete only when:
+1. Its scoped implementation exists.
+2. Its acceptance criteria are met.
+3. Relevant automated tests pass.
+4. Manual verification evidence is recorded.
+5. Known limitations are documented.
+6. The user reviews and accepts the phase.
+
+A plan, mockup, placeholder route, or unverified claim is not completion evidence.
