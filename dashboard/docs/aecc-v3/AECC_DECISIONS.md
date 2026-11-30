@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Decision Register v3.7
+# AECC Personal Workspace — Decision Register v3.8
 
 | ID | Decision | Status | Notes |
 |---|---|---|---|
@@ -26,6 +26,7 @@
 | D-022 | Each account has one default personal workspace and may have additional workspaces later | Agreed | Keep onboarding centred on one default personal workspace. Model account-to-workspace membership as a relationship so optional additional workspaces can be introduced later without redesign. Multi-user personal workspaces remain isolated; shared platform resources are not personal workspaces. Multi-owner collaboration is not implied. |
 | D-023 | Break-glass approval uses a hybrid dual-control model | Agreed | Require a second authorised administrator's approval when available. If a serious, time-critical incident requires action and no second approver is available, one authorised administrator may activate break-glass with documented urgency and justification, minimum necessary scope, strict automatic expiry, tamper-evident audit, prompt member notification subject to narrowly documented notification-delay exceptions, and mandatory independent retrospective review. Exact role, duration, notification and review SLAs remain Phase 1 design items. |
 | D-024 | Account deletion includes a short, disclosed recovery grace period before permanent deletion | Agreed | A member-initiated deletion enters a clearly disclosed, time-limited recovery period; the account and private data are then permanently deleted from active systems. Copies in backups expire under a defined backup lifecycle. A legal or serious security hold may delay deletion only when authorised, narrowly scoped, documented, and reviewed. The exact grace-period duration, hard-delete execution schedule, backup expiry, and hold procedure remain Phase 1 design items. |
+| D-025 | AECC adopts the approved baseline data-retention schedule | Agreed | Account deletion has a 30-day recovery window; rolling backups are retained for 35 days; security audit records and authentication events are retained for 12 months; temporary export archives/download links expire after 24 hours; minimal invitation redemption/security evidence is retained for 90 days; operational metadata is reviewed and unnecessary records removed within 90 days after account closure. Personal workspace records remain while the account is active; uploaded files/previews follow source-file retention; AI conversations remain until member deletion or account deletion; delegated AI context is task-bound and temporary; public portfolio content remains until authorised unpublication/removal, followed by CDN invalidation. Legal and provider-specific validation is a release requirement. |
 
 ## Decision process
 
