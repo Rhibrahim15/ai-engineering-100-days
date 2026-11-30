@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.8
+# AECC Personal Workspace — Session Handoff v4.9
 
 ## Current objective
 
@@ -11,7 +11,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - Roadmap: AECC Roadmap v4.2
 - Backlog: AECC Implementation Backlog v4.3
 - Multi-user policy: AECC Multi-User Platform v1.5
-- Decisions: AECC Decision Register v3.9 (includes D-019 through D-026)
+- Decisions: AECC Decision Register v4.0 (includes D-019 through D-027)
 - Data Model: AECC Data Model v4.3 (continue Phase 1 review)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
@@ -101,6 +101,10 @@ D-025 records approval of the baseline retention schedule: 30-day account-deleti
 
 D-026 records approval of a complete, portable, securely delivered member export. Members may export all authorised workspaces or a selected scope. The package includes JSON records, applicable CSV tables, original uploads, saved/generated artifacts, AI conversation history, relevant settings, metadata/provenance, and a checksum manifest; it excludes credentials/secrets, internal security/audit records, other members' private data, and non-exportable provider-internal data. Delivery requires authenticated ownership, step-up verification for full exports, explicit scope confirmation, an encrypted asynchronous archive, re-authentication, a single-use scoped link, and 24-hour expiry/revocation. Legal and provider-specific portability validation remains a release requirement. This is an approved policy, not an implementation claim.
 
+## Affordability constraint
+
+D-027 records the user's explicit affordability constraint: evaluate genuinely free/no-cost infrastructure and AI options first. Prefer zero-cost options that still satisfy security, privacy, portability, and operational requirements. For every free tier, verify quotas, expiry/inactivity suspension, payment-card requirements, overage and automatic-upgrade behaviour, regional availability, and upgrade triggers. Never activate a paid plan, paid API, recurring commitment, or service that may incur charges without the user's explicit prior approval and a stated cost estimate. Design quotas, rate limits, budget alerts, and kill switches before enabling metered services. If no safe free option exists, explain the gap and offer low-cost alternatives for approval; do not silently incur costs or weaken security.
+
 ## Next execution step
 
-Continue Phase 1 by finalising entity relationships, authorization rules, threat model, break-glass activation and oversight controls, and provider evaluation. Do not begin feature implementation or select a backend/auth provider before the Phase 1 decision gate is satisfied.
+Continue Phase 1 by finalising entity relationships, authorization rules, threat model, break-glass activation and oversight controls, and provider evaluation, applying D-027 free/no-cost-first selection and cost controls. Do not begin feature implementation or select a backend/auth provider before the Phase 1 decision gate is satisfied.
