@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.2
+# AECC Implementation Backlog v4.3
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -26,7 +26,9 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
 - [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
 - [ ] Define export, deletion, retention, and incident-response requirements.
-- [ ] Specify break-glass access: eligible administrators, incident threshold, documented justification, least-privilege scope, activation/approval flow, automatic expiry, tamper-evident audit, member notification, retention, and post-incident review.
+- [ ] Specify hybrid break-glass approval: dual approval by default; documented single-operator emergency path only when serious/time-critical and second approver unavailable; define eligible roles, maximum duration, notification exceptions/SLA, independent reviewer/SLA, audit retention, and escalation.
+- [ ] Threat-model session theft/fixation, account recovery takeover, role escalation, missing tenant filters, invitation leakage/replay, AI retrieval leakage, object-storage access, secret exposure, denial of service/AI spend, audit tampering, and backup compromise.
+- [ ] Define trust boundaries, data classification, severity/likelihood ratings, permission matrix, incident response, and security verification evidence.
 - [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
 - [ ] Record Architecture Decision Records; do not assume another project's provider choice.
 
