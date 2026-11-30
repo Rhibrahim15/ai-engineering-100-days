@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Data Model Baseline v4.1
+# AECC Personal Workspace — Data Model Baseline v4.2
 
 **Status:** Conceptual model for Phase 1 review; no database or persistence implementation is implied.  
 **Important:** this model must be finalised with the tenant-aware architecture before implementation.
@@ -53,6 +53,10 @@
 | Challenge | ChallengeInstance, ChallengeDay, ChallengeEvidence | Each member has an independent instance |
 | Integrations | IntegrationConnection, CredentialReference, PermissionGrant | Scoped to one account/workspace |
 | AI usage | AIEntitlement, AIUsageRecord | Member-level quota and usage; platform aggregate separately |
+
+## Authorization model reference
+
+The canonical role, resource-class, and action matrix is defined in `AECC_AUTHORIZATION_MODEL.md` v1.0. Keep platform roles separate from WorkspaceMembership roles. A platform role does not imply workspace membership or private-content permission. Break-glass access is represented as an expiring, incident-bound grant with separate requester, approver (when applicable), and reviewer references; it must not be represented as a permanent administrator role. AI/service access is represented as a scoped delegation from an authenticated member, not as independent workspace membership.
 
 ## Ownership and access rules
 
