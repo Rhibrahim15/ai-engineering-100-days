@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.6
+# AECC Implementation Backlog v4.7
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -26,6 +26,8 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Define repository ports and application service contracts independent of storage.
 - [ ] Evaluate persistence topology for authoritative server data and optional offline/cache support.
 - [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
+- [ ] Apply D-027 free/no-cost-first evaluation to every infrastructure and AI provider; document quotas, inactivity/expiry rules, payment-card requirements, overage/auto-upgrade behaviour, regional limits, export paths, and safe shutdown before selecting.
+- [ ] Define cost ceilings, per-member quotas, rate limits, budget alerts, and kill switches; obtain explicit user approval before enabling any paid plan or metered service.
 - [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
 - [ ] Implement the approved account-deletion lifecycle: clearly disclose the recovery grace period, permanently delete account/private data from active systems after expiry, propagate deletion to derived stores/providers where supported, and expire backup copies under the defined backup lifecycle; support only authorised, documented, narrowly scoped legal/security holds.
 - [ ] Implement and test D-025 retention schedule: 30-day account-deletion recovery window; 35-day rolling backups; 12-month security audit and authentication-event retention; 24-hour temporary export lifetime; 90-day minimal invitation evidence and post-closure operational-metadata cleanup; source-bound file/preview retention; task-bound AI context; and public-cache invalidation.
