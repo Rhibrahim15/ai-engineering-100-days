@@ -1,4 +1,4 @@
-# AECC Personal Workspace Roadmap v4.1
+# AECC Personal Workspace Roadmap v4.2
 
 **Priority:** complete and accept the founder's private Personal Workspace before beginning Academy development.  
 **Delivery model:** phase-gated, evidence-based implementation.  
@@ -34,7 +34,7 @@
 **Goal:** decide the system boundaries before committing to persistence or backend technology.
 
 - Define founder, member, shared-template, platform-admin, audit, and public-publication data boundaries.
-- Define tenant ownership and authorization requirements for every server operation.
+- Define tenant ownership and authorization requirements for every server operation; each account starts with one default personal workspace, while the membership model can support additional workspaces later.
 - Define domain entities, stable IDs, timestamps, status vocabularies, provenance, and relationships.
 - Define repository ports and application service contracts independent of storage.
 - Evaluate local persistence, remote persistence, offline/cache needs, authentication, hosting, and deployment as one coherent design.
