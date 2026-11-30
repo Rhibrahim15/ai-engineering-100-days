@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Decision Register v3.5
+# AECC Personal Workspace — Decision Register v3.6
 
 | ID | Decision | Status | Notes |
 |---|---|---|---|
@@ -24,6 +24,7 @@
 | D-020 | Authentication and protected workspace routing are core foundation requirements | Agreed | Auth provider is selected in Phase 1; founder sign-in and session-aware routing are implemented in Phase 2; invitation registration remains Phase 11 |
 | D-021 | Platform Owner emergency access to private member content uses a break-glass model | Agreed | Only for serious support/security incidents; requires documented justification, narrowly scoped access, strict time limit, comprehensive audit logging, and member notification. It is not routine browsing or standing access. Detailed controls are a Phase 1 security-design requirement. |
 | D-022 | Each account has one default personal workspace and may have additional workspaces later | Agreed | Keep onboarding centred on one default personal workspace. Model account-to-workspace membership as a relationship so optional additional workspaces can be introduced later without redesign. Multi-user personal workspaces remain isolated; shared platform resources are not personal workspaces. Multi-owner collaboration is not implied. |
+| D-023 | Break-glass approval uses a hybrid dual-control model | Agreed | Require a second authorised administrator's approval when available. If a serious, time-critical incident requires action and no second approver is available, one authorised administrator may activate break-glass with documented urgency and justification, minimum necessary scope, strict automatic expiry, tamper-evident audit, prompt member notification subject to narrowly documented notification-delay exceptions, and mandatory independent retrospective review. Exact role, duration, notification and review SLAs remain Phase 1 design items. |
 
 ## Decision process
 
