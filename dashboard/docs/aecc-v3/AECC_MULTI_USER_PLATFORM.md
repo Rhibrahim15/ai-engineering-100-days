@@ -1,56 +1,65 @@
-# AECC Multi-User Platform — Product Proposal v1.0
+# AECC Multi-User Platform — Product Proposal v1.1
 
-**Status:** Proposed expansion for product review; not an implementation commitment.  
+**Status:** Proposed expansion with invitation policy approved. Other platform decisions remain open.  
 **Relationship:** Extends AECC Personal Workspace v3.0. The founder's personal workspace remains private and is not the template data for members.
 
 ## 1. Vision
 
-Evolve AECC from a single-user personal command centre into a multi-user learning and engineering platform. The platform owner can invite colleagues and learners. Each accepted member receives a newly provisioned, isolated personal workspace with shared platform capabilities and optional integrations.
+Evolve AECC from a single-user personal command centre into a multi-user learning and engineering platform. The platform owner invites colleagues and learners. Each accepted member receives a newly provisioned, isolated personal workspace with shared platform capabilities and optional integrations.
 
-The platform should combine:
+The platform combines:
 - A private personal workspace for every member.
 - Shared, curated learning resources and challenge templates.
 - An administrator console for invitations and platform operations.
 - Optional AI Mentor access with transparent limits and privacy controls.
 - Optional GitHub connection for each individual member.
 
-## 2. Core experience
+## 2. Approved registration policy
 
-1. An administrator creates an invitation campaign or individual invitation.
-2. AECC generates a secure invitation URL and/or human-readable invitation code.
-3. The recipient opens the link, reviews the invitation, and creates an account.
-4. The recipient verifies their email or completes the configured identity check.
-5. The recipient accepts the terms and privacy notice.
-6. AECC provisions a fresh workspace owned by that member.
-7. The member chooses onboarding preferences and may connect GitHub.
-8. The member starts with a clean challenge and learning plan, or optionally imports their own supported data.
+**AECC membership is invitation-only.** Public self-registration is not enabled for the initial rollout.
 
-Invitation acceptance must be atomic and idempotent: repeated clicks or retries must not create duplicate accounts, memberships, or workspaces.
+The approved invitation model is:
+- An administrator creates a unique invitation link from the administrator panel.
+- Each link is single-use: one successful redemption only.
+- Each link has a configured expiry date/time.
+- The administrator can revoke an unused link before it expires.
+- Once successfully redeemed, the link is permanently consumed.
+- Expired, revoked, invalid, or already-used links cannot create an account or provision a workspace.
+- A recipient who misses the expiry or loses a link must request a newly generated invitation.
+
+The link is an enrolment credential, not a login credential, API token, or permanent membership token. After registration, members sign in through their own account authentication method.
+
+The recipient flow:
+1. Opens the invitation link.
+2. Sees the invitation validity and any applicable restrictions.
+3. Creates an account and completes the configured verification.
+4. Accepts the terms and privacy notice.
+5. Redeems the invitation exactly once.
+6. Receives a newly provisioned personal workspace.
+7. Completes onboarding and may optionally connect GitHub.
+
+Invitation redemption and workspace provisioning must be atomic and idempotent. Retries must not create duplicate accounts, memberships, or workspaces. The server must enforce expiry, revocation, and one-time use; client-side checks alone are insufficient.
 
 ## 3. Invitation and access management
 
 The administrator console should support:
-- Create invitation.
-- Set role and allowed features.
-- Set expiry date/time.
-- Set maximum uses (single-use by default).
-- Optionally restrict to specified email addresses or domains.
-- View status: pending, accepted, expired, revoked, exhausted.
+- Create invitation link.
+- Set expiry at creation, with a clear displayed timezone.
+- Optionally bind the invitation to a specified email address.
+- View status: pending, accepted, expired, revoked.
 - Revoke an unused invitation.
-- View basic audit events for creation, redemption, and revocation.
-- Resend or copy invitation link.
+- View creation, redemption, expiry, and revocation audit events.
+- Copy or share the invitation link.
 
 Security requirements:
 - Invitation secrets must be cryptographically random and high entropy.
 - Store only a secure hash of redeemable secrets where feasible.
-- Never use a permanent administrator API token as an invitation code.
+- Never use a permanent administrator API token as an invitation link.
 - Do not put secrets or personal data in analytics URLs or logs.
 - Rate-limit redemption attempts and protect signup against abuse.
-- Bind an invitation to its intended email when configured.
-- A redeemed invitation cannot be reused beyond its allowed use count.
-- Revocation and expiry must be enforced server-side, not only in the UI.
-
-An invitation is a one-time or limited-use enrolment credential. It is not an API access token and must not grant ongoing administrator privileges.
+- Enforce one-time redemption and expiry server-side.
+- Avoid revealing whether an email address has an account through public error messages.
+- Ensure a redeemed link cannot be reused even if the browser retries or a request is replayed.
 
 ## 4. Roles and tenancy
 
@@ -114,7 +123,7 @@ Required controls:
 
 ## 8. Backend and architecture implications
 
-This proposal materially changes the architecture. A local-only IndexedDB application cannot securely provide invitations, account registration, remote member workspaces, central entitlement enforcement, or shared AI quotas.
+A local-only IndexedDB application cannot securely provide invitations, account registration, remote member workspaces, central entitlement enforcement, or shared AI quotas.
 
 Before launching multi-user access, AECC will need a trusted server-side platform boundary, including:
 - Authentication and account lifecycle.
@@ -126,7 +135,7 @@ Before launching multi-user access, AECC will need a trusted server-side platfor
 - Server-mediated AI access if the platform pays for AI.
 - Backup, restore, monitoring, and incident response.
 
-IndexedDB may remain useful as a local cache/offline layer, but it cannot be the authority for membership or access control. A backend/database decision must be made deliberately with threat model, operational cost, deployment, and recovery requirements. No provider is selected by this proposal.
+IndexedDB may remain useful as a local cache/offline layer, but it cannot be the authority for membership or access control. The persistence architecture for the founder's personal workspace and the future multi-user service must be evaluated together before Phase 1 is locked. A backend/database decision must be made deliberately with threat model, operational cost, deployment, and recovery requirements. No provider is selected by this proposal.
 
 ## 9. Data boundaries
 
@@ -145,21 +154,22 @@ Platform administrators should see operational metadata necessary to manage acce
 Do not build the multi-user platform before the single-user domain model and core workflows are understood. However, do not lock the architecture into a single-user-only design.
 
 Recommended sequence:
-1. Finish Phase 0 product and security decisions.
+1. Complete product, tenancy, and security decisions.
 2. Build and validate the founder's personal workspace domain model and core flows.
 3. Evaluate multi-tenant data boundaries and backend requirements before finalising persistence architecture.
-4. Build authentication, tenancy, invitation redemption, and workspace provisioning as a distinct platform phase.
+4. Build authentication, one-time invitation redemption, tenancy, and workspace provisioning as a distinct platform phase.
 5. Add GitHub OAuth and member-level integrations.
 6. Add AI Mentor entitlements, quotas, and cost controls.
 7. Run cross-tenant isolation and security testing before inviting real users.
 
-This may change the order and scope of the original roadmap. Phase 1 should not be finalised as IndexedDB-only until this proposal is reviewed.
-
 ## 11. Acceptance criteria for a future pilot
 
-- Administrator can create, expire, and revoke invitations.
-- A valid invitation provisions exactly one new member workspace.
-- Expired, revoked, exhausted, or invalid invitations are rejected server-side.
+- Administrator can create a unique invitation link with an expiry.
+- A valid link can be redeemed exactly once.
+- Administrator can revoke an unused link.
+- Expired, revoked, invalid, or redeemed links are rejected server-side.
+- A valid invitation provisions exactly one member account and workspace.
+- Repeated redemption requests do not create duplicate records.
 - Two test members cannot read or modify each other's records.
 - Founder personal records are not copied into member workspaces.
 - Shared templates are distinct from member progress.
@@ -170,13 +180,13 @@ This may change the order and scope of the original roadmap. Phase 1 should not 
 
 ## 12. Open decisions
 
-The following are not yet decided:
-- Is the first rollout invitation-only or open registration with invite codes?
+The following remain undecided:
 - Are members peers using AECC independently, or will there eventually be cohorts and facilitators?
 - Which features are included in the initial member entitlement?
 - Will AI be platform-funded, member-funded, or a hybrid?
 - Is GitHub read-only integration sufficient for the first release?
 - What retention, deletion, and support-access policies should apply?
 - Which backend, database, authentication provider, and hosting model meet the requirements and budget?
+- What default invitation lifetime should the administrator panel offer? The administrator must be able to set an expiry; a default duration still needs approval.
 
 Do not silently treat these open questions as approved decisions.
