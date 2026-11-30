@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Data Model Baseline v4.0
+# AECC Personal Workspace — Data Model Baseline v4.1
 
 **Status:** Conceptual model for Phase 1 review; no database or persistence implementation is implied.  
 **Important:** this model must be finalised with the tenant-aware architecture before implementation.
@@ -11,7 +11,9 @@
 - Status values are explicit enums with documented transitions.
 - Relationships use IDs; avoid copying mutable records across modules.
 - Deletion, archival, retention, and export semantics must be defined before implementation.
-- Every private workspace record is owned by a workspace and must be scoped to its authenticated owner.
+- Every private workspace record is owned by a workspace and must be scoped through an authenticated account's active WorkspaceMembership.
+- Each account receives one default personal workspace at onboarding. The data model supports additional workspaces through explicit membership rows; additional workspace creation is a later capability, not a Phase 2 requirement.
+- A workspace has an explicit owner account and membership records. The initial personal-workspace model does not imply multi-owner/team collaboration.
 - Never trust a client-supplied ownerId or workspaceId as authorization.
 
 ## Platform and tenancy entities
@@ -19,8 +21,8 @@
 | Domain | Entities | Key relationships |
 |---|---|---|
 | Identity | Account, AccountVerification, AuthSession, RecoveryRequest | Account owns memberships |
-| Membership | Membership, Role, Permission | Membership joins account to workspace/platform scope |
-| Workspace | Workspace, WorkspaceSettings, WorkspaceProvisioning | Workspace is the security boundary for personal records |
+| Membership | Membership, Role, Permission | Membership joins an account to a workspace or platform scope; role is scoped to that relationship |
+| Workspace | Workspace, WorkspaceMembership, WorkspaceSettings, WorkspaceProvisioning | Each account receives one default personal workspace; the membership relation supports optional additional workspaces later. Workspace is the security boundary for personal records |
 | Invitations | Invitation, InvitationRedemption | Invitation created by admin; one successful redemption |
 | Shared resources | CurriculumTemplate, CurriculumVersion, ChallengeTemplate, ResourceVersion | Versioned shared content; no member progress stored here |
 | Administration | AdminOperation, Entitlement, UsageAggregate | Operational metadata only |
@@ -55,7 +57,7 @@
 ## Ownership and access rules
 
 - Private workspace entities must carry workspace ownership, directly or through an unambiguous parent relation.
-- Every remote query and mutation must derive the authorized workspace from the authenticated server-side principal.
+- Every remote query and mutation must derive the authorized workspace from the authenticated server-side principal and a validated WorkspaceMembership; never accept a workspace ID from the client without checking membership and permission.
 - Platform admin records do not grant access to private workspace content.
 - Shared templates are read-only/versioned platform resources; personal progress and customisations belong to the member workspace.
 - Founder workspace data is never copied into member workspaces.
@@ -102,4 +104,5 @@ Analytics, streaks, totals, summaries, and timelines should be computed from aut
 - Tests for every supported schema version.
 - No silent dropping of unknown fields during import/export.
 - Explicit owner/workspace assignment for legacy single-user records.
+- Create exactly one default personal workspace and owner membership for each account during initial provisioning; additional workspace membership must be explicit and separately authorized.
 - Tenant migration must be tested for cross-workspace leakage and orphaned records.
