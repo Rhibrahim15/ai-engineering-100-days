@@ -32,6 +32,10 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 ## Phase 2 — Core application and data foundation (P0)
 
 - [ ] Incrementally modularise app shell and routing.
+- [ ] Build an accessible, lightweight animated splash using the actual AECC logo; respect reduced-motion preferences.
+- [ ] Implement founder login using the Phase 1-selected authentication provider; no hardcoded credentials or client-only mock login.
+- [ ] Implement splash/session-check/login/workspace routing, including session restoration, expiry, sign-out, loading, and error states.
+- [ ] Protect private workspace routes and verify unauthenticated access is denied.
 - [ ] Define domain types and validation schemas.
 - [ ] Define repository interfaces and application use cases.
 - [ ] Implement approved persistence adapter(s), versioned schemas, and migrations.
