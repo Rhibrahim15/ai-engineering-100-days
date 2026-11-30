@@ -1,4 +1,4 @@
-# AECC Multi-User Platform — Product Proposal v1.2
+# AECC Multi-User Platform — Product Proposal v1.3
 
 **Status:** Proposed expansion with invitation policy and default lifetime approved. Other platform decisions remain open.  
 **Relationship:** Extends AECC Personal Workspace v3.0. The founder's personal workspace remains private and is not the template data for members.
