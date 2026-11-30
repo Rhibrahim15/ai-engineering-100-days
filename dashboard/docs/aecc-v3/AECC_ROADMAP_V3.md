@@ -54,12 +54,16 @@
 - Implement domain types, validation, IDs, repository interfaces, and application use cases.
 - Implement the approved persistence adapter(s), schema versioning, and migrations.
 - Keep browser storage behind adapters; IndexedDB may be used for offline/cache/local capability where appropriate, not as authority for membership or access control.
+- Implement the branded animated splash screen using the approved AECC logo; respect reduced-motion preferences and keep the transition lightweight.
+- Implement the login screen and founder sign-in using the Phase 1-selected authentication provider; do not use hardcoded credentials or client-only mock authentication.
+- Implement session-aware entry routing: splash/session check → workspace for a valid session, otherwise login; handle expiry, sign-out, loading, and authentication errors.
+- Protect workspace routes and ensure unauthenticated users cannot access private workspace data.
 - Implement settings and device-local clock/timezone behaviour.
 - Implement domain activity events and auditable activity records.
 - Implement validated export/import, backup, restore, and recovery.
 - Add unit, integration, migration, and data-integrity tests.
 
-**Exit gate:** representative records can be created, read, updated, deleted, reloaded, exported, restored, and migrated without loss; ownership boundaries are enforced by the architecture.
+**Exit gate:** founder sign-in, session restoration, expiry, sign-out, and protected routing work with the selected provider; the actual AECC logo is used in the splash; representative records can be created, read, updated, deleted, reloaded, exported, restored, and migrated without loss; ownership boundaries are enforced by the architecture.
 
 ## Phase 3 — Live Workspace
 
