@@ -19,6 +19,8 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Define founder workspace, member workspace, shared-template, admin, audit, and public-publication boundaries.
 - [ ] Define account, membership, workspace, role, and tenant ownership semantics, including one default personal workspace per account and a relationship model that can support additional workspaces later.
 - [ ] Define server-side authorization rules and tenant-scoped repository contracts.
+- [ ] Finalise and implement the role/resource/action permission matrix in `AECC_AUTHORIZATION_MODEL.md`; keep platform and workspace roles separate.
+- [ ] Define scoped, revocable AI/integration delegation and authorization checks for background jobs, files, search, exports, and tool execution.
 - [ ] Define shared curriculum/challenge template versioning and separate member progress.
 - [ ] Define domain entities, stable IDs, timestamps, status vocabulary, provenance, and relationships.
 - [ ] Define repository ports and application service contracts independent of storage.
