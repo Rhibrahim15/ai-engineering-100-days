@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Data Model Baseline v4.2
+# AECC Personal Workspace — Data Model Baseline v4.3
 
 **Status:** Conceptual model for Phase 1 review; no database or persistence implementation is implied.  
 **Important:** this model must be finalised with the tenant-aware architecture before implementation.
@@ -57,6 +57,10 @@
 ## Authorization model reference
 
 The canonical role, resource-class, and action matrix is defined in `AECC_AUTHORIZATION_MODEL.md` v1.0. Keep platform roles separate from WorkspaceMembership roles. A platform role does not imply workspace membership or private-content permission. Break-glass access is represented as an expiring, incident-bound grant with separate requester, approver (when applicable), and reviewer references; it must not be represented as a permanent administrator role. AI/service access is represented as a scoped delegation from an authenticated member, not as independent workspace membership.
+
+## Data governance reference
+
+The canonical data classes, inheritance rules, trust boundaries, lifecycle requirements, and preliminary threat ratings are defined in `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0. Classification applies to derived content (including embeddings, indexes, summaries, previews, caches, exports, logs, and backups). Every entity and derived artifact must retain ownership, provenance, classification, and retention/deletion semantics where applicable. Publication is a separate sanitised projection with explicit approval and revocation.
 
 ## Ownership and access rules
 
