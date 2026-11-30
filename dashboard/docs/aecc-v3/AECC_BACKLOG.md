@@ -31,6 +31,9 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Specify hybrid break-glass approval: dual approval by default; documented single-operator emergency path only when serious/time-critical and second approver unavailable; define eligible roles, maximum duration, notification exceptions/SLA, independent reviewer/SLA, audit retention, and escalation.
 - [ ] Threat-model session theft/fixation, account recovery takeover, role escalation, missing tenant filters, invitation leakage/replay, AI retrieval leakage, object-storage access, secret exposure, denial of service/AI spend, audit tampering, and backup compromise.
 - [ ] Define trust boundaries, data classification, severity/likelihood ratings, permission matrix, incident response, and security verification evidence.
+- [ ] Finalise per-class retention, archival, deletion, legal hold, backup expiry, and deletion propagation requirements.
+- [ ] Define provider data residency, AI retention/training/subprocessor requirements, and cross-boundary transfer review.
+- [ ] Define export protection, temporary artifact expiry, backup RPO/RTO, restore frequency, and named residual-risk acceptance authority.
 - [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
 - [ ] Record Architecture Decision Records; do not assume another project's provider choice.
 
