@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+<rect width="1600" height="500" fill="#0B0F14"/>
+<g opacity=".38" stroke="#2B3745" stroke-width="1">
+<path d="M0 40H1600"/><path d="M0 80H1600"/><path d="M0 120H1600"/><path d="M0 160H1600"/><path d="M0 200H1600"/><path d="M0 240H1600"/><path d="M0 280H1600"/><path d="M0 320H1600"/><path d="M0 360H1600"/><path d="M0 400H1600"/><path d="M0 440H1600"/><path d="M0 480H1600"/>
+<path d="M40 0V500"/><path d="M80 0V500"/><path d="M120 0V500"/><path d="M160 0V500"/><path d="M200 0V500"/><path d="M240 0V500"/><path d="M280 0V500"/><path d="M320 0V500"/><path d="M360 0V500"/><path d="M400 0V500"/><path d="M440 0V500"/><path d="M480 0V500"/><path d="M520 0V500"/><path d="M560 0V500"/><path d="M600 0V500"/><path d="M640 0V500"/><path d="M680 0V500"/><path d="M720 0V500"/><path d="M760 0V500"/><path d="M800 0V500"/><path d="M840 0V500"/><path d="M880 0V500"/><path d="M920 0V500"/><path d="M960 0V500"/><path d="M1000 0V500"/><path d="M1040 0V500"/><path d="M1080 0V500"/><path d="M1120 0V500"/><path d="M1160 0V500"/><path d="M1200 0V500"/><path d="M1240 0V500"/><path d="M1280 0V500"/><path d="M1320 0V500"/><path d="M1360 0V500"/><path d="M1400 0V500"/><path d="M1440 0V500"/><path d="M1480 0V500"/><path d="M1520 0V500"/><path d="M1560 0V500"/>
+</g>
+<g transform="translate(115 118)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="180" height="180" role="img" aria-label="AECC mark">
+  <rect width="512" height="512" rx="112" fill="#0B0F14"/>
+  <path d="M146 366V146Q146 126 166 126H346Q366 126 366 146V286" fill="none" stroke="#7296D8" stroke-width="30" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M146 366H292" fill="none" stroke="#7296D8" stroke-width="30" stroke-linecap="square"/>
+  <path d="M183 330L255 176L327 330" fill="none" stroke="#E8EDF3" stroke-width="32" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M214 270H296" fill="none" stroke="#E8EDF3" stroke-width="27" stroke-linecap="square"/>
+  <path d="M327 330H382" fill="none" stroke="#69B8AE" stroke-width="22" stroke-linecap="square"/>
+  <path d="M366 366H405" fill="none" stroke="#D6A86A" stroke-width="22" stroke-linecap="square"/>
+</svg></g>
+<text x="340" y="240" fill="#E8EDF3" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="100" font-weight="700" letter-spacing="5">AECC</text>
+<text x="345" y="300" fill="#7296D8" font-family="IBM Plex Mono, monospace" font-size="27" letter-spacing="5">AI ENGINEERING COMMAND CENTRE</text>
+<text x="345" y="370" fill="#9AA7B5" font-family="Inter, Arial, sans-serif" font-size="25">Learn with intention. Build with evidence.</text>
+<path d="M345 405H760" stroke="#7296D8" stroke-width="4"/>
+<path d="M760 405H840" stroke="#69B8AE" stroke-width="4"/>
+<path d="M840 405H890" stroke="#D6A86A" stroke-width="4"/>
+</svg>

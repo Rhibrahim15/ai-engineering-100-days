@@ -1,0 +1,14 @@
+:root {
+  --aecc-canvas: #0B0F14;
+  --aecc-surface: #131A23;
+  --aecc-elevated: #1B2531;
+  --aecc-border: #2B3745;
+  --aecc-primary: #7296D8;
+  --aecc-secondary: #69B8AE;
+  --aecc-accent: #D6A86A;
+  --aecc-text: #E8EDF3;
+  --aecc-muted: #9AA7B5;
+  --aecc-font-display: "Space Grotesk", "Inter", sans-serif;
+  --aecc-font-body: "Inter", "DM Sans", sans-serif;
+  --aecc-font-mono: "IBM Plex Mono", monospace;
+}

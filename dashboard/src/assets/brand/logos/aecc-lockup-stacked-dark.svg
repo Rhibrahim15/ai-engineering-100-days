@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="620" viewBox="0 0 600 620" role="img" aria-label="AECC stacked logo">
+  <rect width="600" height="620" rx="24" fill="#0B0F14"/>
+  <g transform="translate(190 55)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="220" height="220" role="img" aria-label="AECC mark">
+  <rect width="512" height="512" rx="112" fill="#0B0F14"/>
+  <path d="M146 366V146Q146 126 166 126H346Q366 126 366 146V286" fill="none" stroke="#7296D8" stroke-width="30" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M146 366H292" fill="none" stroke="#7296D8" stroke-width="30" stroke-linecap="square"/>
+  <path d="M183 330L255 176L327 330" fill="none" stroke="#E8EDF3" stroke-width="32" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M214 270H296" fill="none" stroke="#E8EDF3" stroke-width="27" stroke-linecap="square"/>
+  <path d="M327 330H382" fill="none" stroke="#69B8AE" stroke-width="22" stroke-linecap="square"/>
+  <path d="M366 366H405" fill="none" stroke="#D6A86A" stroke-width="22" stroke-linecap="square"/>
+</svg></g>
+  <text x="300" y="390" text-anchor="middle" fill="#E8EDF3" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="5">AECC</text>
+  <text x="300" y="442" text-anchor="middle" fill="#9AA7B5" font-family="IBM Plex Mono, monospace" font-size="19" letter-spacing="2">AI ENGINEERING COMMAND CENTRE</text>
+</svg>

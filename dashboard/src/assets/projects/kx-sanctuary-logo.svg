@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 64" role="img" aria-labelledby="title">
+<title id="title">KX Sanctuary OS mark</title>
+<path d="M14 9 V55 M42 9 L20 32 L42 55 M20 32 H14" fill="none" stroke="#F4F4F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59 23 V41 M78 23 V41 M59 23 C48 23 48 9 59 9 C65 9 68 13 68 19 V45 C68 55 59 59 53 53 C48 48 51 41 59 41 H78 C89 41 89 55 78 55 C72 55 69 51 69 45 V19 C69 9 78 5 84 11 C90 17 86 23 78 23 H59" fill="none" stroke="#F4F4F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
