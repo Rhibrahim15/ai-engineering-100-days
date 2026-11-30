@@ -1,4 +1,4 @@
-# AECC Implementation Backlog v4.3
+# AECC Implementation Backlog v4.4
 
 This backlog follows AECC Roadmap v4.0. Items are proposed until implementation evidence and acceptance are recorded.  
 Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = later enhancement.
@@ -27,7 +27,8 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Evaluate persistence topology for authoritative server data and optional offline/cache support.
 - [ ] Evaluate backend/database/auth/hosting choices against security, cost, operations, portability, backups, and recovery.
 - [ ] Define invitation lifecycle, account recovery, atomic provisioning, idempotency, and replay protection.
-- [ ] Define export, deletion, retention, and incident-response requirements.
+- [ ] Implement the approved account-deletion lifecycle: clearly disclose the recovery grace period, permanently delete account/private data from active systems after expiry, propagate deletion to derived stores/providers where supported, and expire backup copies under the defined backup lifecycle; support only authorised, documented, narrowly scoped legal/security holds.
+- [ ] Define exact grace-period duration, hard-delete execution schedule, legal/security hold workflow, per-class retention, backup expiry, and incident-response requirements.
 - [ ] Specify hybrid break-glass approval: dual approval by default; documented single-operator emergency path only when serious/time-critical and second approver unavailable; define eligible roles, maximum duration, notification exceptions/SLA, independent reviewer/SLA, audit retention, and escalation.
 - [ ] Threat-model session theft/fixation, account recovery takeover, role escalation, missing tenant filters, invitation leakage/replay, AI retrieval leakage, object-storage access, secret exposure, denial of service/AI spend, audit tampering, and backup compromise.
 - [ ] Define trust boundaries, data classification, severity/likelihood ratings, permission matrix, incident response, and security verification evidence.
