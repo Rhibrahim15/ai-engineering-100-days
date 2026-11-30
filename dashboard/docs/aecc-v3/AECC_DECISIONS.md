@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Decision Register v3.1
+# AECC Personal Workspace — Decision Register v3.2
 
 | ID | Decision | Status | Notes |
 |---|---|---|---|
@@ -15,8 +15,9 @@
 | D-011 | Seven learning pillars and eight-stage AECC method retained | Existing product framework | Changes require explicit review |
 | D-012 | Neon/PostgreSQL is not selected for AECC by virtue of another project | Guardrail | Evaluate only if future backend need is established |
 | D-013 | AECC initial membership is invitation-only | Agreed | No public self-registration for initial rollout |
-| D-014 | Invitation links are unique, single-use, and expiring | Agreed | Admin sets expiry; unused links can be revoked; redeemed links cannot be reused |
+| D-014 | Invitation links are unique, single-use, and expiring | Agreed | Admin can set custom expiry and revoke unused links; redeemed links cannot be reused |
 | D-015 | Invitation links are enrolment credentials, not login/API credentials | Agreed | Members authenticate through their own account after registration |
+| D-016 | Default invitation link expiry is seven days | Agreed | Admin may choose a custom expiry per invitation and revoke an unused link |
 
 ## Decision process
 New architectural or product decisions must record context, options, consequences, and migration impact. Proposed decisions remain proposals until explicitly approved. This register should be updated when the user confirms or changes a decision.
