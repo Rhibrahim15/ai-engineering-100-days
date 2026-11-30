@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.2
+# AECC Personal Workspace — Session Handoff v4.3
 
 ## Current objective
 
@@ -7,15 +7,15 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 ## Canonical planning documents
 
 - Product Specification: AECC Product v4.0
-- Architecture: AECC Architecture v4.2
+- Architecture: AECC Architecture v4.3
 - Roadmap: AECC Roadmap v4.2
 - Backlog: AECC Implementation Backlog v4.2
-- Multi-user policy: AECC Multi-User Platform v1.4
-- Decisions: AECC Decision Register v3.5 (includes D-019 through D-022)
+- Multi-user policy: AECC Multi-User Platform v1.5
+- Decisions: AECC Decision Register v3.6 (includes D-019 through D-023)
 - Data Model: AECC Data Model v4.1 (continue Phase 1 review)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
-- Test strategy: AECC Test Strategy v2.0 (extend with implementation-specific auth/session tests as needed)
+- Test strategy: AECC Test Strategy v2.1 (extend with implementation-specific auth/session tests as needed)
 
 ## Verified current-state facts
 
@@ -46,7 +46,7 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 - One successful redemption permanently consumes the link.
 - Each member receives a fresh isolated workspace and independent challenge instance.
 - Shared templates and personal progress remain separate.
-- Routine admin access to private member content is prohibited. The approved exception is break-glass emergency access for serious support/security incidents, with documented justification, narrow scope, strict automatic expiry, comprehensive audit logging, member notification, and post-incident review.
+- Routine admin access to private member content is prohibited. Break-glass uses hybrid approval: dual-control by default when a second authorised administrator is available; a single authorised administrator may activate only for a serious, time-critical incident when a second approver is unavailable or unsafe to wait for. The emergency path requires documented rationale, least-privilege scope, automatic expiry, tamper-evident audit, member notification (with only narrowly justified and reviewed delay), and mandatory independent retrospective review.
 - Each account receives one default personal workspace. The account-to-workspace membership model supports additional workspaces later; this does not approve shared/team workspaces or multi-owner collaboration.
 - GitHub integration is optional per member.
 - AI Mentor access requires usage/cost controls and privacy boundaries.
@@ -78,6 +78,8 @@ The earlier Day 01 attempt is superseded. The fresh challenge baseline is 0/100;
 The v4.2 roadmap, architecture, product scope, backlog, data model v4.1, test strategy, multi-user policy v1.4, authentication/entry UX, decision register v3.5, and this handoff are the canonical planning documents.
 
 ## Phase 1 status
+
+D-023 records the user's approval of the hybrid break-glass model. The architecture and test strategy now describe the default dual-control path and constrained single-operator emergency exception. Exact eligible roles, maximum duration, notification-delay criteria/SLA, reviewer assignment/SLA, and audit retention remain open Phase 1 design items.
 
 D-021 approves break-glass emergency administrator access under strict controls. D-022 approves one default personal workspace per account with a relationship model that can support additional workspaces later. Exact workspace-creation, membership, and role constraints remain part of Phase 1 design.
 
