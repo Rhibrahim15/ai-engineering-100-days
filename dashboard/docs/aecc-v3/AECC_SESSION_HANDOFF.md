@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.9
+# AECC Personal Workspace — Session Handoff v5.0
 
 ## Current objective
 
@@ -105,6 +105,10 @@ D-026 records approval of a complete, portable, securely delivered member export
 
 D-027 records the user's explicit affordability constraint: evaluate genuinely free/no-cost infrastructure and AI options first. Prefer zero-cost options that still satisfy security, privacy, portability, and operational requirements. For every free tier, verify quotas, expiry/inactivity suspension, payment-card requirements, overage and automatic-upgrade behaviour, regional availability, and upgrade triggers. Never activate a paid plan, paid API, recurring commitment, or service that may incur charges without the user's explicit prior approval and a stated cost estimate. Design quotas, rate limits, budget alerts, and kill switches before enabling metered services. If no safe free option exists, explain the gap and offer low-cost alternatives for approval; do not silently incur costs or weaken security.
 
+## Provider evaluation status
+
+A preliminary free/no-cost-first provider evaluation is recorded in `AECC_PROVIDER_EVALUATION.md` v0.1 (desk-research snapshot dated 30 November 2026). Candidate families include Cloudflare Pages/Workers/D1/R2, Neon Postgres, Supabase, Better Auth, Clerk, Firebase Spark, and local/open-weight AI. Candidate A (Cloudflare Pages + Workers + Neon Postgres + Better Auth + optional R2) is the leading candidate for deeper proof-of-fit, not a selected or approved stack. Supabase and a Cloudflare-native D1 option remain comparison alternatives. Important free-tier risks include Supabase inactivity pausing and lack of automatic free backups, Cloudflare D1 daily hard quota enforcement, R2 billing activation/overage verification, and Vercel Hobby's personal/non-commercial restriction. No provider account, paid plan, billing method, production database, or integration has been created or selected. Provider terms, quotas, regions, card requirements, overage behaviour, and legal/provider-specific privacy requirements must be rechecked before selection.
+
 ## Next execution step
 
-Continue Phase 1 by finalising entity relationships, authorization rules, threat model, break-glass activation and oversight controls, and provider evaluation, applying D-027 free/no-cost-first selection and cost controls. Do not begin feature implementation or select a backend/auth provider before the Phase 1 decision gate is satisfied.
+Continue Phase 1 by finalising entity relationships, authorization rules, threat model, break-glass activation and oversight controls, and provider evaluation using `AECC_PROVIDER_EVALUATION.md`, applying D-027 free/no-cost-first selection and cost controls. Next, create a weighted comparison and propose disposable proof-of-fit tests; obtain explicit approval before provisioning any provider resources. Do not begin feature implementation or select a backend/auth provider before the Phase 1 decision gate is satisfied.
