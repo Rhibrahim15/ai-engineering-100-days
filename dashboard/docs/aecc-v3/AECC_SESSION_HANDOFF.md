@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v4.4
+# AECC Personal Workspace — Session Handoff v4.5
 
 ## Current objective
 
@@ -7,16 +7,17 @@ Complete the founder's private AECC Personal Workspace, then run an invitation-o
 ## Canonical planning documents
 
 - Product Specification: AECC Product v4.0
-- Architecture: AECC Architecture v4.3
+- Architecture: AECC Architecture v4.5
 - Roadmap: AECC Roadmap v4.2
 - Backlog: AECC Implementation Backlog v4.3
 - Multi-user policy: AECC Multi-User Platform v1.5
 - Decisions: AECC Decision Register v3.6 (includes D-019 through D-023)
-- Data Model: AECC Data Model v4.2 (continue Phase 1 review)
+- Data Model: AECC Data Model v4.3 (continue Phase 1 review)
 - Authentication and entry UX: AECC Authentication and Entry UX v1.0
 - AI Mentor contract: AECC AI Mentor v1.0
-- Test strategy: AECC Test Strategy v2.2
-- Authorization model: AECC Authorization and Permission Model v1.0 (extend with implementation-specific auth/session tests as needed)
+- Test strategy: AECC Test Strategy v2.3
+- Authorization model: AECC Authorization and Permission Model v1.1
+- Data governance: AECC Data Governance and Trust Boundaries v1.0
 
 ## Verified current-state facts
 
@@ -87,6 +88,10 @@ D-021 approves break-glass emergency administrator access under strict controls.
 ## Authorization model status
 
 The proposed Phase 1 permission matrix is documented in `AECC_AUTHORIZATION_MODEL.md` v1.0. It separates platform roles, workspace membership, break-glass requester/approver/reviewer capabilities, and delegated AI/service identities. The matrix is a security-design baseline, not an implementation claim. Remaining decisions include exact role eligibility, step-up authentication, break-glass duration, notification/review SLAs, audit retention, and emergency escalation. The user has agreed to proceed with this design work; no specific permission exceptions beyond previously approved decisions should be treated as separately approved without confirmation.
+
+## Data governance and trust-boundary status
+
+The user approved proceeding with data classification, trust boundaries, data lifecycle, and threat severity. These are documented in `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0 and referenced by the architecture, data model, authorization model, and test strategy. Initial risk ratings are qualitative inherent-risk estimates, not measured residual risk. Retention periods, deletion grace/legal holds, backup expiry, provider residency/AI terms, encryption/key management, RPO/RTO, incident SLAs, and residual-risk ownership remain open Phase 1 decisions.
 
 ## Next execution step
 
