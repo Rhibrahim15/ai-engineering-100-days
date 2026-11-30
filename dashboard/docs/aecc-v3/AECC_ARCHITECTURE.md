@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Architecture v4.0
+# AECC Personal Workspace — Architecture v4.1
 
 **Status:** Target architecture and decision framework. Proposed components are not claims of implementation.  
 **Primary constraint:** preserve the existing public portfolio and 100-day challenge automation.  
