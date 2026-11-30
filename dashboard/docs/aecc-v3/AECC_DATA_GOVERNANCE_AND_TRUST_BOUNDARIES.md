@@ -1,4 +1,4 @@
-# AECC Data Governance and Trust Boundaries v1.2
+# AECC Data Governance and Trust Boundaries v1.3
 
 **Status:** Phase 1 security-design baseline. These are target requirements, not claims of implemented controls. Classification labels, lifecycle rules, and preliminary threat ratings must be reviewed before implementation and revisited as the platform evolves.
 
@@ -86,6 +86,16 @@ Deletion is not complete merely because a UI row disappears. The system must acc
 | Backups | Rolling 35-day retention | Restrict and encrypt; deletion from active systems does not imply immediate erasure from existing backup snapshots |
 | Public portfolio content | Until authorised unpublication or removal | Invalidate CDN/public caches after unpublication or removal |
 
+**Approved export policy (D-026):**
+
+- **Scope:** a member can request a complete export of all workspaces they are authorised to access, or select a workspace/scope. An export never crosses an account/workspace authorization boundary.
+- **Contents:** structured records in JSON; tabular records in CSV where applicable; original uploaded files; saved/generated artifacts; AI conversation history; relevant user settings; timestamps, relationships, provenance, and a manifest with file checksums. Include a human-readable index/summary where practical, but machine-readable content is authoritative.
+- **Excluded data:** passwords, authentication/session secrets, recovery tokens, private keys, internal security/audit records, other members' private data, and provider-internal data that AECC cannot lawfully or technically export. Shared platform resources are represented by stable references/version identifiers rather than copied into the member's private archive.
+- **Authorization:** require an authenticated account owner and server-side scope checks. Require step-up verification for a full-account export, explicit confirmation of the requested scope, and re-authorization when the archive is downloaded.
+- **Delivery:** generate asynchronously; protect temporary archives with encryption at rest and in transit; use a single-use, narrowly scoped download link; expire both link and temporary archive 24 hours after generation; support revocation and regeneration on request. Do not expose permanent public URLs.
+- **Audit:** record requester/account, scope, request and completion times, outcome, archive expiry, download/revocation events, and relevant security metadata. Do not copy export contents or sensitive payloads into ordinary logs.
+- **Release validation:** verify applicable legal portability/access requirements and provider-specific export/deletion limitations before launch. If a provider's data cannot be exported, disclose the limitation before the member connects or transfers that data.
+
 **Account-deletion timeline:** a verified member request enters a 30-day recovery window. During that period, normal account access is disabled, active sessions and credentials are revoked, and the member may cancel deletion through verified recovery. At the end of the window, permanently delete the account and private data from active systems and propagate deletion to supported indexes, object storage, caches, previews, derived records, and provider interfaces. Backup copies expire through the rolling 35-day schedule. Restores must reapply deletion records so deleted accounts are not silently resurrected. Any legal or serious security hold must be authorised, narrowly scoped, documented, time-bounded, and reviewed.
 
 **Release condition:** legal and provider-specific validation of this schedule is mandatory before launch. Confirm applicable law, contractual retention/deletion capabilities, provider regions and subprocessors, and any mandatory retention or erasure requirements. Where a provider cannot meet the approved handling requirements, do not transfer the affected data to that provider.
@@ -133,7 +143,7 @@ Threat owners and risk acceptance authority must be assigned before launch. A Cr
 
 - Define archival triggers and verify the approved D-025 retention schedule against applicable law and selected-provider contracts before release.
 - Implement and test the 30-day deletion recovery window, hard-delete execution, 35-day backup expiry, legal/security hold workflow, and restore-time deletion replay.
-- Export format, export confirmation and download-link lifetime.
+- Implement and test D-026 export scope, JSON/CSV package, file/artifact inclusion, excluded-data rules, step-up verification, encrypted temporary archive, single-use 24-hour download, revocation, and metadata-only audit; validate legal/provider portability constraints before release.
 - Data residency and acceptable provider jurisdictions.
 - AI provider retention/training requirements and acceptable subprocessors.
 - Encryption/key-management expectations and recovery access.
