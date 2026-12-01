@@ -1,4 +1,4 @@
-# AECC Personal Workspace — Session Handoff v5.2
+# AECC Personal Workspace — Session Handoff v5.3
 
 ## Current objective
 
@@ -134,3 +134,12 @@ The available connected tools do not provide direct Cloudflare or Neon account p
 ## Immediate next step
 
 Prepare the minimal Worker + Neon test harness and setup checklist, with synthetic fixtures and explicit teardown instructions. Before creating hosted resources, verify account eligibility, card/billing requirements, plan limits, overage behaviour, and region from the provider's current UI/docs. If the free-only path cannot be confirmed, stop and ask the user before proceeding.
+
+
+## Provider account readiness update
+
+On 1 December 2026, the user confirmed existing Cloudflare and Neon accounts are both on free plans, with no billing method and no paid subscription configured. This is account readiness only: no Worker, Neon project/database, production resource, or integration has yet been created. The previously approved Candidate A disposable proof-of-fit boundary remains unchanged: Cloudflare Workers + Neon PostgreSQL, synthetic data only, no R2, no production domain/data, no payment method, no paid plan, and no automatic upgrade. Before creating each resource, verify the provider UI still shows the free/no-billing path and stop if billing activation or unclear overage behaviour appears.
+
+## Immediate next step
+
+Guide the user through creating one disposable Neon project/database on the free plan. Use a clearly marked test name and region chosen after checking availability/latency and provider terms. Do not ask the user to paste credentials or connection strings into chat. Store secrets only in the provider's secure interface or an approved secret-entry flow. Then prepare a minimal Worker connection test with synthetic data and explicit teardown instructions.
