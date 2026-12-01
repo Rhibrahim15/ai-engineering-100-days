@@ -135,3 +135,8 @@ Use `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0 as the canonical definit
 - Break-glass dual-control and emergency single-operator paths are independently testable.
 - Audit evidence is sufficient for accountability without unnecessarily duplicating private content.
 - Remaining policy parameters are decided before implementation.
+
+
+## Identity propagation reference
+
+Use [AECC_IDENTITY_AND_SESSION_PROPAGATION.md](./AECC_IDENTITY_AND_SESSION_PROPAGATION.md) v1.0 as the detailed contract for deriving the principal from a verified session and carrying it through workspace authorization and database transactions. The permission model assumes this server-created principal; caller-supplied account/owner/role/workspace values are never authority. The PostgreSQL `app.user_id` setting is only a transaction-local context carrier set by trusted server code after authentication; it is not authentication by itself. Implementation and provider-specific session choices remain pending the Phase 1 decision gate.
