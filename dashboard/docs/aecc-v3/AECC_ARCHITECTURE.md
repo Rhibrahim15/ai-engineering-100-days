@@ -285,3 +285,8 @@ The emergency single-operator route is `requested → emergency-activated → ac
 ### 10.2 Threat-model design work still open
 
 Phase 1 must assign severity/likelihood, identify trust boundaries and data classifications, define the role/permission matrix, specify session and recovery controls, model account/workspace lifecycle abuse, set incident response and notification SLAs, choose audit retention/integrity mechanism, define backup threat separation, and evaluate provider controls. Exact break-glass duration, role eligibility, notification exceptions, reviewer SLA, and retention must be decided before implementation.
+
+
+## 16. Identity and session propagation design
+
+The detailed Phase 1 identity/session contract is maintained in [AECC_IDENTITY_AND_SESSION_PROPAGATION.md](./AECC_IDENTITY_AND_SESSION_PROPAGATION.md) v1.0. It defines the verified-session-to-server-principal flow, workspace authorization sequence, transaction-local database context, background-job delegation, failure behaviour, and required tests. The design is a proposal, not an implementation claim. In particular, PostgreSQL `app.user_id` is only a trusted-server-set transaction context carrier; it is not an independent authentication boundary. Provider selection and Phase 1 acceptance remain open.
