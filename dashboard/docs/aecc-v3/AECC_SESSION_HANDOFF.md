@@ -143,3 +143,20 @@ On 1 December 2026, the user confirmed existing Cloudflare and Neon accounts are
 ## Immediate next step
 
 Guide the user through creating one disposable Neon project/database on the free plan. Use a clearly marked test name and region chosen after checking availability/latency and provider terms. Do not ask the user to paste credentials or connection strings into chat. Store secrets only in the provider's secure interface or an approved secret-entry flow. Then prepare a minimal Worker connection test with synthetic data and explicit teardown instructions.
+
+
+## Database proof-of-fit update — 1 December 2026
+
+The disposable Candidate A test has now been completed. Verified topology: Cloudflare Worker `aecc-pof-worker` → Hyperdrive binding `aecc-pof-runtime` → Neon PostgreSQL `neondb`. The isolated test schema was `aecc_pof`; its tables were `workspaces`, `memberships`, and `test_records`. A dedicated `aecc_pof_runtime` role was used, with no superuser, BYPASSRLS, role-creation, or database-creation privileges.
+
+RLS and FORCE ROW LEVEL SECURITY were confirmed on all three tables. Six policies were assigned to the runtime role. The Worker harness reported **14/14 checks passed** for the tested synthetic-identity scenarios: own-tenant reads, cross-tenant read/write denial, missing-identity denial, and transaction identity non-leakage to the next transaction on the same client. A post-test query confirmed both synthetic records remained present and unchanged.
+
+The detailed report is in `database-proof-of-fit/`. This result validates only the tested path and policies. It does not constitute a complete security audit, production readiness, or provider selection. In particular, `app.user_id` is a PostgreSQL custom setting, not an independent authentication boundary; production identity must be derived from a verified server session and propagated through a trusted transaction boundary. Own-tenant write success, broad concurrent/pool-reuse tests, authentication, invitation redemption, backup/restore, export/deletion, file access, quota exhaustion, and operational recovery remain unproven.
+
+### Updated immediate next step
+
+1. Complete the Phase 1 security/architecture close-out: verified-session identity propagation, permission matrix and tenant-scoped repository contracts, invitation atomicity/provisioning, break-glass operating parameters, and threat-model review.
+2. Reconcile the remaining provider gates: authentication, invitation, backup/restore, export/deletion, file access, quota exhaustion, operational recovery, current provider terms/regions/privacy, and no-cost boundaries.
+3. Hold the Phase 1 decision gate. Do not select Candidate A or start Phase 2 implementation until the gate is reviewed and explicitly accepted.
+
+The user's free/no-cost boundary remains in force: no payment method, paid plan, automatic upgrade, production domain/data, or unapproved billable service.
