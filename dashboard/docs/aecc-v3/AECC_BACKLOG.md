@@ -182,3 +182,21 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 ## Definition of done
 
 A backlog item is done only when implementation exists, relevant tests pass, the user workflow is verified, data/privacy behaviour is documented, and acceptance is recorded. A visual placeholder, mock record, plan, or generated suggestion is not completion evidence.
+
+
+## Phase 1 proof-of-fit progress — 1 December 2026
+
+- [x] Run the approved disposable Candidate A Worker + Neon runtime/database connectivity test using synthetic data only.
+- [x] Verify the dedicated runtime role is not superuser and does not have BYPASSRLS.
+- [x] Verify RLS and FORCE ROW LEVEL SECURITY on the three disposable test tables.
+- [x] Run the scoped two-tenant RLS isolation harness: 14/14 checks passed.
+- [x] Verify the two synthetic records remain unchanged after the test.
+- [ ] Complete verified-session identity propagation design; the test's `app.user_id` custom setting is not an authentication boundary.
+- [ ] Test own-tenant writes and broader concurrent/connection-pool reuse.
+- [ ] Complete authentication/session and invitation redemption proof.
+- [ ] Complete encrypted off-provider backup and restore rehearsal.
+- [ ] Complete export/deletion, file-access, quota-exhaustion, and operational-recovery tests.
+- [ ] Recheck provider terms, region, privacy/subprocessors, quotas, and billing/overage boundaries.
+- [ ] Review Phase 1 exit criteria and record explicit user acceptance before Phase 2.
+
+The completed experiment is documented in `database-proof-of-fit/`. These checkmarks apply only to the specific synthetic proof-of-fit work described there; they do not mark the overall Phase 1 or provider selection complete.
