@@ -106,3 +106,37 @@ All tests use synthetic accounts and synthetic content. No real personal journal
 Proceed with **Candidate A as the first proof-of-fit target only**, because its PostgreSQL foundation best matches AECC's relational and portability needs while retaining a no-license-cost auth path. This is a recommendation to test, not to select or provision. Candidate B remains a credible integrated fallback if its pause and backup constraints can be safely handled. Candidate C remains a lower-ranked option unless all-Cloudflare simplicity becomes more important than PostgreSQL portability.
 
 **Candidate A disposable proof-of-fit is approved in principle by the user.** The approved boundary is Cloudflare Workers + Neon PostgreSQL, synthetic data only, disposable resources, no R2, no production domain, no production data, no payment method, no paid plan, and no automatic upgrade. Stop if either provider requires billing activation or the free-tier boundary is unclear. This approval does not authorise a paid service, billing method, or production use. Actual hosted provisioning remains pending account access and verification of each provider's no-charge setup path.
+
+
+## 8. Candidate A proof-of-fit — observed results (1 December 2026)
+
+**Status:** POF-02 runtime/database connectivity and a narrowly scoped portion of POF-05 tenant isolation have been exercised successfully. Candidate A remains **not selected**.
+
+### Tested topology
+
+Cloudflare Worker `aecc-pof-worker` → Hyperdrive binding `aecc-pof-runtime` → Neon PostgreSQL database `neondb`. The disposable test schema was `aecc_pof`, with `workspaces`, `memberships`, and `test_records` tables. The dedicated runtime role was `aecc_pof_runtime`.
+
+### Evidence
+
+- The runtime role was verified as non-superuser and without `BYPASSRLS`, role creation, or database creation privileges.
+- Row-level security and FORCE ROW LEVEL SECURITY were enabled on all three test tables.
+- Six policies were assigned to the dedicated runtime role, covering workspace/member reads and test-record CRUD.
+- The Worker test reported **14/14 checks passed**, including own-tenant reads, cross-tenant read/write denial, missing-identity denial, and transaction identity non-leakage to the next transaction on the same client.
+- Post-test inspection confirmed both synthetic tenant records remained present and unchanged.
+
+Detailed experiment notes, topology, and caveats are recorded in [database-proof-of-fit](./database-proof-of-fit/README.md).
+
+### What this proves — and does not prove
+
+This is positive evidence that the tested Worker/Hyperdrive/Neon path can enforce the specific RLS policies under the test harness. It is **not** a complete security audit, production readiness finding, or provider selection.
+
+Important limitations:
+1. The test used fixed synthetic identities. The PostgreSQL custom setting `app.user_id` is not an independent authentication boundary. A compromised Worker or arbitrary SQL path able to set that value could impersonate an identity. Production identity must come from a verified server session and be propagated through a trusted, tightly controlled transaction boundary.
+2. Own-tenant successful writes were not comprehensively tested.
+3. Connection reuse testing covered identity non-leakage to the next transaction on the same client; broad concurrent and pooled-connection stress testing remains outstanding.
+4. Authentication/session lifecycle, invitation redemption, backup/restore, export/deletion, file access, quota exhaustion, and operational recovery have not been proven by this experiment.
+5. Provider terms, data region, privacy/subprocessor suitability, current free-tier limits, and billing/overage boundaries require a separate current review before selection.
+
+### Scorecard treatment
+
+Do not automatically increase the aggregate candidate score from this single test. Record the result as positive POF evidence against the runtime-compatibility and narrow RLS-isolation criteria; revise numeric scores only after the remaining comparable tests and evidence review. Candidate A remains the leading proof-of-fit candidate, not an approved production stack.
