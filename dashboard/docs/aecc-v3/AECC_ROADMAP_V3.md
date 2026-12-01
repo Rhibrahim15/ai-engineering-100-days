@@ -206,3 +206,10 @@ A phase is complete only when:
 6. The user reviews and accepts the phase.
 
 A plan, mockup, placeholder route, or unverified claim is not completion evidence.
+
+
+## Phase 1 status update — 1 December 2026
+
+The approved disposable Candidate A proof-of-fit has produced positive but bounded evidence. The Cloudflare Worker → Hyperdrive → Neon PostgreSQL test path ran with a dedicated non-superuser runtime role, RLS and FORCE ROW LEVEL SECURITY on three disposable tables, and six scoped policies. The synthetic two-tenant harness reported 14/14 checks passed; post-test inspection confirmed the two synthetic records were unchanged. See `database-proof-of-fit/` and `AECC_PROVIDER_SCORECARD_AND_POF.md`.
+
+This evidence advances Phase 1 but does not complete its exit gate. Verified authentication identity propagation, own-tenant writes, broader concurrency/pool testing, invitation lifecycle, backup/restore, export/deletion, file access, quota exhaustion, operational recovery, and provider/legal/privacy review remain open. Candidate A is not selected. Phase 2 implementation remains blocked pending Phase 1 decision-gate review and explicit acceptance.
