@@ -171,6 +171,7 @@ The previous "Next execution step" notes in this handoff are historical and supe
 - Consolidated Phase 1 review created and committed.
 - Approved invitation policy decisions D-INV-001 through D-INV-007 remain approved.
 - D-ACC-001 MFA policy remains approved.
+- D-SESSION-001 is now approved: members 12-hour idle / 7-day absolute; platform administrators 30-minute idle / 8-hour absolute; sensitive-action step-up freshness 10 minutes.
 - Candidate A disposable Worker/Hyperdrive/Neon POF remains 14/14 for its defined synthetic tests only; Candidate A is not selected.
 - Identity/session and tenant-scoped repository contracts are documented; implementation and broad verification remain open.
 - Phase 1 is **OPEN**; Phase 2 is **BLOCKED** pending exit criteria and explicit user acceptance.
@@ -178,6 +179,11 @@ The previous "Next execution step" notes in this handoff are historical and supe
 
 ### Immediate next action
 
-Present D-SESSION-001 for the user's decision: proposed member session 12-hour idle / 7-day absolute; platform administrator session 30-minute idle / 8-hour absolute; sensitive-action step-up freshness 10 minutes. These are proposals only, not approved settings. Then resolve exceptional recovery and continue the ordered closure work in the consolidated review.
+Record and verify provider support for approved D-SESSION-001. The next user policy decision is D-RECOVERY-001: fail closed when all registered recovery channels are lost and the provider cannot establish sufficient proof. Then continue the ordered closure work in the consolidated review.
 
 Preserve local uncommitted application and Day 01 files, the untracked clock hook, public portfolio, and existing 100-day automation. Do not reset, clean, force-push, overwrite unrelated work, select a provider, or start Phase 2 prematurely.
+
+
+## D-SESSION-001 approval record — 2 December 2026
+
+The user explicitly approved: member interactive session idle timeout 12 hours and absolute lifetime 7 days; platform-administrator idle timeout 30 minutes and absolute lifetime 8 hours; sensitive-action step-up freshness 10 minutes. These are approved policy values. Provider enforcement and automated tests remain outstanding. Next policy decision: exceptional recovery (D-RECOVERY-001).
