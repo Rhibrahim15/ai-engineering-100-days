@@ -234,7 +234,8 @@ The original Phase 1 checklist remains open where it requires implementation, pr
 - [x] Approve D-ACC-001: MFA mandatory for platform administrators; encouraged for members; step-up required for sensitive actions.
 - [x] Approve D-SESSION-001: member sessions 12-hour idle / 7-day absolute; platform-administrator sessions 30-minute idle / 8-hour absolute; sensitive-action step-up freshness 10 minutes.
 - [ ] Verify selected identity-provider enforcement of D-SESSION-001 and test idle expiry, absolute expiry, step-up expiry, rotation, and revocation.
-- [ ] Review exceptional recovery when all registered recovery channels are lost.
+- [x] Approve D-RECOVERY-001: fail closed if all registered recovery channels are lost and the identity provider cannot establish sufficient proof; no support-agent override or invitation-link bypass.
+- [ ] Verify identity-provider support for secure recovery and test the fail-closed path, enumeration resistance, rate limits, and any separately approved exceptional review.
 - [ ] Verify identity-provider support for session revocation, verified-email claims, recovery, and identity deletion.
 - [ ] Review and explicitly accept the account lifecycle/recovery design.
 - [ ] Implement and test lifecycle/recovery only after Phase 1 acceptance.
@@ -246,7 +247,7 @@ This checkmark records a design artifact only. No real invitation, account, memb
 - [x] Create the consolidated decision/evidence review in `AECC_PHASE_1_CLOSURE_REVIEW.md`.
 - [x] Consolidate already-approved invitation, MFA, retention, export, identity-boundary, repository-contract, and break-glass principles without reopening them.
 - [x] Obtain explicit user approval of D-SESSION-001 session idle/absolute expiry and 10-minute step-up freshness windows.
-- [ ] Confirm fail-closed exceptional recovery policy when all registered recovery channels are lost (D-RECOVERY-001).
+- [x] Obtain explicit user approval of D-RECOVERY-001 fail-closed exceptional recovery policy.
 - [ ] Finalise legal/security hold governance and operational break-glass parameters.
 - [ ] Review authorization matrix, data model, threat model, and repository contracts as one coherent boundary.
 - [ ] Revalidate provider terms, regions, privacy, quotas, billing/overage, export/deletion, and recovery capabilities.
@@ -264,3 +265,12 @@ This is a consolidated review aid, not a phase-completion claim. Phase 1 remains
 - [ ] Verify provider enforcement and test idle/absolute expiry, step-up expiry, rotation, revocation, and global sign-out.
 
 Policy decision is approved; implementation and provider capability verification remain open. Phase 1 remains open and Phase 2 remains blocked.
+
+
+## D-RECOVERY-001 approval update — 2 December 2026
+
+- [x] User approved fail-closed recovery when all registered channels are lost and the identity provider cannot establish sufficient proof.
+- [x] Prohibit support-agent identity overrides based on personal details, workspace knowledge, support messages, or invitation links.
+- [ ] Verify provider recovery capabilities and test denial, rate limiting, enumeration resistance, and recovery audit behaviour.
+
+Policy is approved; provider verification and implementation tests remain open. Phase 1 remains open and Phase 2 remains blocked.
