@@ -66,11 +66,11 @@ Proposed step-up freshness: 10 minutes for sensitive actions. Re-authentication 
 
 **Status:** APPROVED by the user on 2 December 2026, exactly as proposed.
 
-### D-RECOVERY-001 — exceptional recovery
+### D-RECOVERY-001 — exceptional recovery (approved 2 December 2026)
 
 Proposed default: if all registered recovery channels are lost and the identity provider cannot provide a sufficiently strong recovery process, fail closed. Do not permit support staff to override identity based on personal details, workspace contents, or a support message. Any future exception requires a separately approved, independently reviewed high-assurance process that does not grant routine content access.
 
-**Status:** policy principle proposed; explicit user review required.
+**Status:** APPROVED by the user on 2 December 2026.
 
 ### D-HOLD-001 — legal/security holds
 
@@ -110,7 +110,7 @@ The hybrid model is approved in principle, but exact eligible roles, maximum act
 Phase 1 may be presented for final acceptance only when all of the following are true:
 
 1. Architecture, domain/data model, authorization matrix, trust boundaries, and threat model are reviewed and internally consistent.
-2. The user has explicitly accepted D-SESSION-001; remaining recovery, legal-hold, and break-glass policy choices still require review.
+2. The user has explicitly accepted D-SESSION-001 and D-RECOVERY-001; legal-hold and break-glass operational parameters still require review.
 3. Provider comparison is revalidated against current free-tier, billing, region, privacy, legal, export, deletion, and recovery constraints.
 4. A provider decision is explicitly made, or a documented deferred decision includes a safe interim architecture and clearly bounded implementation scope.
 5. Identity/session and tenant-scoped repository contracts have a credible implementation/test plan tied to the selected architecture.
@@ -137,4 +137,9 @@ No Phase 2 feature implementation, provider selection, paid activation, or produ
 **Phase 1: OPEN.**  
 **Phase 2: BLOCKED pending explicit Phase 1 acceptance.**  
 **Candidate A: leading POF candidate only; not selected.**  
-**Approved security policies: retain as recorded; do not reopen without material new evidence. D-SESSION-001 is approved.**
+**Approved security policies: retain as recorded; do not reopen without material new evidence. D-SESSION-001 and D-RECOVERY-001 are approved.**
+
+
+## D-RECOVERY-001 approval record — 2 December 2026
+
+The user approved the fail-closed exceptional recovery policy: when all registered recovery channels are lost and the identity provider cannot establish sufficiently strong proof of account ownership, AECC must deny account recovery. Support personnel may not override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires a separately approved, independently reviewed high-assurance process and must not grant routine private-content access. Provider capability verification and recovery-flow tests remain outstanding.
