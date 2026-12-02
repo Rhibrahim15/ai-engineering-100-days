@@ -51,9 +51,9 @@ Documented is not the same as reviewed, implemented, tested, or accepted.
 
 ## 4. Remaining policy decisions for user review
 
-These are proposals, not approved policy, until the user confirms them.
+D-SESSION-001 below is approved. The other proposals remain subject to user review.
 
-### D-SESSION-001 — proposed session and step-up windows
+### D-SESSION-001 — approved session and step-up windows
 
 Proposed defaults for the initial founder workspace and future pilot:
 
@@ -64,7 +64,7 @@ Proposed defaults for the initial founder workspace and future pilot:
 
 Proposed step-up freshness: 10 minutes for sensitive actions. Re-authentication is required after expiry. Revoke sessions and refresh credentials on password/factor reset, recovery completion, verified email change, suspected compromise, suspension, or deletion request. Provider capabilities must be verified before adopting these values.
 
-**Status:** awaiting explicit user approval or adjustment.
+**Status:** APPROVED by the user on 2 December 2026, exactly as proposed.
 
 ### D-RECOVERY-001 — exceptional recovery
 
@@ -110,7 +110,7 @@ The hybrid model is approved in principle, but exact eligible roles, maximum act
 Phase 1 may be presented for final acceptance only when all of the following are true:
 
 1. Architecture, domain/data model, authorization matrix, trust boundaries, and threat model are reviewed and internally consistent.
-2. The user has explicitly accepted the remaining session, recovery, legal-hold, and break-glass policy choices.
+2. The user has explicitly accepted D-SESSION-001; remaining recovery, legal-hold, and break-glass policy choices still require review.
 3. Provider comparison is revalidated against current free-tier, billing, region, privacy, legal, export, deletion, and recovery constraints.
 4. A provider decision is explicitly made, or a documented deferred decision includes a safe interim architecture and clearly bounded implementation scope.
 5. Identity/session and tenant-scoped repository contracts have a credible implementation/test plan tied to the selected architecture.
@@ -137,4 +137,4 @@ No Phase 2 feature implementation, provider selection, paid activation, or produ
 **Phase 1: OPEN.**  
 **Phase 2: BLOCKED pending explicit Phase 1 acceptance.**  
 **Candidate A: leading POF candidate only; not selected.**  
-**Approved security policies: retain as recorded; do not reopen without material new evidence.**
+**Approved security policies: retain as recorded; do not reopen without material new evidence. D-SESSION-001 is approved.**
