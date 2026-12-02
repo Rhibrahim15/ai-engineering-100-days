@@ -217,11 +217,25 @@ The original Phase 1 checklist remains open where it requires implementation, pr
 ## Phase 1 invitation/provisioning design progress — 2 December 2026
 
 - [x] Document provider-neutral invitation secret handling, lifecycle, authenticated redemption, atomic workspace/membership provisioning, idempotency, concurrency, audit/outbox, failure handling, and acceptance tests in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`.
-- [x] Approve recipient binding for the initial pilot: every invitation is bound to one specific email address and may be redeemed only by an authenticated account with that exact email verified (D-INV-001).
-- [x] Approve existing-account eligibility: an existing authenticated account may redeem only if it has no default personal workspace; accounts already provisioned are ineligible (D-INV-002).
-- [ ] Decide maximum invitation expiry, delivery channel, rate limits, idempotency retention, and abandoned-signup lifecycle.
-- [ ] Review and explicitly accept the invitation/provisioning design.
-- [ ] Verify the selected persistence/authentication architecture can satisfy atomicity, uniqueness, session identity, and recovery requirements.
+- [x] Approve recipient binding: each invitation is bound to one specific verified email (D-INV-001).
+- [x] Approve existing-account eligibility: an authenticated account may redeem only if it has no default personal workspace (D-INV-002).
+- [x] Approve seven-day default and maximum invitation lifetime (D-INV-003).
+- [x] Approve platform-managed email as preferred delivery and controlled one-time manual link sharing as fallback (D-INV-004).
+- [x] Approve layered rate limits by network/IP, device/client signal, invitation, and account; exact thresholds remain subject to abuse testing (D-INV-005).
+- [x] Approve up to 90-day retention of minimal idempotency evidence (D-INV-006).
+- [x] Approve no-access abandoned sign-ups and cleanup eligibility after 30 days without activity, subject to provider/legal capability (D-INV-007).
+- [ ] Review and explicitly accept the invitation/provisioning design as a whole.
+- [ ] Verify the selected persistence/authentication/email architecture can satisfy atomicity, uniqueness, verified identity, delivery, and recovery requirements.
 - [ ] Implement and test invitation issuance/redemption and workspace provisioning only after Phase 1 acceptance.
+
+## Phase 1 account lifecycle/recovery design progress — 2 December 2026
+
+- [x] Document account states, verified session lifecycle, email changes, recovery, compromise response, suspension, deletion, retention, audit, and required tests in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`.
+- [ ] Decide mandatory versus risk-based MFA and minimum assurance requirements.
+- [ ] Decide session idle/absolute expiry and reauthentication windows.
+- [ ] Review exceptional recovery when all registered recovery channels are lost.
+- [ ] Verify identity-provider support for session revocation, verified-email claims, recovery, and identity deletion.
+- [ ] Review and explicitly accept the account lifecycle/recovery design.
+- [ ] Implement and test lifecycle/recovery only after Phase 1 acceptance.
 
 This checkmark records a design artifact only. No real invitation, account, membership, or workspace was created. Phase 1 remains open and Phase 2 remains blocked.
