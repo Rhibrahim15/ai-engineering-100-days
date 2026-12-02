@@ -2,7 +2,7 @@
 
 **Priority:** complete and accept the founder's private Personal Workspace before beginning Academy development.  
 **Delivery model:** phase-gated, evidence-based implementation.  
-**Status:** Approved implementation sequence; phases remain not started until verified evidence and user acceptance exist.
+**Status:** Phase 1 policy/design baseline accepted on 2 December 2026; Phase 2 provider-neutral foundation work authorised. Live provider-backed capabilities remain evidence-gated.
 
 ## Product boundary and non-negotiable constraints
 
@@ -45,7 +45,7 @@
 - Define AI context boundaries, provider-secret handling, quotas, and spending controls.
 - Record approved architecture decisions and rejected alternatives. Do not assume Neon/PostgreSQL or any other provider.
 
-**Exit gate:** approved architecture, data model, threat model, authorization model, provider decision (or explicit deferred decision with a safe interim boundary), and testable contracts.
+**Exit gate:** Phase 1 policy/design decisions accepted by the user on 2 December 2026. Remaining technical/provider/legal/operational proof is tracked as Phase 2 P0 prerequisites and must pass before the corresponding live capabilities or production/member data are enabled.
 
 ## Phase 2 — Core application and data foundation
 
@@ -221,15 +221,25 @@ The detailed close-out matrix is maintained in `AECC_PHASE_1_CLOSURE_REVIEW.md`.
 
 ## D-SESSION-001 approval — 2 December 2026
 
-The user approved member session limits of 12-hour idle / 7-day absolute, platform-administrator limits of 30-minute idle / 8-hour absolute, and 10-minute step-up freshness for sensitive actions. Provider capability verification and implementation tests remain Phase 1 work. Fail-closed exceptional recovery is approved. Legal/security-hold and break-glass operational parameters, provider evaluation, and remaining proof-of-fit evidence remain open. Phase 1 is not complete; Phase 2 remains blocked pending explicit acceptance.
+The user approved member session limits of 12-hour idle / 7-day absolute, platform-administrator limits of 30-minute idle / 8-hour absolute, and 10-minute step-up freshness for sensitive actions. Provider capability verification and implementation tests remain Phase 1 work. Fail-closed exceptional recovery is approved. Legal/security-hold and break-glass operational parameters, provider evaluation, and remaining proof-of-fit evidence remain open. Phase 1 is accepted for transition; Phase 2 provider-neutral foundation work is authorised. The remaining technical/provider evidence remains mandatory before live auth, persistence, or production use.
 
 
 ## D-RECOVERY-001 approval — 2 December 2026
 
-The user approved fail-closed exceptional recovery: if all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, account recovery is denied. Support-agent overrides using personal details, workspace knowledge, support messages, or invitation links are prohibited. Provider recovery capability verification and tests remain open. Legal/security hold governance, break-glass operating parameters, provider evaluation, and remaining proof-of-fit evidence also remain open. Phase 1 remains open; Phase 2 remains blocked pending explicit acceptance.
+The user approved fail-closed exceptional recovery: if all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, account recovery is denied. Support-agent overrides using personal details, workspace knowledge, support messages, or invitation links are prohibited. Provider recovery capability verification and tests remain open. Legal/security hold governance, break-glass operating parameters, provider evaluation, and remaining proof-of-fit evidence also remain open. Phase 1 is closed for policy/design decisions; Phase 2 is active for provider-neutral foundations. Remaining evidence gates still block live provider-backed capabilities.
 
 ## Phase 1 policy roundup — 2 December 2026
 
 The user approved all recommended Phase 1 policy decisions: invitation/provisioning (D-INV-001–007), MFA (D-ACC-001), session limits and step-up freshness (D-SESSION-001), fail-closed exceptional recovery (D-RECOVERY-001), account deletion/retention (D-024/D-025), member export (D-026), hybrid break-glass principles (D-021/D-023), and free/no-cost-first provider constraints (D-027).
 
 This approval closes the outstanding policy-approval portion of the review; it does not close the technical/provider evidence gate. Legal/security hold governance and operational break-glass parameters still require precise runbooks. Provider selection, identity/session enforcement, broader authorization/isolation tests, invitations, backup/restore, export/deletion, file access, quota/abuse and operational recovery evidence remain outstanding. Candidate A remains unselected. **Phase 1 remains open; Phase 2 remains blocked pending evidence review and explicit Phase 1 exit acceptance.**
+
+
+## Phase 1 transition acceptance — 2 December 2026
+
+The user explicitly accepted the recommended Phase 1 policy baseline and directed transition to Phase 2. The accepted baseline is recorded in `AECC_PHASE_1_CLOSURE_REVIEW.md` and includes D-INV-001–007, D-ACC-001, D-SESSION-001, D-RECOVERY-001, D-024/D-025, D-026, D-021/D-023, D-HOLD-001, D-BREAKGLASS-001, and D-027, plus the verified-session identity and tenant-scoped repository principles.
+
+**Phase 1 status:** closed for policy/design decisions.  
+**Phase 2 status:** active for provider-neutral domain types, validation, repository ports, application use cases, and incremental app modularisation.
+
+This is a controlled transition, not a production-readiness declaration. Provider selection, verified authentication enforcement, live persistence, member onboarding, file access, export/deletion, backup/restore, and production/member data remain blocked by their Phase 2 P0 evidence gates. Candidate A remains unselected. No paid service, payment method, automatic upgrade, or unapproved metered usage is authorised.
