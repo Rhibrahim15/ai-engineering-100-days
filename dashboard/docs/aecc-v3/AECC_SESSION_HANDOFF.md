@@ -179,7 +179,7 @@ The previous "Next execution step" notes in this handoff are historical and supe
 
 ### Immediate next action
 
-Record and verify provider support for approved D-SESSION-001. The next user policy decision is D-RECOVERY-001: fail closed when all registered recovery channels are lost and the provider cannot establish sufficient proof. Then continue the ordered closure work in the consolidated review.
+Record and verify provider support for approved D-SESSION-001. D-RECOVERY-001 is now approved: fail closed when all registered recovery channels are lost and the provider cannot establish sufficient proof; no support-agent override using personal details, workspace knowledge, support messages, or invitation links. Next, finalise legal/security hold governance and break-glass operating parameters.
 
 Preserve local uncommitted application and Day 01 files, the untracked clock hook, public portfolio, and existing 100-day automation. Do not reset, clean, force-push, overwrite unrelated work, select a provider, or start Phase 2 prematurely.
 
@@ -187,3 +187,8 @@ Preserve local uncommitted application and Day 01 files, the untracked clock hoo
 ## D-SESSION-001 approval record — 2 December 2026
 
 The user explicitly approved: member interactive session idle timeout 12 hours and absolute lifetime 7 days; platform-administrator idle timeout 30 minutes and absolute lifetime 8 hours; sensitive-action step-up freshness 10 minutes. These are approved policy values. Provider enforcement and automated tests remain outstanding. Next policy decision: exceptional recovery (D-RECOVERY-001).
+
+
+## D-RECOVERY-001 approval record — 2 December 2026
+
+The user approved fail-closed exceptional recovery. If all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, AECC denies recovery. Support personnel cannot override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires separate explicit approval and independent high-assurance review. Provider capability verification and recovery tests remain outstanding. Next policy work: legal/security hold governance and break-glass operating parameters.
