@@ -143,3 +143,40 @@ No Phase 2 feature implementation, provider selection, paid activation, or produ
 ## D-RECOVERY-001 approval record — 2 December 2026
 
 The user approved the fail-closed exceptional recovery policy: when all registered recovery channels are lost and the identity provider cannot establish sufficiently strong proof of account ownership, AECC must deny account recovery. Support personnel may not override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires a separately approved, independently reviewed high-assurance process and must not grant routine private-content access. Provider capability verification and recovery-flow tests remain outstanding.
+
+## Phase 1 policy roundup — user approval recorded 2 December 2026
+
+The user confirmed approval of all recommended policy decisions in the Phase 1 review. The accepted policy baseline is consolidated as follows:
+
+- **Invitations/provisioning:** D-INV-001 through D-INV-007 remain approved, including verified-recipient binding, one-time redemption, seven-day maximum lifetime, layered rate limits, idempotency evidence, and no-access treatment for unprovisioned identities.
+- **Authentication:** D-ACC-001 remains approved: administrator MFA mandatory, member MFA encouraged, and step-up required for sensitive actions.
+- **Sessions:** D-SESSION-001 approved: members 12-hour idle / 7-day absolute; administrators 30-minute idle / 8-hour absolute; step-up freshness 10 minutes.
+- **Exceptional recovery:** D-RECOVERY-001 approved: fail closed when registered recovery channels are lost and sufficient ownership proof cannot be established; no support-agent identity override or invitation-link bypass.
+- **Account lifecycle/data governance:** D-024/D-025 approved at policy level: 30-day deletion recovery window, 35-day rolling backups, 12-month security/authentication audit retention, 24-hour export lifetime, and the approved invitation/operational metadata retention rules.
+- **Member export:** D-026 approved at policy level with scoped authorization, step-up, encrypted asynchronous archive, single-use delivery and 24-hour expiry.
+- **Break-glass:** D-021/D-023 hybrid access principles remain approved: dual control by default and a narrowly constrained, documented, audited single-operator emergency exception.
+- **Free-first provider selection:** D-027 remains binding: no paid plan, payment method, automatic upgrade, production data/domain, or unapproved metered service without separate explicit approval.
+
+The user's approval accepts the policy recommendations. It does **not** waive the operational details, legal/provider validation, implementation, tests, or evidence gates listed below. In particular, legal/security hold authority and review procedure, break-glass eligible roles/duration/notification/reviewer SLAs, and provider-specific enforcement remain closure work.
+
+### Phase 1 close-out disposition
+
+**Policy decisions:** approved baseline recorded.  
+**Architecture/design artifacts:** documented; consistency review remains required.  
+**Technical/provider evidence:** incomplete.  
+**Provider selection:** not made; Candidate A remains a proof-of-fit candidate only.  
+**Phase 1:** not yet formally closed.  
+**Phase 2:** remains blocked until the remaining exit evidence is reviewed and the user explicitly accepts the Phase 1 exit.
+
+### Remaining mandatory exit gates
+
+1. Reconcile the authorization matrix, data model, trust boundaries, threat model and canonical architecture documents.
+2. Finalise legal/security hold governance and the operational break-glass runbook (eligible roles, scope, expiry, notification exceptions, independent review, audit and escalation).
+3. Revalidate provider terms, free quotas, billing/card/overage behaviour, regions, subprocessors, privacy, verified-email/MFA/session/recovery capabilities, export/deletion and account portability.
+4. Decide whether to select a provider or formally defer selection with a safe, provider-neutral Phase 2 boundary. No provider is selected by this approval.
+5. Complete remaining synthetic proof-of-fit: verified-session-to-request-principal propagation, own-tenant write paths, authorization coverage, concurrent invitation redemption, connection-pool/concurrency isolation, backup/restore, export/deletion, file access, quota exhaustion and operational recovery.
+6. Define and rehearse encrypted off-provider backup/restore, including RPO/RTO, integrity checks and deletion-tombstone replay.
+7. Define cost ceilings, quotas, alerts and kill switches without authorising paid usage.
+8. Reconcile all canonical documents, record evidence and residual risks, and obtain explicit Phase 1 exit acceptance.
+
+No production deployment, paid activation, provider selection, or Phase 2 implementation is authorised by this roundup.
