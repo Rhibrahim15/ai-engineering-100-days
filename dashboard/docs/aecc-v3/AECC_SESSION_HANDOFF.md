@@ -192,3 +192,19 @@ The user explicitly approved: member interactive session idle timeout 12 hours a
 ## D-RECOVERY-001 approval record — 2 December 2026
 
 The user approved fail-closed exceptional recovery. If all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, AECC denies recovery. Support personnel cannot override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires separate explicit approval and independent high-assurance review. Provider capability verification and recovery tests remain outstanding. Next policy work: legal/security hold governance and break-glass operating parameters.
+
+## Phase 1 policy roundup — 2 December 2026
+
+The user has approved all recommended Phase 1 policy decisions. The approved baseline includes D-INV-001–007, D-ACC-001, D-SESSION-001, D-RECOVERY-001, D-024/D-025, D-026, D-021/D-023 and D-027. The precise session values are member 12-hour idle / 7-day absolute, administrator 30-minute idle / 8-hour absolute, and 10-minute step-up freshness. Exceptional recovery is fail-closed when sufficient ownership proof is unavailable.
+
+### Current status and next work
+
+- Policy approval is recorded; do not ask the user to re-approve these decisions absent material new evidence.
+- Finalise legal/security hold governance and operational break-glass parameters/runbook.
+- Reconcile authorization matrix, data model, trust boundaries, threat model and architecture.
+- Revalidate provider terms/capabilities and free-tier boundaries. Candidate A is not selected.
+- Complete remaining synthetic evidence: verified identity propagation, own-tenant writes, concurrency/pool reuse, invitation atomicity, backup/restore, export/deletion, file access, quota exhaustion and operational recovery.
+- Define cost ceilings, quotas, alerts and kill switches without enabling paid usage.
+- Conduct final Phase 1 exit review and obtain explicit user acceptance.
+
+**Phase 1 is not formally closed yet. Phase 2 remains blocked.** No paid plan, payment method, automatic upgrade, production domain/data, provider selection or unapproved metered service is authorised. Preserve local uncommitted dashboard/Day 01 work and existing automation; do not reset, clean, force-push or overwrite unrelated work.
