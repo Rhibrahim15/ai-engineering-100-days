@@ -140,3 +140,8 @@ Use `AECC_DATA_GOVERNANCE_AND_TRUST_BOUNDARIES.md` v1.0 as the canonical definit
 ## Identity propagation reference
 
 Use [AECC_IDENTITY_AND_SESSION_PROPAGATION.md](./AECC_IDENTITY_AND_SESSION_PROPAGATION.md) v1.0 as the detailed contract for deriving the principal from a verified session and carrying it through workspace authorization and database transactions. The permission model assumes this server-created principal; caller-supplied account/owner/role/workspace values are never authority. The PostgreSQL `app.user_id` setting is only a transaction-local context carrier set by trusted server code after authentication; it is not authentication by itself. Implementation and provider-specific session choices remain pending the Phase 1 decision gate.
+
+
+## Tenant-scoped repository contract reference
+
+Use [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md) v1.0 for the provider-neutral request-scope, authorized workspace scope, unit-of-work, tenant-scoped repository, special access-path, and contract-test requirements. Every private repository operation must carry a server-authorized workspace scope; no unscoped fallback is permitted. This is a design proposal, not implemented code.
