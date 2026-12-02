@@ -212,11 +212,11 @@ A plan, mockup, placeholder route, or unverified claim is not completion evidenc
 
 The approved disposable Candidate A proof-of-fit has produced positive but bounded evidence. The Cloudflare Worker → Hyperdrive → Neon PostgreSQL test path ran with a dedicated non-superuser runtime role, RLS and FORCE ROW LEVEL SECURITY on three disposable tables, and six scoped policies. The synthetic two-tenant harness reported 14/14 checks passed; post-test inspection confirmed the two synthetic records were unchanged. See `database-proof-of-fit/` and `AECC_PROVIDER_SCORECARD_AND_POF.md`.
 
-This evidence advances Phase 1 but does not complete its exit gate. Verified authentication identity propagation, own-tenant writes, broader concurrency/pool testing, invitation lifecycle, backup/restore, export/deletion, file access, quota exhaustion, operational recovery, and provider/legal/privacy review remain open. Candidate A is not selected. Phase 2 implementation remains blocked pending Phase 1 decision-gate review and explicit acceptance.
+This evidence supported the Phase 1 decision baseline. Verified authentication identity propagation, own-tenant writes, broader concurrency/pool testing, invitation lifecycle, backup/restore, export/deletion, file access, quota exhaustion, operational recovery, and provider/legal/privacy review remain open as Phase 2 P0 gates. Candidate A is not selected.
 
 ## Phase 1 consolidated closure review — 2 December 2026
 
-The detailed close-out matrix is maintained in `AECC_PHASE_1_CLOSURE_REVIEW.md`. Approved security policies and documented design artifacts are retained; legal/security-hold and break-glass operational parameters, provider capability review, threat/data-model review, and mandatory proof-of-fit evidence remain open. The Candidate A database test is bounded positive evidence only; Candidate A is not selected. **Phase 1 remains open and Phase 2 remains blocked pending explicit user acceptance.**
+The detailed transition and deferred evidence matrix is maintained in `AECC_PHASE_1_CLOSURE_REVIEW.md`. The user accepted the policy/design baseline and authorised Phase 2 provider-neutral work. Legal/security-hold and break-glass runbooks, provider capability review, threat/data-model review, and remaining proof-of-fit evidence remain Phase 2 P0 gates. The Candidate A database test is bounded positive evidence only; Candidate A is not selected.
 
 
 ## D-SESSION-001 approval — 2 December 2026
@@ -232,7 +232,7 @@ The user approved fail-closed exceptional recovery: if all registered recovery c
 
 The user approved all recommended Phase 1 policy decisions: invitation/provisioning (D-INV-001–007), MFA (D-ACC-001), session limits and step-up freshness (D-SESSION-001), fail-closed exceptional recovery (D-RECOVERY-001), account deletion/retention (D-024/D-025), member export (D-026), hybrid break-glass principles (D-021/D-023), and free/no-cost-first provider constraints (D-027).
 
-This approval closes the outstanding policy-approval portion of the review; it does not close the technical/provider evidence gate. Legal/security hold governance and operational break-glass parameters still require precise runbooks. Provider selection, identity/session enforcement, broader authorization/isolation tests, invitations, backup/restore, export/deletion, file access, quota/abuse and operational recovery evidence remain outstanding. Candidate A remains unselected. **Phase 1 remains open; Phase 2 remains blocked pending evidence review and explicit Phase 1 exit acceptance.**
+This approval closes the policy-approval portion of the review and accepts transition to Phase 2. Legal/security hold governance and operational break-glass parameters still require precise runbooks. Provider selection, identity/session enforcement, broader authorization/isolation tests, invitations, backup/restore, export/deletion, file access, quota/abuse and operational recovery evidence remain outstanding as Phase 2 P0 gates. Candidate A remains unselected.
 
 
 ## Phase 1 transition acceptance — 2 December 2026
