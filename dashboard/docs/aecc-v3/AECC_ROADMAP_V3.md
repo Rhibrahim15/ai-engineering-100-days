@@ -216,12 +216,12 @@ This evidence advances Phase 1 but does not complete its exit gate. Verified aut
 
 ## Phase 1 consolidated closure review — 2 December 2026
 
-The detailed close-out matrix is maintained in `AECC_PHASE_1_CLOSURE_REVIEW.md`. Approved security policies and documented design artifacts are retained; remaining session/recovery/hold/break-glass decisions, provider capability review, threat/data-model review, and mandatory proof-of-fit evidence remain open. The Candidate A database test is bounded positive evidence only; Candidate A is not selected. **Phase 1 remains open and Phase 2 remains blocked pending explicit user acceptance.**
+The detailed close-out matrix is maintained in `AECC_PHASE_1_CLOSURE_REVIEW.md`. Approved security policies and documented design artifacts are retained; legal/security-hold and break-glass operational parameters, provider capability review, threat/data-model review, and mandatory proof-of-fit evidence remain open. The Candidate A database test is bounded positive evidence only; Candidate A is not selected. **Phase 1 remains open and Phase 2 remains blocked pending explicit user acceptance.**
 
 
 ## D-SESSION-001 approval — 2 December 2026
 
-The user approved member session limits of 12-hour idle / 7-day absolute, platform-administrator limits of 30-minute idle / 8-hour absolute, and 10-minute step-up freshness for sensitive actions. Provider capability verification and implementation tests remain Phase 1 work. Exceptional recovery, legal/security hold governance, break-glass operating parameters, provider evaluation, and remaining proof-of-fit evidence remain open. Phase 1 is not complete; Phase 2 remains blocked pending explicit acceptance.
+The user approved member session limits of 12-hour idle / 7-day absolute, platform-administrator limits of 30-minute idle / 8-hour absolute, and 10-minute step-up freshness for sensitive actions. Provider capability verification and implementation tests remain Phase 1 work. Fail-closed exceptional recovery is approved. Legal/security-hold and break-glass operational parameters, provider evaluation, and remaining proof-of-fit evidence remain open. Phase 1 is not complete; Phase 2 remains blocked pending explicit acceptance.
 
 
 ## D-RECOVERY-001 approval — 2 December 2026
