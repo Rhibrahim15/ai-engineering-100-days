@@ -232,7 +232,8 @@ The original Phase 1 checklist remains open where it requires implementation, pr
 
 - [x] Document account states, verified session lifecycle, email changes, recovery, compromise response, suspension, deletion, retention, audit, and required tests in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`.
 - [x] Approve D-ACC-001: MFA mandatory for platform administrators; encouraged for members; step-up required for sensitive actions.
-- [ ] Decide session idle/absolute expiry and reauthentication windows, including step-up freshness.
+- [x] Approve D-SESSION-001: member sessions 12-hour idle / 7-day absolute; platform-administrator sessions 30-minute idle / 8-hour absolute; sensitive-action step-up freshness 10 minutes.
+- [ ] Verify selected identity-provider enforcement of D-SESSION-001 and test idle expiry, absolute expiry, step-up expiry, rotation, and revocation.
 - [ ] Review exceptional recovery when all registered recovery channels are lost.
 - [ ] Verify identity-provider support for session revocation, verified-email claims, recovery, and identity deletion.
 - [ ] Review and explicitly accept the account lifecycle/recovery design.
@@ -244,7 +245,7 @@ This checkmark records a design artifact only. No real invitation, account, memb
 
 - [x] Create the consolidated decision/evidence review in `AECC_PHASE_1_CLOSURE_REVIEW.md`.
 - [x] Consolidate already-approved invitation, MFA, retention, export, identity-boundary, repository-contract, and break-glass principles without reopening them.
-- [ ] Obtain explicit user review of the proposed session idle/absolute expiry and step-up freshness windows (D-SESSION-001).
+- [x] Obtain explicit user approval of D-SESSION-001 session idle/absolute expiry and 10-minute step-up freshness windows.
 - [ ] Confirm fail-closed exceptional recovery policy when all registered recovery channels are lost (D-RECOVERY-001).
 - [ ] Finalise legal/security hold governance and operational break-glass parameters.
 - [ ] Review authorization matrix, data model, threat model, and repository contracts as one coherent boundary.
@@ -253,3 +254,13 @@ This checkmark records a design artifact only. No real invitation, account, memb
 - [ ] Complete explicit Phase 1 exit review and record user acceptance before Phase 2.
 
 This is a consolidated review aid, not a phase-completion claim. Phase 1 remains open; Phase 2 remains blocked. Candidate A remains unselected.
+
+
+## D-SESSION-001 approval update — 2 December 2026
+
+- [x] User approved member interactive sessions: 12-hour idle timeout and 7-day absolute lifetime.
+- [x] User approved platform-administrator sessions: 30-minute idle timeout and 8-hour absolute lifetime.
+- [x] User approved 10-minute step-up freshness for sensitive actions.
+- [ ] Verify provider enforcement and test idle/absolute expiry, step-up expiry, rotation, revocation, and global sign-out.
+
+Policy decision is approved; implementation and provider capability verification remain open. Phase 1 remains open and Phase 2 remains blocked.
