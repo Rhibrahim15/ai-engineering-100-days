@@ -51,7 +51,7 @@ Documented is not the same as reviewed, implemented, tested, or accepted.
 
 ## 4. Remaining policy decisions for user review
 
-D-SESSION-001 below is approved. The other proposals remain subject to user review.
+D-SESSION-001 and D-RECOVERY-001 are approved. The user has also approved the recommended policy baseline, including the legal/security-hold and hybrid break-glass principles. Remaining hold and break-glass details are operational parameters and evidence requirements, not requests to reopen the approved principles.
 
 ### D-SESSION-001 — approved session and step-up windows
 
@@ -74,15 +74,17 @@ Proposed default: if all registered recovery channels are lost and the identity 
 
 ### D-HOLD-001 — legal/security holds
 
-The existing design requires narrowly scoped, documented, time-bounded holds with review. Before launch, specify who may authorise a hold, the permitted grounds, duration/review cadence, notification exceptions, evidence retention, and independent oversight.
+**Policy principle approved:** holds must be lawful, narrowly scoped, documented, time-bounded, access-restricted, and subject to periodic independent review. A hold must not become a general-purpose reason to retain private content indefinitely. Before implementation, specify authorised roles, permitted grounds, maximum duration/review cadence, notification exceptions, evidence retention, and independent oversight, then validate against applicable law and provider contracts.
 
-**Status:** open; legal/provider review required.
+**Status:** policy principle approved; operational/legal parameters and provider validation open.
 
 ### D-BREAKGLASS-001 — operational parameters
 
-The hybrid model is approved in principle, but exact eligible roles, maximum activation duration, notification-delay criteria/SLA, independent reviewer/SLA, and audit retention must be made operational and tested.
+**Policy principle approved:** dual approval by default, with a narrowly constrained single-operator emergency exception only for a serious, time-critical incident when a second approver is unavailable or unsafe to wait for. Every activation must be incident-bound, justified, least-privilege, time-limited, audited, notified (unless a documented exception applies), and independently reviewed.
 
-**Status:** open.
+Exact eligible roles, maximum activation duration, step-up requirements, notification-delay criteria/SLA, independent reviewer/SLA, audit retention, and escalation must be made operational and tested.
+
+**Status:** policy principle approved; operational parameters and tests open.
 
 ## 5. Mandatory technical and provider evidence still required
 
