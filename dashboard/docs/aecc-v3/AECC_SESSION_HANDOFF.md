@@ -179,19 +179,19 @@ The previous "Next execution step" notes in this handoff are historical and supe
 
 ### Immediate next action
 
-Record and verify provider support for approved D-SESSION-001. D-RECOVERY-001 is now approved: fail closed when all registered recovery channels are lost and the provider cannot establish sufficient proof; no support-agent override using personal details, workspace knowledge, support messages, or invitation links. Next, finalise legal/security hold governance and break-glass operating parameters.
+Continue Phase 1 close-out under the approved policy baseline. Finalise legal/security-hold and break-glass operational parameters; reconcile the authorization matrix, data model, trust boundaries and threat model; revalidate provider capabilities and no-cost constraints; then complete the remaining synthetic proof-of-fit and backup/restore evidence. Do not reopen approved D-SESSION-001 or D-RECOVERY-001 absent material new evidence.
 
 Preserve local uncommitted application and Day 01 files, the untracked clock hook, public portfolio, and existing 100-day automation. Do not reset, clean, force-push, overwrite unrelated work, select a provider, or start Phase 2 prematurely.
 
 
 ## D-SESSION-001 approval record — 2 December 2026
 
-The user explicitly approved: member interactive session idle timeout 12 hours and absolute lifetime 7 days; platform-administrator idle timeout 30 minutes and absolute lifetime 8 hours; sensitive-action step-up freshness 10 minutes. These are approved policy values. Provider enforcement and automated tests remain outstanding. Next policy decision: exceptional recovery (D-RECOVERY-001).
+The user explicitly approved: member interactive session idle timeout 12 hours and absolute lifetime 7 days; platform-administrator idle timeout 30 minutes and absolute lifetime 8 hours; sensitive-action step-up freshness 10 minutes. These are approved policy values. Provider enforcement and automated tests remain outstanding. Next: operationalise approved legal/security-hold and break-glass principles; D-RECOVERY-001 is already approved.
 
 
 ## D-RECOVERY-001 approval record — 2 December 2026
 
-The user approved fail-closed exceptional recovery. If all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, AECC denies recovery. Support personnel cannot override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires separate explicit approval and independent high-assurance review. Provider capability verification and recovery tests remain outstanding. Next policy work: legal/security hold governance and break-glass operating parameters.
+The user approved fail-closed exceptional recovery. If all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, AECC denies recovery. Support personnel cannot override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires separate explicit approval and independent high-assurance review. Provider capability verification and recovery tests remain outstanding. Next work: finalise operational legal/security-hold and break-glass parameters, provider validation, and technical evidence.
 
 ## Phase 1 policy roundup — 2 December 2026
 
