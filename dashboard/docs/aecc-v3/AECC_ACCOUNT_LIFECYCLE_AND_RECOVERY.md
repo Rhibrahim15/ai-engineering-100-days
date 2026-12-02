@@ -74,7 +74,7 @@ Rules:
 - Use opaque, unpredictable session identifiers in Secure, HttpOnly, appropriately SameSite cookies over HTTPS; apply CSRF protections to state-changing requests.
 - Do not store access/session tokens in localStorage, URLs, analytics, or client-visible logs.
 - Rotate session identifiers after authentication, privilege/assurance changes, recovery, and other high-risk transitions.
-- Support server-side session revocation, idle and absolute expiry, and global sign-out for account security events. Exact durations are provider/Phase 1 configuration decisions, not fixed by this document.
+- Support server-side session revocation, idle and absolute expiry, and global sign-out for account security events. Apply D-SESSION-001: member interactive sessions expire after 12 hours idle or 7 days absolute; platform-administrator sessions expire after 30 minutes idle or 8 hours absolute, whichever occurs first.
 - Check account state and session revocation on every protected request or through a documented short-lived validation mechanism with bounded staleness. High-risk actions require fresh validation.
 - A password/factor change, recovery completion, verified email change, suspected compromise, suspension, or deletion request revokes existing sessions by default. A recovery flow may create one new session only after successful proof and policy checks.
 - Record session creation, refresh/rotation, revocation, expiry, suspicious failure, and step-up events without recording session secrets.
@@ -122,12 +122,12 @@ Email is an identity and notification attribute, not an independent authorizatio
 - The trusted server evaluates authentication assurance for each protected operation; a client-side MFA indicator is never authoritative.
 - Platform-administrator sessions must satisfy the selected provider's approved MFA assurance before privileged operations are available.
 - Member-facing enrollment should be clear and encouraged without blocking ordinary low-risk member use solely for lack of MFA.
-- Sensitive actions require fresh step-up assurance appropriate to the action, with a short validity window to be defined during provider evaluation.
+- Sensitive actions require fresh step-up assurance appropriate to the action. Under D-SESSION-001, step-up freshness is 10 minutes; after that window, re-authentication is required.
 - MFA reset/recovery must use the separately defined high-assurance recovery process; helpdesk or platform operators cannot simply disable a member's factor.
 - Support phishing-resistant methods where the selected provider offers them; provider capability and factor choices must be evaluated before selection.
 - Audit enrollment, challenge success/failure, reset, removal, and step-up events without recording secrets.
 
-This decision establishes the product policy. Exact factor support, assurance levels, step-up validity, and provider enforcement remain subject to provider verification before implementation.
+This decision establishes the product policy. Exact factor support, assurance levels, and provider enforcement remain subject to provider verification before implementation. The 10-minute step-up freshness window is approved under D-SESSION-001.
 
 ### 6.3 Suspected account compromise
 
@@ -254,11 +254,21 @@ Never log passwords, raw session or recovery tokens, private keys, complete invi
 21. Export remains account/workspace-scoped and excludes credentials, recovery secrets, and other members' data.
 22. Every lifecycle transition is idempotent, concurrency-safe, and auditable without secrets or private-content payloads.
 
-## 13. Open Phase 1 decisions and acceptance
+## 13. D-SESSION-001 — session expiry and step-up freshness (approved 2 December 2026)
+
+The user approved the following policy exactly as proposed:
+
+| Session class | Idle timeout | Absolute lifetime |
+|---|---:|---:|
+| Member interactive session | 12 hours | 7 days |
+| Platform administrator session | 30 minutes | 8 hours |
+
+Sensitive actions require step-up authentication no older than 10 minutes. Re-authentication is required when the step-up window expires. The stricter of idle timeout and absolute lifetime ends the session. These are policy requirements; provider enforcement, session revocation semantics, and test evidence must be verified before implementation.
+
+## 14. Open Phase 1 decisions and acceptance
 
 The following require explicit policy/provider review before implementation:
 
-- Exact session idle/absolute expiry and reauthentication windows, including the freshness window for step-up authentication.
 - Recovery factor combinations and exceptional recovery when all registered channels are lost.
 - Exact cleanup schedule/notifications for unprovisioned provider identities, subject to provider capabilities and legal review.
 - Legal-hold authority, scope, maximum duration, member notification exceptions, and independent review.
