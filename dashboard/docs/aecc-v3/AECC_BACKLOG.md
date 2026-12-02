@@ -212,3 +212,14 @@ The following design artifacts are documented and cross-referenced; these checkm
 - [ ] Implement and test server-side authentication, authorization, scoped repositories, transaction propagation, and all required negative/concurrency tests after Phase 1 acceptance.
 
 The original Phase 1 checklist remains open where it requires implementation, proof, policy decisions, or user acceptance. Phase 2 remains blocked.
+
+
+## Phase 1 invitation/provisioning design progress — 2 December 2026
+
+- [x] Document provider-neutral invitation secret handling, lifecycle, authenticated redemption, atomic workspace/membership provisioning, idempotency, concurrency, audit/outbox, failure handling, and acceptance tests in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`.
+- [ ] Decide recipient binding, existing-account eligibility, maximum invitation expiry, delivery channel, rate limits, idempotency retention, and abandoned-signup lifecycle.
+- [ ] Review and explicitly accept the invitation/provisioning design.
+- [ ] Verify the selected persistence/authentication architecture can satisfy atomicity, uniqueness, session identity, and recovery requirements.
+- [ ] Implement and test invitation issuance/redemption and workspace provisioning only after Phase 1 acceptance.
+
+This checkmark records a design artifact only. No real invitation, account, membership, or workspace was created. Phase 1 remains open and Phase 2 remains blocked.
