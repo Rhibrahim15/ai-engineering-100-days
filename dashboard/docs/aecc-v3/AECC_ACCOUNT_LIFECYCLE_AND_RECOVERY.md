@@ -111,7 +111,23 @@ Email is an identity and notification attribute, not an independent authorizatio
 - If a member loses an authenticator but retains a verified recovery channel, require that channel plus any provider-supported additional proof, then rotate/re-enrol the factor and revoke prior sessions.
 - If the member loses access to the primary email, require an alternative pre-registered recovery factor or a provider-supported high-assurance process. Do not allow an operator to change the email based only on a support message, invitation link, personal details, or knowledge of workspace contents.
 - If no reliable recovery proof remains, fail closed. Define a documented exceptional review process before launch; any exception must not grant support staff routine private-content access and must be independently audited.
-- MFA enrolment, reset, removal, and recovery require step-up and notification. Exact mandatory MFA policy for all accounts remains a Phase 1 decision.
+- MFA enrolment, reset, removal, and recovery require step-up and notification.
+
+### 6.4 D-ACC-001 — Multi-factor authentication (approved 2 December 2026)
+
+**Decision:** MFA is mandatory for all platform administrators. Members are strongly encouraged to enable MFA. Step-up verification is mandatory for sensitive member and administrative actions, including primary email changes, account recovery and factor reset, full-account exports, deletion cancellation, and other high-risk security operations.
+
+**Enforcement requirements:**
+
+- The trusted server evaluates authentication assurance for each protected operation; a client-side MFA indicator is never authoritative.
+- Platform-administrator sessions must satisfy the selected provider's approved MFA assurance before privileged operations are available.
+- Member-facing enrollment should be clear and encouraged without blocking ordinary low-risk member use solely for lack of MFA.
+- Sensitive actions require fresh step-up assurance appropriate to the action, with a short validity window to be defined during provider evaluation.
+- MFA reset/recovery must use the separately defined high-assurance recovery process; helpdesk or platform operators cannot simply disable a member's factor.
+- Support phishing-resistant methods where the selected provider offers them; provider capability and factor choices must be evaluated before selection.
+- Audit enrollment, challenge success/failure, reset, removal, and step-up events without recording secrets.
+
+This decision establishes the product policy. Exact factor support, assurance levels, step-up validity, and provider enforcement remain subject to provider verification before implementation.
 
 ### 6.3 Suspected account compromise
 
@@ -242,8 +258,7 @@ Never log passwords, raw session or recovery tokens, private keys, complete invi
 
 The following require explicit policy/provider review before implementation:
 
-- Whether MFA is mandatory for all accounts or risk-based; minimum assurance for email change, recovery, export, deletion cancellation, and privileged platform operations.
-- Exact session idle/absolute expiry and reauthentication windows.
+- Exact session idle/absolute expiry and reauthentication windows, including the freshness window for step-up authentication.
 - Recovery factor combinations and exceptional recovery when all registered channels are lost.
 - Exact cleanup schedule/notifications for unprovisioned provider identities, subject to provider capabilities and legal review.
 - Legal-hold authority, scope, maximum duration, member notification exceptions, and independent review.
