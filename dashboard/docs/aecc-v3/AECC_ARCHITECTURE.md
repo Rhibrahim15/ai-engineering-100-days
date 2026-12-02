@@ -52,9 +52,9 @@ Trusted server boundary
   |-- audit, rate limits, monitoring
 ```
 
-The exact deployment topology and provider choices remain subject to Phase 1 decisions. Do not assume a specific backend, database, auth provider, or hosting platform.
+The exact deployment topology and provider choices remain subject to Phase 2 P0 provider validation and a separate explicit selection decision. Do not assume a specific backend, database, auth provider, or hosting platform.
 
-Account lifecycle, verified-session recovery, suspension, deletion, and retention requirements are specified in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`. Invitation policy and atomic provisioning requirements are specified in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`. These are provider-neutral Phase 1 designs, not implementation evidence or provider selections.
+Account lifecycle, verified-session recovery, suspension, deletion, and retention requirements are specified in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`. Invitation policy and atomic provisioning requirements are specified in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`. These are accepted provider-neutral policy/design baselines, not implementation evidence or provider selections.
 
 ## 4. Suggested code organisation
 
@@ -109,7 +109,7 @@ Treat the following as distinct security and ownership domains:
 
 Every private record and query must be scoped to an authenticated principal and an authorised workspace membership. Never trust a client-supplied owner ID or workspace ID as authority. Resolve the authenticated principal, membership, role, and active workspace on the trusted server boundary. Each account has one default personal workspace; additional workspaces may be added later without changing the ownership model. Multi-owner collaboration is out of scope unless separately approved.
 
-Platform Owner privileges do not grant routine access to private journals, files, research, or conversations. The approved exception is the hybrid break-glass path for serious support/security incidents: dual-control approval by a distinct authorised administrator is the default when available; a single authorised administrator may activate only for a serious, time-critical incident when a second approver is unavailable or unsafe to wait for. Both paths require documented justification, least-privilege scope, automatic expiry, tamper-evident audit events, member notification (with narrowly justified and reviewed delay only), and post-incident review. Every single-operator activation requires independent retrospective review. Exact eligible roles, maximum duration, notification exceptions/SLA, reviewer/SLA, and audit retention remain Phase 1 decisions. Break-glass must never become standing permission or ordinary content browsing.
+Platform Owner privileges do not grant routine access to private journals, files, research, or conversations. The approved exception is the hybrid break-glass path for serious support/security incidents: dual-control approval by a distinct authorised administrator is the default when available; a single authorised administrator may activate only for a serious, time-critical incident when a second approver is unavailable or unsafe to wait for. Both paths require documented justification, least-privilege scope, automatic expiry, tamper-evident audit events, member notification (with narrowly justified and reviewed delay only), and post-incident review. Every single-operator activation requires independent retrospective review. Exact eligible roles, maximum duration, notification exceptions/SLA, reviewer/SLA, and audit retention are Phase 2 P0 operationalisation and test requirements. Break-glass must never become standing permission or ordinary content browsing.
 
 ## 5.1 Authorization and permission model
 
@@ -136,7 +136,7 @@ Expected bounded contexts include:
 - Platform operations: AuditEvent, Notification, ReminderRule, UsageAggregate.
 - Publishing: PublicationCandidate, PublicationApproval, PublishedProjection.
 
-This list is a modelling starting point, not a final schema. Define relationships and lifecycle constraints during Phase 1.
+This list is a modelling starting point, not a final schema. Define relationships and lifecycle constraints as the first Phase 2 provider-neutral domain-model task.
 
 ## 7. Persistence strategy and decision gate
 
@@ -302,3 +302,8 @@ The provider-neutral repository and unit-of-work boundary is specified in [AECC_
 ## 18. Invitation redemption and atomic provisioning contract
 
 The provider-neutral enrolment lifecycle, single-use invitation state machine, authenticated redemption flow, atomic account/default-workspace/owner-membership provisioning, idempotency, concurrency, audit/outbox, failure behaviour, and acceptance tests are specified in [AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md](./AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md) v1.0. The contract preserves invitation-only enrolment and does not select an authentication or persistence provider. Implementation remains blocked on Phase 1 policy and decision gates.
+
+
+## Phase transition status — 2 December 2026
+
+The user accepted the Phase 1 policy/design baseline and authorised Phase 2 provider-neutral foundation work. The next implementation sequence is domain types and validation, repository/transaction ports, application use cases, and contract tests. Provider selection, live authentication, authoritative remote persistence, member onboarding, and production/member data remain gated by Phase 2 P0 evidence. Candidate A remains unselected; D-027 free/no-cost-first constraints remain binding.
