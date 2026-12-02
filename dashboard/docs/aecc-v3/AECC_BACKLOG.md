@@ -240,7 +240,7 @@ The original Phase 1 checklist contains implementation and proof items carried f
 - [ ] Review and explicitly accept the account lifecycle/recovery design.
 - [ ] Implement and test lifecycle/recovery only after Phase 1 acceptance.
 
-This checkmark records a design artifact only. No real invitation, account, membership, or workspace was created. Phase 1 remains open and Phase 2 remains blocked.
+This checkmark records a design artifact only. No real invitation, account, membership, or workspace was created. The Phase 1 policy/design baseline is accepted; invitation implementation and proof remain Phase 2 P0 gates.
 
 ## Phase 1 consolidated closure review — 2 December 2026
 
@@ -290,7 +290,7 @@ The user has approved all recommended Phase 1 policy decisions. Treat the follow
 
 Remaining Phase 1 P0 work is evidence and operationalisation: legal/security hold governance; exact break-glass roles/duration/notification/reviewer SLAs; authorization/data-model/threat-model reconciliation; current provider capability and legal/privacy review; verified identity propagation; broad tenant isolation and concurrency tests; invitation atomicity; encrypted backup/restore; export/deletion; file access; quota/abuse and operational recovery; cost controls; and explicit Phase 1 exit acceptance.
 
-**Status:** policy baseline approved; Phase 1 remains open pending evidence and exit review. Phase 2 remains blocked. Candidate A is not selected.
+**Status:** policy baseline approved; Phase 1 is closed for policy/design decisions. Phase 2 provider-neutral foundation work is active; live provider-backed capabilities remain gated by evidence. Candidate A is not selected.
 
 
 ## Phase 1 transition acceptance and Phase 2 carry-forward — 2 December 2026
