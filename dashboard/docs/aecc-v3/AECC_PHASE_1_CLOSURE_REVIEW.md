@@ -1,0 +1,140 @@
+# AECC Phase 1 — Consolidated Closure Review v1.0
+
+**Review date:** 2 December 2026  
+**Branch:** `work/aecc-personal-workspace-v3`  
+**Status:** Open — decision and evidence gate not yet accepted  
+**Purpose:** consolidate the Phase 1 design decisions, proof already obtained, remaining decisions, and evidence required before Phase 2.
+
+## 1. Decision boundary
+
+Phase 1 defines the architecture, tenancy, identity, authorization, data lifecycle, provider constraints, and security controls. It is not complete merely because design documents exist or a narrow proof-of-fit passes. Phase 2 implementation remains blocked until the open decisions and mandatory evidence below are reviewed and the user explicitly accepts the Phase 1 exit.
+
+The user's free/no-cost-first constraint remains binding. No paid plan, payment method, recurring commitment, automatic upgrade, production domain, production data, or unapproved metered service is authorised.
+
+## 2. Approved policy decisions already recorded
+
+These decisions should not be reopened unless new evidence demonstrates a material conflict:
+
+- Invitation recipient binding to one specific verified email; no unbound bearer redemption in the pilot (D-INV-001).
+- Existing authenticated accounts may redeem only when they have no default personal workspace (D-INV-002).
+- Seven-day default and maximum invitation lifetime; revoke and reissue rather than extend (D-INV-003).
+- Platform-managed email preferred; controlled one-time manual link sharing as fallback (D-INV-004).
+- Layered invitation rate limits; exact thresholds set through abuse testing (D-INV-005).
+- Up to 90-day minimal idempotency evidence (D-INV-006).
+- Unprovisioned identities remain no-access; cleanup eligibility after 30 inactive days, subject to provider/legal capability (D-INV-007).
+- MFA mandatory for platform administrators, encouraged for members, and step-up mandatory for sensitive actions (D-ACC-001).
+- 30-day member deletion recovery window; 35-day rolling backups; 12-month authentication/security audit retention; 24-hour temporary export lifetime; 90-day invitation evidence and post-closure operational metadata cleanup (D-025 and lifecycle design).
+- Account/workspace-scoped export policy and secure delivery requirements (D-026).
+- Verified-session identity must be the source of server-side principal; client-supplied identifiers are selectors, never authority.
+- Tenant-scoped repository and unit-of-work contracts; no unscoped private-data fallback.
+- Hybrid break-glass model: dual approval by default, narrowly constrained single-operator emergency exception, with audit and independent review.
+
+The corresponding canonical design documents remain authoritative for full requirements and caveats.
+
+## 3. Evidence already obtained
+
+### 3.1 Candidate A disposable database proof-of-fit
+
+The disposable Cloudflare Worker → Hyperdrive → Neon PostgreSQL test used synthetic data and a dedicated runtime role without superuser or BYPASSRLS privileges. RLS and FORCE ROW LEVEL SECURITY were enabled on three test tables. The harness passed 14/14 defined checks, including tested cross-tenant denial and transaction identity non-leakage to the next transaction on the same client. Both synthetic records remained unchanged after testing.
+
+This is bounded evidence only. It does not prove verified authentication, independent identity authority, all write paths, broad concurrency/pool reuse, production security, backup/restore, or provider suitability. Candidate A remains a leading proof-of-fit candidate, not a selected provider.
+
+### 3.2 Design artifacts documented
+
+- `AECC_IDENTITY_AND_SESSION_PROPAGATION.md`
+- `AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md`
+- `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`
+- `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`
+- `database-proof-of-fit/`
+
+Documented is not the same as reviewed, implemented, tested, or accepted.
+
+## 4. Remaining policy decisions for user review
+
+These are proposals, not approved policy, until the user confirms them.
+
+### D-SESSION-001 — proposed session and step-up windows
+
+Proposed defaults for the initial founder workspace and future pilot:
+
+| Session class | Idle timeout | Absolute lifetime |
+|---|---:|---:|
+| Member interactive session | 12 hours | 7 days |
+| Platform administrator session | 30 minutes | 8 hours |
+
+Proposed step-up freshness: 10 minutes for sensitive actions. Re-authentication is required after expiry. Revoke sessions and refresh credentials on password/factor reset, recovery completion, verified email change, suspected compromise, suspension, or deletion request. Provider capabilities must be verified before adopting these values.
+
+**Status:** awaiting explicit user approval or adjustment.
+
+### D-RECOVERY-001 — exceptional recovery
+
+Proposed default: if all registered recovery channels are lost and the identity provider cannot provide a sufficiently strong recovery process, fail closed. Do not permit support staff to override identity based on personal details, workspace contents, or a support message. Any future exception requires a separately approved, independently reviewed high-assurance process that does not grant routine content access.
+
+**Status:** policy principle proposed; explicit user review required.
+
+### D-HOLD-001 — legal/security holds
+
+The existing design requires narrowly scoped, documented, time-bounded holds with review. Before launch, specify who may authorise a hold, the permitted grounds, duration/review cadence, notification exceptions, evidence retention, and independent oversight.
+
+**Status:** open; legal/provider review required.
+
+### D-BREAKGLASS-001 — operational parameters
+
+The hybrid model is approved in principle, but exact eligible roles, maximum activation duration, notification-delay criteria/SLA, independent reviewer/SLA, and audit retention must be made operational and tested.
+
+**Status:** open.
+
+## 5. Mandatory technical and provider evidence still required
+
+| Workstream | Evidence required before Phase 1 exit | Current state |
+|---|---|---|
+| Identity provider | Verify verified-email claims, secure sessions/cookies, MFA assurance, step-up, revocation, recovery, deletion and export capabilities | Open |
+| Runtime identity | Demonstrate verified server session → immutable request principal → authorized workspace scope → transaction-local database identity | Design documented; implementation/POF open |
+| Authorization | Final permission matrix for platform/workspace roles, resource/action rules, delegation, files, search, exports, jobs and AI tools | Design review and implementation evidence open |
+| Repository isolation | Required contract tests, own-tenant CRUD, cross-tenant negative tests, missing-identity denial, concurrency and pooled-connection reuse | Contracts documented; broad tests open |
+| Invitations | Concurrent one-time redemption, expiry, revocation, exact verified recipient, atomic workspace/membership provisioning and idempotent retry | Design documented; provider proof/tests open |
+| Backup/restore | Encrypted off-provider backup, manifest/checksum, clean-environment restore, integrity checks, documented RPO/RTO and deletion tombstone replay | Open |
+| Export/deletion | Scoped export inspection; active-store and supported derivative deletion; backup expiry and restore reconciliation | Policy/design documented; proof open |
+| File access | Authenticated owner access, non-owner denial, short-lived link expiry/revocation, object metadata isolation | Open |
+| Quota/abuse | Safe quota exhaustion, rate-limit behaviour, bounded retries, no unexpected billing, no data corruption | Open |
+| Operations | Outage/recovery exercise, alerting, audit integrity, incident runbook, safe shutdown and resource teardown | Open |
+| Provider review | Current free quotas, billing/card requirements, overage/auto-upgrade, regions, terms, subprocessors, privacy, export/deletion and legal suitability for A/B/C | Revalidation open |
+| Data governance | Confirm applicable legal requirements, data residency/transfers, AI provider retention/training, key management and retention schedule | Open |
+| Threat model | Review threat scenarios, severity/likelihood, mitigations, residual risks and named acceptance authority | Open |
+| Domain/data model | Reconcile entities, stable IDs, ownership constraints, lifecycle/status vocabulary, provenance and shared-template versioning | Review/acceptance open |
+| Break-glass | Complete activation, scope, expiry, notification, independent review and audit operating procedure; test denial paths | Parameters/tests open |
+| Cost controls | Define per-member quotas, rate limits, budget alerts, kill switches and cost ceilings before any metered service | Open |
+
+## 6. Phase 1 exit checklist
+
+Phase 1 may be presented for final acceptance only when all of the following are true:
+
+1. Architecture, domain/data model, authorization matrix, trust boundaries, and threat model are reviewed and internally consistent.
+2. The user has explicitly accepted the remaining session, recovery, legal-hold, and break-glass policy choices.
+3. Provider comparison is revalidated against current free-tier, billing, region, privacy, legal, export, deletion, and recovery constraints.
+4. A provider decision is explicitly made, or a documented deferred decision includes a safe interim architecture and clearly bounded implementation scope.
+5. Identity/session and tenant-scoped repository contracts have a credible implementation/test plan tied to the selected architecture.
+6. Mandatory proof-of-fit gates have passed or any deferred gate is explicitly excluded from Phase 2 with a safe reason and no false production-readiness claim.
+7. Backup/restore, export/deletion, file access, quota exhaustion, invitation, operational recovery, and cross-tenant evidence is reviewed.
+8. Cost ceilings, quotas, alerts, and kill switches are defined without authorising paid usage.
+9. All canonical documents and the handoff agree on status and next steps.
+10. The user explicitly states that Phase 1 is accepted. Until then, Phase 2 remains blocked.
+
+## 7. Recommended execution order
+
+1. Resolve the session policy proposal (D-SESSION-001).
+2. Confirm fail-closed exceptional recovery (D-RECOVERY-001).
+3. Finalise break-glass operating parameters and legal/security hold governance.
+4. Review the authorization matrix, data model, threat model, and repository contracts as one coherent security boundary.
+5. Revalidate provider terms and capabilities, then decide whether Candidate A remains viable or whether B/C must be tested.
+6. Complete the missing disposable tests in a free-only, synthetic-data environment.
+7. Reconcile all canonical documents and conduct the explicit Phase 1 acceptance review.
+
+No Phase 2 feature implementation, provider selection, paid activation, or production deployment is authorised by this review.
+
+## 8. Current disposition
+
+**Phase 1: OPEN.**  
+**Phase 2: BLOCKED pending explicit Phase 1 acceptance.**  
+**Candidate A: leading POF candidate only; not selected.**  
+**Approved security policies: retain as recorded; do not reopen without material new evidence.**
