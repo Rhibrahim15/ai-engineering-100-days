@@ -110,7 +110,7 @@ Email is an identity and notification attribute, not an independent authorizatio
 - Use the selected provider's secure recovery mechanisms where they meet AECC requirements.
 - If a member loses an authenticator but retains a verified recovery channel, require that channel plus any provider-supported additional proof, then rotate/re-enrol the factor and revoke prior sessions.
 - If the member loses access to the primary email, require an alternative pre-registered recovery factor or a provider-supported high-assurance process. Do not allow an operator to change the email based only on a support message, invitation link, personal details, or knowledge of workspace contents.
-- If no reliable recovery proof remains, fail closed. Define a documented exceptional review process before launch; any exception must not grant support staff routine private-content access and must be independently audited.
+- If no reliable recovery proof remains, fail closed under D-RECOVERY-001. Support personnel may not override identity using personal details, workspace knowledge, support messages, or invitation links. Any future exception requires a separately approved, independently reviewed high-assurance process and must not grant routine private-content access.
 - MFA enrolment, reset, removal, and recovery require step-up and notification.
 
 ### 6.4 D-ACC-001 — Multi-factor authentication (approved 2 December 2026)
@@ -269,7 +269,6 @@ Sensitive actions require step-up authentication no older than 10 minutes. Re-au
 
 The following require explicit policy/provider review before implementation:
 
-- Recovery factor combinations and exceptional recovery when all registered channels are lost.
 - Exact cleanup schedule/notifications for unprovisioned provider identities, subject to provider capabilities and legal review.
 - Legal-hold authority, scope, maximum duration, member notification exceptions, and independent review.
 - Provider-specific session revocation, verified-email claims, recovery, identity deletion, export, and data deletion capabilities.
@@ -278,3 +277,8 @@ The following require explicit policy/provider review before implementation:
 The 30-day deletion grace period, 35-day rolling backup retention, 12-month authentication/security-audit retention, 90-day invitation evidence, 24-hour temporary export lifetime, and post-closure operational-metadata cleanup are inherited approved baselines (D-024/D-025/D-026). They are not implementation evidence.
 
 This document does not implement authentication, recovery, suspension, or deletion; select a provider; complete Phase 1; or authorize Phase 2. All required verification tests remain future work.
+
+
+## D-RECOVERY-001 — exceptional recovery (approved 2 December 2026)
+
+The user approved a fail-closed policy for loss of all registered recovery channels. If the identity provider cannot establish sufficiently strong proof of account ownership, AECC denies recovery. Support personnel cannot override identity based on personal details, workspace contents, support messages, or invitation links. Any future exception requires separate explicit approval, an independently reviewed high-assurance process, and must not grant routine private-content access. This policy is approved; provider capability verification, operational procedures, and recovery tests remain outstanding.
