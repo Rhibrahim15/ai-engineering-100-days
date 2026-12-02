@@ -246,9 +246,54 @@ This decision does not choose an authentication provider or define all account e
 
 This policy does not authorise multi-workspace membership, team collaboration, or invitations that add members to an existing workspace.
 
+### D-INV-003 — Invitation expiry ceiling (approved 2 December 2026)
+
+**Decision:** Seven days is both the default and the maximum invitation lifetime in the initial pilot. An authorised issuer may select a shorter expiry; no invitation may be valid for more than seven days from issuance.
+
+- Compute expiry from the authoritative issuance timestamp and enforce it at redemption commit.
+- Do not extend an issued invitation. Revoke and reissue a new invitation when more time is required.
+- Test exact expiry-boundary behaviour, clock handling, and attempted administrator over-extension.
+
+### D-INV-004 — Invitation delivery (approved 2 December 2026)
+
+**Decision:** Platform-managed email is the preferred delivery channel when a verified email-delivery service is selected and approved. Controlled manual link sharing is the fallback for the initial pilot or when delivery integration is unavailable.
+
+- The raw invitation link is shown only once at issuance and cannot later be retrieved from AECC.
+- Manual sharing is an issuer-controlled action; show a clear warning to send it only to the intended recipient through a private channel.
+- Record delivery method and outcome metadata, not the raw secret or full URL.
+- Email delivery occurs after invitation creation through a retryable outbox; delivery failure does not alter invitation validity.
+- The selected email provider must pass the same free-first, privacy, region, retention, and cost review as other providers.
+
+### D-INV-005 — Invitation abuse controls (approved baseline 2 December 2026)
+
+**Decision:** Apply layered rate limiting and abuse detection by network/IP, device or client signal where privacy-appropriate, invitation identifier, and authenticated account. Use progressive delays and temporary throttling/blocking for suspicious patterns.
+
+- Do not use one fixed global threshold that could permanently block a shared network or legitimate users.
+- Exact thresholds, windows, and escalation values are configuration informed by threat modelling and abuse testing before launch.
+- Return generic responses that do not reveal whether an email or account exists.
+- Audit aggregate security metadata without logging invitation secrets or unnecessary personal data.
+
+### D-INV-006 — Idempotency evidence retention (approved 2 December 2026)
+
+**Decision:** Retain the minimum idempotency binding and safe redemption outcome for up to 90 days, aligned with the approved 90-day minimal invitation evidence period. Do not retain the raw idempotency key.
+
+- Store a verifier/hash or otherwise protected reference, bound to invitation and authenticated account.
+- The retained result contains only what is required to resolve safe retries and provisioning reconciliation; exclude secrets and private workspace content.
+- Expire or irreversibly minimise the idempotency evidence at the end of the 90-day period, subject to a documented legal/security hold where authorised.
+
+### D-INV-007 — Abandoned sign-ups (approved baseline 2 December 2026)
+
+**Decision:** An authenticated identity that never completes valid invitation redemption remains unprovisioned and receives no AECC private workspace access. An unprovisioned sign-up with no successful redemption and no activity for 30 days is eligible for cleanup, subject to provider capability and applicable legal requirements.
+
+- Do not create a workspace or membership before successful, atomic invitation redemption.
+- Revoke active AECC sessions and remove the unprovisioned AECC account mapping during cleanup; request deletion of the provider-side identity only where the provider contract/API supports it and doing so will not affect another AECC account or external service.
+- Retain only the minimal invitation/security evidence required by the approved 90-day schedule; remove unnecessary operational metadata within the approved post-closure window.
+- Do not treat this cleanup rule as the member-initiated 30-day account-deletion grace period; that separate lifecycle is governed by D-024/D-025 and the account lifecycle design.
+- Failed or ambiguous provider deletion must be recorded for safe reconciliation; do not claim deletion where the provider cannot confirm it.
+
 ### Decisions still required
 
-1. **Expiry ceiling:** define the maximum administrator-selected expiry beyond the seven-day default.
+No invitation policy decisions remain open in this document. Provider-specific capability verification, review/acceptance, and implementation/testing remain required before launch.
 2. **Expiry ceiling:** define the maximum administrator-selected expiry beyond the seven-day default.
 3. **Invitation delivery:** define approved delivery channels and whether the platform sends email or the issuer shares the one-time link manually.
 4. **Rate limits:** set per-IP/device/invitation/account thresholds, progressive delays, and abuse escalation.
