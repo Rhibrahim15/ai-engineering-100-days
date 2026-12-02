@@ -1,6 +1,6 @@
 # AECC Authorization and Permission Model v1.1
 
-**Status:** Phase 1 security design proposal. This document defines the proposed authorization baseline; it is not an implementation claim. Role eligibility, provider-specific enforcement, and remaining break-glass parameters require Phase 1 closure.
+**Status:** Accepted Phase 1 authorization design baseline; implementation and verification remain Phase 2 P0 work. This document is not an implementation claim. Role eligibility, provider-specific enforcement, and remaining break-glass parameters must be operationalised and tested before live private-data capabilities.
 
 ## 1. Governing rules
 
@@ -95,7 +95,7 @@ Break-glass is a temporary, incident-bound capability grant, not a permanent rol
 - Approvers do not gain access merely by approving. Reviewers receive audit evidence, not private content by default.
 - Emergency access must be unavailable to unauthenticated users and AI/service identities.
 
-Still open for Phase 1: eligible requester/approver roles, maximum activation duration, step-up authentication requirements, exact notification-delay criteria and SLA, reviewer assignment/SLA, audit retention, and escalation when no independent reviewer is available.
+Carried into Phase 2 P0: eligible requester/approver roles, maximum activation duration, step-up authentication requirements, exact notification-delay criteria and SLA, reviewer assignment/SLA, audit retention, and escalation when no independent reviewer is available.
 
 ## 7. Data classes and default handling
 
@@ -150,3 +150,8 @@ Use [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY
 ## Invitation redemption authorization reference
 
 Invitation creation, revocation, and redemption must follow [AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md](./AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md) v1.0. Redemption requires a separately verified authenticated session; the invitation secret is not a login credential. The trusted server derives the account principal, checks issuer/recipient policy and invitation state, and assigns the workspace owner membership itself. Invitation possession does not grant platform or workspace privileges.
+
+
+## Phase transition status — 2 December 2026
+
+The user accepted the policy/design baseline and authorised Phase 2 provider-neutral foundation work. The deny-by-default, verified-session principal, explicit workspace membership, least-privilege, delegated-AI, audit, and break-glass boundaries in this document are accepted policy/design requirements. They are not evidence of implemented enforcement. Before live private-data operations, Phase 2 P0 work must bind these requirements to a trusted server identity, repository/transaction boundaries, provider controls, and automated positive/negative tests.
