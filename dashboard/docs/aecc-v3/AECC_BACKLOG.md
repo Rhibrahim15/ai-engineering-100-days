@@ -45,7 +45,7 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
 - [ ] Record Architecture Decision Records; do not assume another project's provider choice.
 
-## Phase 2 — Core application and data foundation (P0)
+## Phase 2 — Core application and data foundation (P0) — ACTIVE, provider-neutral foundation first
 
 - [ ] Incrementally modularise app shell and routing.
 - [ ] Build an accessible, lightweight animated splash using the actual AECC logo; respect reduced-motion preferences.
@@ -291,3 +291,41 @@ The user has approved all recommended Phase 1 policy decisions. Treat the follow
 Remaining Phase 1 P0 work is evidence and operationalisation: legal/security hold governance; exact break-glass roles/duration/notification/reviewer SLAs; authorization/data-model/threat-model reconciliation; current provider capability and legal/privacy review; verified identity propagation; broad tenant isolation and concurrency tests; invitation atomicity; encrypted backup/restore; export/deletion; file access; quota/abuse and operational recovery; cost controls; and explicit Phase 1 exit acceptance.
 
 **Status:** policy baseline approved; Phase 1 remains open pending evidence and exit review. Phase 2 remains blocked. Candidate A is not selected.
+
+
+## Phase 1 transition acceptance and Phase 2 carry-forward — 2 December 2026
+
+The user accepted all recommended Phase 1 policy decisions and explicitly directed transition to Phase 2. Phase 1 is closed for policy/design decisions. Do not ask the user to re-approve the accepted policy baseline absent material new evidence.
+
+### Accepted policy decisions
+
+- [x] D-INV-001–007 — invitation and provisioning policy baseline.
+- [x] D-ACC-001 — administrator MFA mandatory; member MFA encouraged; step-up for sensitive actions.
+- [x] D-SESSION-001 — members 12h idle / 7d absolute; administrators 30m idle / 8h absolute; 10m step-up freshness.
+- [x] D-RECOVERY-001 — fail-closed exceptional recovery; no support override or invitation bypass.
+- [x] D-024/D-025 — deletion grace, backup, audit, export, invitation and operational metadata retention policy baseline.
+- [x] D-026 — scoped, encrypted, authenticated member export policy.
+- [x] D-021/D-023 / D-BREAKGLASS-001 — dual approval by default and tightly constrained, audited emergency exception.
+- [x] D-HOLD-001 — lawful, narrow, documented, time-bounded, access-restricted holds with independent review.
+- [x] D-027 — free/no-cost-first boundary; no paid services or unapproved metered usage.
+- [x] Verified-session identity authority and tenant-scoped repository/no-unscoped-fallback principles.
+
+### Phase 2 work authorised now (provider-neutral)
+
+- [ ] Audit and modularise the existing app shell incrementally; preserve public portfolio and 100-day challenge automation.
+- [ ] Define domain types, stable identifiers, validation schemas, and lifecycle/status enums from the accepted domain model.
+- [ ] Define repository ports, transaction/unit-of-work contracts, and application use cases independent of storage provider.
+- [ ] Add unit/contract tests for tenant scope and missing-identity denial at the domain/application boundary.
+- [ ] Reconcile the authorization matrix, data model, trust boundaries, and threat model before implementing live private-data routes.
+
+### Mandatory P0 gates before live provider-backed capabilities
+
+- [ ] Revalidate provider terms, free quotas, billing/card/overage behaviour, regions, privacy, export/deletion and recovery. Candidate A is not selected.
+- [ ] Prove verified server session → immutable request principal → authorized workspace scope → transaction-local DB identity.
+- [ ] Complete own-tenant write tests, cross-tenant negative tests, concurrent/pool-reuse isolation, and authorization coverage.
+- [ ] Test atomic invitation redemption/provisioning, recovery, session expiry/step-up/revocation, and fail-closed paths.
+- [ ] Complete encrypted off-provider backup/restore, export/deletion propagation, file access, quota exhaustion, and operational recovery evidence.
+- [ ] Finalise legal/security-hold and break-glass runbooks, RPO/RTO, cost ceilings, alerts, quotas, and kill switches.
+- [ ] Obtain separate explicit approval before provider selection if it creates a production commitment, paid activation, payment method, or billable usage.
+
+**Phase transition does not waive these gates.** No production/member data or live provider-backed authentication/persistence until relevant P0 evidence is reviewed and accepted. No paid service is authorised.
