@@ -222,3 +222,8 @@ The detailed close-out matrix is maintained in `AECC_PHASE_1_CLOSURE_REVIEW.md`.
 ## D-SESSION-001 approval — 2 December 2026
 
 The user approved member session limits of 12-hour idle / 7-day absolute, platform-administrator limits of 30-minute idle / 8-hour absolute, and 10-minute step-up freshness for sensitive actions. Provider capability verification and implementation tests remain Phase 1 work. Exceptional recovery, legal/security hold governance, break-glass operating parameters, provider evaluation, and remaining proof-of-fit evidence remain open. Phase 1 is not complete; Phase 2 remains blocked pending explicit acceptance.
+
+
+## D-RECOVERY-001 approval — 2 December 2026
+
+The user approved fail-closed exceptional recovery: if all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, account recovery is denied. Support-agent overrides using personal details, workspace knowledge, support messages, or invitation links are prohibited. Provider recovery capability verification and tests remain open. Legal/security hold governance, break-glass operating parameters, provider evaluation, and remaining proof-of-fit evidence also remain open. Phase 1 remains open; Phase 2 remains blocked pending explicit acceptance.
