@@ -56,7 +56,7 @@
 
 ## Authorization model reference
 
-The canonical role, resource-class, and action matrix is defined in `AECC_AUTHORIZATION_MODEL.md` v1.0. Keep platform roles separate from WorkspaceMembership roles. A platform role does not imply workspace membership or private-content permission. Break-glass access is represented as an expiring, incident-bound grant with separate requester, approver (when applicable), and reviewer references; it must not be represented as a permanent administrator role. AI/service access is represented as a scoped delegation from an authenticated member, not as independent workspace membership.
+The canonical role, resource-class, and action matrix is defined in `AECC_AUTHORIZATION_MODEL.md` v1.1. Keep platform roles separate from WorkspaceMembership roles. A platform role does not imply workspace membership or private-content permission. Break-glass access is represented as an expiring, incident-bound grant with separate requester, approver (when applicable), and reviewer references; it must not be represented as a permanent administrator role. AI/service access is represented as a scoped delegation from an authenticated member, not as independent workspace membership.
 
 ## Data governance reference
 
@@ -114,3 +114,8 @@ Analytics, streaks, totals, summaries, and timelines should be computed from aut
 - Explicit owner/workspace assignment for legacy single-user records.
 - Create exactly one default personal workspace and owner membership for each account during initial provisioning; additional workspace membership must be explicit and separately authorized.
 - Tenant migration must be tested for cross-workspace leakage and orphaned records.
+
+
+## Tenant-scoped repository contract reference
+
+The provider-neutral contract for server-created principals, authorized workspace scopes, scoped units of work, private repository methods, and access paths (search, files, AI, jobs, export) is defined in [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md) v1.0. This remains a Phase 1 design proposal; it does not imply persistence implementation.
