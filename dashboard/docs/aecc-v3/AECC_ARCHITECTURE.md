@@ -54,6 +54,8 @@ Trusted server boundary
 
 The exact deployment topology and provider choices remain subject to Phase 1 decisions. Do not assume a specific backend, database, auth provider, or hosting platform.
 
+Account lifecycle, verified-session recovery, suspension, deletion, and retention requirements are specified in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`. Invitation policy and atomic provisioning requirements are specified in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`. These are provider-neutral Phase 1 designs, not implementation evidence or provider selections.
+
 ## 4. Suggested code organisation
 
 ```
