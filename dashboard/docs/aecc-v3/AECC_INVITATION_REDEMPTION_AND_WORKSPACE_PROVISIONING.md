@@ -209,11 +209,35 @@ Operational controls:
 - Provide a reconciliation job/report for incomplete external side effects, not a bypass around the transaction.
 - Ensure platform administration can inspect invitation metadata and provisioning status without routine access to member private content.
 
-## 11. Phase 1 policy decisions still required
+## 11. Phase 1 policy decisions
 
-The existing architecture defines the seven-day default expiry and administrator-customisable expiry. The following decisions must be made before implementation:
+The existing architecture defines the seven-day default expiry and administrator-customisable expiry. Decisions are recorded explicitly below; unresolved items remain open and must not be inferred during implementation.
 
-1. **Recipient binding:** are invitations bound to a specific verified email address, or are they bearer invitations redeemable by any authenticated account holding the secret? Recommendation: bind invitations to a verified email address for the initial pilot; allow an explicit unbound invitation only as a separately authorised exception.
+### D-INV-001 — Recipient binding (approved 2 December 2026)
+
+**Decision:** Every invitation in the initial invitation-only pilot is bound to one specific email address, and redemption is permitted only when the authenticated account has verified that exact intended email address.
+
+**Consequences and enforcement requirements:**
+
+- Store the intended recipient email in a normalised, consistently compared form, with appropriate protection and minimisation. The exact normalisation rules must be documented and tested; do not apply provider-specific transformations such as removing dots or plus-tags unless the verified identity provider guarantees equivalent semantics.
+- After authentication, the trusted server must obtain the verified email and verification status from the validated provider session/identity mapping. A browser-supplied email or `email_verified` flag is never authoritative.
+- Require exact match against the invitation's immutable recipient binding and require verified status at redemption time.
+- Do not consume the invitation on a mismatch. Return a safe response that does not disclose whether another account/email exists.
+- The invitation secret alone never authenticates a user and never overrides the email binding.
+- If the issuer entered the wrong address, revoke the invitation and issue a new one. Do not edit the recipient binding after the link has been issued or delivered.
+- No unbound/bearer invitation exception is permitted in the initial pilot. Any future exception requires a separate explicit policy decision, narrow eligibility, and audit controls.
+- Add tests for unverified email, exact-match success, mismatch denial, email change between opening and redemption, case/normalisation handling, and attempted client-side identity spoofing.
+
+This decision does not choose an authentication provider or define all account email-change/recovery behaviour; those remain part of the account lifecycle design.
+
+### Decisions still required
+
+1. **Existing accounts:** may an already authenticated account redeem an invitation only when it has no default workspace, or should invitations be restricted to newly provisioned accounts in the first pilot?
+2. **Expiry ceiling:** define the maximum administrator-selected expiry beyond the seven-day default.
+3. **Invitation delivery:** define approved delivery channels and whether the platform sends email or the issuer shares the one-time link manually.
+4. **Rate limits:** set per-IP/device/invitation/account thresholds, progressive delays, and abuse escalation.
+5. **Idempotency retention:** define how long the minimal idempotency binding/result is retained, consistent with the 90-day minimal invitation evidence rule.
+6. **Account lifecycle:** define handling of authenticated accounts that never complete a valid redemption, including cleanup and support process.
 2. **Email changes:** if email-bound, define whether the intended address must be verified before redemption and how an issuer corrects a typo (revoke and reissue; do not edit the binding after delivery).
 3. **Existing accounts:** may an already authenticated account redeem an invitation only when it has no default workspace, or should invitations be restricted to newly provisioned accounts in the first pilot?
 4. **Expiry ceiling:** define the maximum administrator-selected expiry beyond the seven-day default.
