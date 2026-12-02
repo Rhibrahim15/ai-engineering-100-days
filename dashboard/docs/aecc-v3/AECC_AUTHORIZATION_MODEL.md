@@ -145,3 +145,8 @@ Use [AECC_IDENTITY_AND_SESSION_PROPAGATION.md](./AECC_IDENTITY_AND_SESSION_PROPA
 ## Tenant-scoped repository contract reference
 
 Use [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md) v1.0 for the provider-neutral request-scope, authorized workspace scope, unit-of-work, tenant-scoped repository, special access-path, and contract-test requirements. Every private repository operation must carry a server-authorized workspace scope; no unscoped fallback is permitted. This is a design proposal, not implemented code.
+
+
+## Invitation redemption authorization reference
+
+Invitation creation, revocation, and redemption must follow [AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md](./AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md) v1.0. Redemption requires a separately verified authenticated session; the invitation secret is not a login credential. The trusted server derives the account principal, checks issuer/recipient policy and invitation state, and assigns the workspace owner membership itself. Invitation possession does not grant platform or workspace privileges.
