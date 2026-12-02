@@ -111,7 +111,7 @@ Platform Owner privileges do not grant routine access to private journals, files
 
 ## 5.1 Authorization and permission model
 
-The canonical Phase 1 role and permission matrix is maintained in `AECC_AUTHORIZATION_MODEL.md` v1.0. Apply deny-by-default, server-derived identity, explicit active workspace membership, resource-level permissions, and contextual checks to every request. Platform roles and workspace roles are separate scopes. The Platform Owner has no routine private-content access. Break-glass is a temporary incident-bound capability grant, not a standing role; approvers and reviewers do not receive content access merely by holding those responsibilities. AI and integration identities operate only through explicit, purpose-bound, revocable delegation.
+The canonical Phase 1 role and permission matrix is maintained in `AECC_AUTHORIZATION_MODEL.md` v1.1. Apply deny-by-default, server-derived identity, explicit active workspace membership, resource-level permissions, and contextual checks to every request. Platform roles and workspace roles are separate scopes. The Platform Owner has no routine private-content access. Break-glass is a temporary incident-bound capability grant, not a standing role; approvers and reviewers do not receive content access merely by holding those responsibilities. AI and integration identities operate only through explicit, purpose-bound, revocable delegation.
 
 ## 5.2 Data governance and trust boundaries
 
@@ -290,3 +290,8 @@ Phase 1 must assign severity/likelihood, identify trust boundaries and data clas
 ## 16. Identity and session propagation design
 
 The detailed Phase 1 identity/session contract is maintained in [AECC_IDENTITY_AND_SESSION_PROPAGATION.md](./AECC_IDENTITY_AND_SESSION_PROPAGATION.md) v1.0. It defines the verified-session-to-server-principal flow, workspace authorization sequence, transaction-local database context, background-job delegation, failure behaviour, and required tests. The design is a proposal, not an implementation claim. In particular, PostgreSQL `app.user_id` is only a trusted-server-set transaction context carrier; it is not an independent authentication boundary. Provider selection and Phase 1 acceptance remain open.
+
+
+## 17. Tenant-scoped repository contracts
+
+The provider-neutral repository and unit-of-work boundary is specified in [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md) v1.0. Private repositories require an authorized workspace scope and transaction-bound unit of work; public projections, shared templates, operational metadata, audit, and delegated context use distinct access boundaries. This is design guidance, not implemented functionality.
