@@ -174,7 +174,7 @@ The previous "Next execution step" notes in this handoff are historical and supe
 - D-SESSION-001 is now approved: members 12-hour idle / 7-day absolute; platform administrators 30-minute idle / 8-hour absolute; sensitive-action step-up freshness 10 minutes.
 - Candidate A disposable Worker/Hyperdrive/Neon POF remains 14/14 for its defined synthetic tests only; Candidate A is not selected.
 - Identity/session and tenant-scoped repository contracts are documented; implementation and broad verification remain open.
-- Phase 1 is **OPEN**; Phase 2 is **BLOCKED** pending exit criteria and explicit user acceptance.
+- Phase 1 policy/design baseline is **CLOSED/ACCEPTED** on 2 December 2026; Phase 2 provider-neutral foundations are **ACTIVE**. Live provider-backed capabilities remain gated by P0 evidence.
 - No paid plan, payment method, automatic upgrade, production domain/data, or unapproved metered service is authorised.
 
 ### Immediate next action
@@ -207,4 +207,23 @@ The user has approved all recommended Phase 1 policy decisions. The approved bas
 - Define cost ceilings, quotas, alerts and kill switches without enabling paid usage.
 - Conduct final Phase 1 exit review and obtain explicit user acceptance.
 
-**Phase 1 is not formally closed yet. Phase 2 remains blocked.** No paid plan, payment method, automatic upgrade, production domain/data, provider selection or unapproved metered service is authorised. Preserve local uncommitted dashboard/Day 01 work and existing automation; do not reset, clean, force-push or overwrite unrelated work.
+**Phase 1 is accepted for transition. Phase 2 provider-neutral foundation work is active; live capabilities remain evidence-gated.** No paid plan, payment method, automatic upgrade, production domain/data, provider selection or unapproved metered service is authorised. Preserve local uncommitted dashboard/Day 01 work and existing automation; do not reset, clean, force-push or overwrite unrelated work.
+
+
+## Phase 1 accepted; Phase 2 started — 2 December 2026
+
+The user explicitly directed: “let's finalize this phase and move to the next,” confirming approval of all recommended policies. Record Phase 1 as **CLOSED for policy/design decisions** and Phase 2 as **ACTIVE for provider-neutral foundation work**. This is not a claim that the system is production-ready.
+
+### Accepted policy baseline — do not reopen absent material new evidence
+
+D-INV-001–007 (invitation/provisioning); D-ACC-001 (MFA); D-SESSION-001 (member 12h idle / 7d absolute, administrator 30m idle / 8h absolute, step-up 10m); D-RECOVERY-001 (fail-closed recovery); D-024/D-025 (deletion and retention); D-026 (member export); D-021/D-023 and D-BREAKGLASS-001 (dual-control default and constrained audited emergency exception); D-HOLD-001 (lawful, narrow, documented, time-limited holds with independent review); D-027 (free/no-cost-first); verified-session identity authority; tenant-scoped repository contracts and no unscoped private-data fallback.
+
+### Phase 2 immediate work
+
+Start with provider-neutral foundations only: inspect the current dashboard structure, define domain types and validation, establish repository/transaction ports and application use cases, and add contract tests. Preserve existing dashboard, public portfolio, Day 01/100-day challenge files, progress schema, scripts, GitHub Actions, and uncommitted local work. Do not reset, clean, force-push, or overwrite unrelated changes.
+
+### Gates that remain mandatory before live capabilities
+
+Provider comparison and free-tier revalidation; identity-provider verification; server-session-to-request-principal propagation; full tenant authorization and write/concurrency/pool tests; atomic invitation provisioning; recovery/session/step-up/revocation tests; backup/restore; export/deletion; file access; quota/abuse; operational recovery; legal/security-hold and break-glass runbooks; RPO/RTO and cost controls. Candidate A remains a POF candidate, not a selected provider. No production/member data, provider selection, paid activation, payment method, automatic upgrade, or unapproved metered service is authorised.
+
+**Next task:** Phase 2 / Task 2.1 — inspect and map the existing dashboard modules and current domain concepts, then define the provider-neutral domain model and validation contract. Do not begin live authentication or database integration yet.
