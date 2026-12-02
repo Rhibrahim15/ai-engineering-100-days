@@ -119,3 +119,8 @@ Analytics, streaks, totals, summaries, and timelines should be computed from aut
 ## Tenant-scoped repository contract reference
 
 The provider-neutral contract for server-created principals, authorized workspace scopes, scoped units of work, private repository methods, and access paths (search, files, AI, jobs, export) is defined in [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md) v1.0. This remains a Phase 1 design proposal; it does not imply persistence implementation.
+
+
+## Invitation redemption and provisioning reference
+
+Use [AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md](./AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md) v1.0 for invitation secret handling, lifecycle, atomic redemption, idempotent default-workspace provisioning, membership creation, and failure/concurrency tests. Invitation redemption is enrolment, not authentication. A provisioned account receives one default personal workspace and an explicit owner membership; shared templates and member progress remain separate.
