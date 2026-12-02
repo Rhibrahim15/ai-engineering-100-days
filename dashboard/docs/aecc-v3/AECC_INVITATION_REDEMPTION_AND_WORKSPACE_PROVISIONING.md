@@ -230,9 +230,25 @@ The existing architecture defines the seven-day default expiry and administrator
 
 This decision does not choose an authentication provider or define all account email-change/recovery behaviour; those remain part of the account lifecycle design.
 
+### D-INV-002 — Existing-account eligibility (approved 2 December 2026)
+
+**Decision:** An existing authenticated AECC account may redeem a valid invitation only if it does not already have a default personal workspace. Accounts that already have a default personal workspace are not eligible to use invitation redemption to create another default workspace or obtain an additional membership in the initial pilot.
+
+**Consequences and enforcement requirements:**
+
+- The server derives the account identity from the verified session and checks authoritative provisioning state before redemption.
+- Eligibility must be checked again within the authoritative atomic redemption/provisioning operation to prevent races with another provisioning request.
+- An eligible existing account follows the same recipient-binding rule: its authenticated email must be verified and exactly match the invitation's immutable intended recipient.
+- If the account already has a default personal workspace, deny redemption without creating or attaching another workspace or membership. Use a safe response that does not expose private workspace details.
+- The invitation must not be consumed when the account is ineligible, unless a separately documented terminal expiry/revocation transition applies.
+- A concurrent first-time provisioning race must resolve to exactly one default workspace and one owner membership. A losing attempt must not create duplicates or partially consume an invitation.
+- Add tests for an existing account with no workspace, an account with an existing workspace, two concurrent provisioning attempts, and a verified-email mismatch.
+
+This policy does not authorise multi-workspace membership, team collaboration, or invitations that add members to an existing workspace.
+
 ### Decisions still required
 
-1. **Existing accounts:** may an already authenticated account redeem an invitation only when it has no default workspace, or should invitations be restricted to newly provisioned accounts in the first pilot?
+1. **Expiry ceiling:** define the maximum administrator-selected expiry beyond the seven-day default.
 2. **Expiry ceiling:** define the maximum administrator-selected expiry beyond the seven-day default.
 3. **Invitation delivery:** define approved delivery channels and whether the platform sends email or the issuer shares the one-time link manually.
 4. **Rate limits:** set per-IP/device/invitation/account thresholds, progressive delays, and abuse escalation.
