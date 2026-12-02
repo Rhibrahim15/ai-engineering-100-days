@@ -211,7 +211,7 @@ The following design artifacts are documented and cross-referenced; these checkm
 - [ ] Review and explicitly accept the identity/session and repository-contract designs.
 - [ ] Implement and test server-side authentication, authorization, scoped repositories, transaction propagation, and all required negative/concurrency tests after Phase 1 acceptance.
 
-The original Phase 1 checklist remains open where it requires implementation, proof, policy decisions, or user acceptance. Phase 2 remains blocked.
+The original Phase 1 checklist contains implementation and proof items carried forward as Phase 2 P0 gates. The user accepted the Phase 1 policy/design baseline and authorised provider-neutral Phase 2 foundation work; live provider-backed capabilities remain gated.
 
 
 ## Phase 1 invitation/provisioning design progress — 2 December 2026
@@ -254,7 +254,7 @@ This checkmark records a design artifact only. No real invitation, account, memb
 - [ ] Complete remaining authentication, own-tenant write, concurrency/pool, invitation, backup/restore, export/deletion, file, quota, and operational proof-of-fit work.
 - [ ] Complete explicit Phase 1 exit review and record user acceptance before Phase 2.
 
-This is a consolidated review aid, not a phase-completion claim. Phase 1 remains open; Phase 2 remains blocked. Candidate A remains unselected.
+This is a consolidated review aid. Phase 1 is closed for policy/design decisions; Phase 2 provider-neutral foundation work is active. Candidate A remains unselected.
 
 
 ## D-SESSION-001 approval update — 2 December 2026
@@ -264,7 +264,7 @@ This is a consolidated review aid, not a phase-completion claim. Phase 1 remains
 - [x] User approved 10-minute step-up freshness for sensitive actions.
 - [ ] Verify provider enforcement and test idle/absolute expiry, step-up expiry, rotation, revocation, and global sign-out.
 
-Policy decision is approved; implementation and provider capability verification remain open. Phase 1 remains open and Phase 2 remains blocked.
+Policy decision is approved; implementation and provider capability verification remain Phase 2 P0 work.
 
 
 ## D-RECOVERY-001 approval update — 2 December 2026
@@ -273,7 +273,7 @@ Policy decision is approved; implementation and provider capability verification
 - [x] Prohibit support-agent identity overrides based on personal details, workspace knowledge, support messages, or invitation links.
 - [ ] Verify provider recovery capabilities and test denial, rate limiting, enumeration resistance, and recovery audit behaviour.
 
-Policy is approved; provider verification and implementation tests remain open. Phase 1 remains open and Phase 2 remains blocked.
+Policy is approved; provider verification and implementation tests remain Phase 2 P0 work.
 
 ## Phase 1 policy roundup — 2 December 2026
 
