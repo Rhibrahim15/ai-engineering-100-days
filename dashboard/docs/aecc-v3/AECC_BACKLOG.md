@@ -239,3 +239,17 @@ The original Phase 1 checklist remains open where it requires implementation, pr
 - [ ] Implement and test lifecycle/recovery only after Phase 1 acceptance.
 
 This checkmark records a design artifact only. No real invitation, account, membership, or workspace was created. Phase 1 remains open and Phase 2 remains blocked.
+
+## Phase 1 consolidated closure review — 2 December 2026
+
+- [x] Create the consolidated decision/evidence review in `AECC_PHASE_1_CLOSURE_REVIEW.md`.
+- [x] Consolidate already-approved invitation, MFA, retention, export, identity-boundary, repository-contract, and break-glass principles without reopening them.
+- [ ] Obtain explicit user review of the proposed session idle/absolute expiry and step-up freshness windows (D-SESSION-001).
+- [ ] Confirm fail-closed exceptional recovery policy when all registered recovery channels are lost (D-RECOVERY-001).
+- [ ] Finalise legal/security hold governance and operational break-glass parameters.
+- [ ] Review authorization matrix, data model, threat model, and repository contracts as one coherent boundary.
+- [ ] Revalidate provider terms, regions, privacy, quotas, billing/overage, export/deletion, and recovery capabilities.
+- [ ] Complete remaining authentication, own-tenant write, concurrency/pool, invitation, backup/restore, export/deletion, file, quota, and operational proof-of-fit work.
+- [ ] Complete explicit Phase 1 exit review and record user acceptance before Phase 2.
+
+This is a consolidated review aid, not a phase-completion claim. Phase 1 remains open; Phase 2 remains blocked. Candidate A remains unselected.
