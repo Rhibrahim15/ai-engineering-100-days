@@ -217,7 +217,8 @@ The original Phase 1 checklist remains open where it requires implementation, pr
 ## Phase 1 invitation/provisioning design progress — 2 December 2026
 
 - [x] Document provider-neutral invitation secret handling, lifecycle, authenticated redemption, atomic workspace/membership provisioning, idempotency, concurrency, audit/outbox, failure handling, and acceptance tests in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`.
-- [ ] Decide recipient binding, existing-account eligibility, maximum invitation expiry, delivery channel, rate limits, idempotency retention, and abandoned-signup lifecycle.
+- [x] Approve recipient binding for the initial pilot: every invitation is bound to one specific email address and may be redeemed only by an authenticated account with that exact email verified (D-INV-001).
+- [ ] Decide existing-account eligibility, maximum invitation expiry, delivery channel, rate limits, idempotency retention, and abandoned-signup lifecycle.
 - [ ] Review and explicitly accept the invitation/provisioning design.
 - [ ] Verify the selected persistence/authentication architecture can satisfy atomicity, uniqueness, session identity, and recovery requirements.
 - [ ] Implement and test invitation issuance/redemption and workspace provisioning only after Phase 1 acceptance.
