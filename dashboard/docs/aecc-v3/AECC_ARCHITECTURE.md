@@ -295,3 +295,8 @@ The detailed Phase 1 identity/session contract is maintained in [AECC_IDENTITY_A
 ## 17. Tenant-scoped repository contracts
 
 The provider-neutral repository and unit-of-work boundary is specified in [AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md](./AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md) v1.0. Private repositories require an authorized workspace scope and transaction-bound unit of work; public projections, shared templates, operational metadata, audit, and delegated context use distinct access boundaries. This is design guidance, not implemented functionality.
+
+
+## 18. Invitation redemption and atomic provisioning contract
+
+The provider-neutral enrolment lifecycle, single-use invitation state machine, authenticated redemption flow, atomic account/default-workspace/owner-membership provisioning, idempotency, concurrency, audit/outbox, failure behaviour, and acceptance tests are specified in [AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md](./AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md) v1.0. The contract preserves invitation-only enrolment and does not select an authentication or persistence provider. Implementation remains blocked on Phase 1 policy and decision gates.
