@@ -200,3 +200,15 @@ A backlog item is done only when implementation exists, relevant tests pass, the
 - [ ] Review Phase 1 exit criteria and record explicit user acceptance before Phase 2.
 
 The completed experiment is documented in `database-proof-of-fit/`. These checkmarks apply only to the specific synthetic proof-of-fit work described there; they do not mark the overall Phase 1 or provider selection complete.
+
+
+## Phase 1 security-design progress — 2 December 2026
+
+The following design artifacts are documented and cross-referenced; these checkmarks mean the design documents exist, not that the controls are implemented or tested:
+
+- [x] Document verified-session identity and transaction-context propagation in `AECC_IDENTITY_AND_SESSION_PROPAGATION.md`.
+- [x] Document provider-neutral tenant-scoped repository, authorized workspace scope, unit-of-work, and special access-path contracts in `AECC_TENANT_SCOPED_REPOSITORY_CONTRACTS.md`.
+- [ ] Review and explicitly accept the identity/session and repository-contract designs.
+- [ ] Implement and test server-side authentication, authorization, scoped repositories, transaction propagation, and all required negative/concurrency tests after Phase 1 acceptance.
+
+The original Phase 1 checklist remains open where it requires implementation, proof, policy decisions, or user acceptance. Phase 2 remains blocked.
