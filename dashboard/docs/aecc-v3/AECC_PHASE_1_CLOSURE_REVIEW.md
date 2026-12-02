@@ -2,12 +2,12 @@
 
 **Review date:** 2 December 2026  
 **Branch:** `work/aecc-personal-workspace-v3`  
-**Status:** Open — decision and evidence gate not yet accepted  
+**Status:** ACCEPTED FOR TRANSITION on 2 December 2026 — residual technical/provider evidence carried as Phase 2 P0 gates  
 **Purpose:** consolidate the Phase 1 design decisions, proof already obtained, remaining decisions, and evidence required before Phase 2.
 
 ## 1. Decision boundary
 
-Phase 1 defines the architecture, tenancy, identity, authorization, data lifecycle, provider constraints, and security controls. It is not complete merely because design documents exist or a narrow proof-of-fit passes. Phase 2 implementation remains blocked until the open decisions and mandatory evidence below are reviewed and the user explicitly accepts the Phase 1 exit.
+Phase 1 defines the architecture, tenancy, identity, authorization, data lifecycle, provider constraints, and security controls. It is not complete merely because design documents exist or a narrow proof-of-fit passes. The user explicitly accepted the Phase 1 policy/design baseline and directed transition to Phase 2 on 2 December 2026. Phase 1 is closed as a policy-and-architecture decision phase. This is not a claim of production readiness: unresolved implementation, provider, legal, operational, and proof-of-fit evidence is carried forward as mandatory Phase 2 P0 gates before authentication, live persistence, private-data handling, provider selection, or production use.
 
 The user's free/no-cost-first constraint remains binding. No paid plan, payment method, recurring commitment, automatic upgrade, production domain, production data, or unapproved metered service is authorised.
 
@@ -49,7 +49,7 @@ This is bounded evidence only. It does not prove verified authentication, indepe
 
 Documented is not the same as reviewed, implemented, tested, or accepted.
 
-## 4. Remaining policy decisions for user review
+## 4. Approved policy baseline and operationalisation
 
 D-SESSION-001 and D-RECOVERY-001 are approved. The user has also approved the recommended policy baseline, including the legal/security-hold and hybrid break-glass principles. Remaining hold and break-glass details are operational parameters and evidence requirements, not requests to reopen the approved principles.
 
@@ -107,9 +107,9 @@ Exact eligible roles, maximum activation duration, step-up requirements, notific
 | Break-glass | Complete activation, scope, expiry, notification, independent review and audit operating procedure; test denial paths | Parameters/tests open |
 | Cost controls | Define per-member quotas, rate limits, budget alerts, kill switches and cost ceilings before any metered service | Open |
 
-## 6. Phase 1 exit checklist
+## 6. Transition acceptance and deferred Phase 2 P0 gates
 
-Phase 1 may be presented for final acceptance only when all of the following are true:
+The user accepted transition on 2 December 2026. The following items are not silently waived; they are mandatory Phase 2 P0 gates before enabling the corresponding live capability:
 
 1. Architecture, domain/data model, authorization matrix, trust boundaries, and threat model are reviewed and internally consistent.
 2. The user has explicitly accepted D-SESSION-001 and D-RECOVERY-001; legal-hold and break-glass operational parameters still require review.
@@ -120,24 +120,23 @@ Phase 1 may be presented for final acceptance only when all of the following are
 7. Backup/restore, export/deletion, file access, quota exhaustion, invitation, operational recovery, and cross-tenant evidence is reviewed.
 8. Cost ceilings, quotas, alerts, and kill switches are defined without authorising paid usage.
 9. All canonical documents and the handoff agree on status and next steps.
-10. The user explicitly states that Phase 1 is accepted. Until then, Phase 2 remains blocked.
+10. Record evidence and residual-risk acceptance before any production or member-data release.
 
-## 7. Recommended execution order
+## 7. Phase 2 transition sequence
 
-1. Resolve the session policy proposal (D-SESSION-001).
-2. Confirm fail-closed exceptional recovery (D-RECOVERY-001).
-3. Finalise break-glass operating parameters and legal/security hold governance.
-4. Review the authorization matrix, data model, threat model, and repository contracts as one coherent security boundary.
-5. Revalidate provider terms and capabilities, then decide whether Candidate A remains viable or whether B/C must be tested.
-6. Complete the missing disposable tests in a free-only, synthetic-data environment.
-7. Reconcile all canonical documents and conduct the explicit Phase 1 acceptance review.
+1. Begin Phase 2 with provider-neutral domain types, validation schemas, repository ports, and application use-case contracts; preserve the current React app and existing portfolio/100-day automation.
+2. Reconcile the authorization matrix, data model, trust boundaries, and threat model before connecting private-data operations.
+3. Finalise legal/security-hold and break-glass runbooks using the approved principles; do not invent unapproved operational exceptions.
+4. Revalidate provider terms, free quotas, billing/overage, regions, privacy, export/deletion, and recovery; explicitly decide whether to select a provider or defer selection with a safe interim boundary.
+5. Complete synthetic proof-of-fit for verified identity propagation, own-tenant writes, concurrency/pool reuse, invitation atomicity, backup/restore, export/deletion, file access, quota exhaustion, and operational recovery.
+6. Only after the relevant P0 gates pass, implement provider-backed authentication and authoritative persistence. No production/member data or paid usage until separately authorised.
 
-No Phase 2 feature implementation, provider selection, paid activation, or production deployment is authorised by this review.
+Phase 2 provider-neutral foundation work is authorised by the user's transition decision. Provider selection, live authentication/persistence, production deployment/data, and paid activation are not authorised by this review.
 
 ## 8. Current disposition
 
-**Phase 1: OPEN.**  
-**Phase 2: BLOCKED pending explicit Phase 1 acceptance.**  
+**Phase 1: CLOSED for policy/design decisions; transition accepted on 2 December 2026.**  
+**Phase 2: ACTIVE for provider-neutral foundation work; live auth/persistence remains gated by P0 evidence.**  
 **Candidate A: leading POF candidate only; not selected.**  
 **Approved security policies: retain as recorded; do not reopen without material new evidence. D-SESSION-001 and D-RECOVERY-001 are approved.**
 
@@ -159,7 +158,7 @@ The user confirmed approval of all recommended policy decisions in the Phase 1 r
 - **Break-glass:** D-021/D-023 hybrid access principles remain approved: dual control by default and a narrowly constrained, documented, audited single-operator emergency exception.
 - **Free-first provider selection:** D-027 remains binding: no paid plan, payment method, automatic upgrade, production data/domain, or unapproved metered service without separate explicit approval.
 
-The user's approval accepts the policy recommendations. It does **not** waive the operational details, legal/provider validation, implementation, tests, or evidence gates listed below. In particular, legal/security hold authority and review procedure, break-glass eligible roles/duration/notification/reviewer SLAs, and provider-specific enforcement remain closure work.
+The user's approval accepts the policy recommendations and the transition from Phase 1 to Phase 2. It does **not** waive operational details, legal/provider validation, implementation, tests, or evidence gates listed below; those remain Phase 2 P0 prerequisites for the affected live capabilities. In particular, legal/security hold authority and review procedure, break-glass eligible roles/duration/notification/reviewer SLAs, and provider-specific enforcement remain closure work.
 
 ### Phase 1 close-out disposition
 
@@ -182,3 +181,25 @@ The user's approval accepts the policy recommendations. It does **not** waive th
 8. Reconcile all canonical documents, record evidence and residual risks, and obtain explicit Phase 1 exit acceptance.
 
 No production deployment, paid activation, provider selection, or Phase 2 implementation is authorised by this roundup.
+
+
+## Phase 1 transition acceptance — 2 December 2026
+
+The user explicitly directed that Phase 1 be finalised and that work move to the next roadmap phase, confirming: “I approved all best policies.” Record this as acceptance of the complete recommended Phase 1 policy baseline and acceptance to transition into Phase 2.
+
+### Accepted policy baseline
+
+- D-INV-001–007: invitation recipient binding, eligibility, seven-day maximum lifetime, revoke/reissue, managed-email preference/manual one-time fallback, layered rate limits, bounded idempotency evidence, and no-access treatment for unprovisioned identities.
+- D-ACC-001: mandatory administrator MFA, encouraged member MFA, and step-up for sensitive actions.
+- D-SESSION-001: member 12-hour idle / 7-day absolute; administrator 30-minute idle / 8-hour absolute; step-up freshness 10 minutes.
+- D-RECOVERY-001: fail-closed exceptional recovery when sufficient ownership proof is unavailable; no support-agent override or invitation-link bypass.
+- D-024/D-025: 30-day deletion recovery window, 35-day rolling backups, 12-month security/authentication audit retention, 24-hour temporary export lifetime, 90-day minimal invitation evidence, and approved lifecycle/metadata retention principles.
+- D-026: scoped, authenticated, step-up protected, encrypted asynchronous member export with single-use 24-hour delivery.
+- D-021/D-023 and D-BREAKGLASS-001: dual approval by default; narrowly constrained, incident-bound, time-limited, audited single-operator emergency exception with notification and independent review.
+- D-HOLD-001: lawful, narrowly scoped, documented, time-bounded, access-restricted legal/security holds with periodic independent review; no indefinite general-purpose retention.
+- D-027: free/no-cost-first provider boundary; no paid plan, payment method, automatic upgrade, production domain/data, or unapproved metered service without separate explicit approval.
+- Verified server-session identity as the authority for request principals; client-provided identifiers are never authorization authority; tenant-scoped repository contracts and no unscoped private-data fallback.
+
+### Transition scope and honest status
+
+Phase 1 is closed as the policy/design decision phase. Phase 2 is active for provider-neutral domain/application foundations. The technical and provider evidence listed in Section 5 is carried forward as Phase 2 P0 work and remains mandatory before enabling live authentication, authoritative remote persistence, member onboarding, private file access, exports/deletion, or production data. Candidate A remains an unselected proof-of-fit candidate. This transition does not certify production readiness and does not authorise paid services.
