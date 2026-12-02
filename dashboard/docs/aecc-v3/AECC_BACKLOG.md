@@ -274,3 +274,20 @@ Policy decision is approved; implementation and provider capability verification
 - [ ] Verify provider recovery capabilities and test denial, rate limiting, enumeration resistance, and recovery audit behaviour.
 
 Policy is approved; provider verification and implementation tests remain open. Phase 1 remains open and Phase 2 remains blocked.
+
+## Phase 1 policy roundup — 2 December 2026
+
+The user has approved all recommended Phase 1 policy decisions. Treat the following as approved policy baselines, not implementation evidence:
+
+- [x] D-INV-001 through D-INV-007 — invitation, redemption, provisioning and abandoned-sign-up policies.
+- [x] D-ACC-001 — MFA and sensitive-action step-up policy.
+- [x] D-SESSION-001 — member 12h idle / 7d absolute; administrator 30m idle / 8h absolute; step-up freshness 10m.
+- [x] D-RECOVERY-001 — fail-closed exceptional recovery; no support-agent override or invitation bypass.
+- [x] D-024/D-025 — account deletion and retention policy baselines.
+- [x] D-026 — scoped, encrypted, time-limited member export policy.
+- [x] D-021/D-023 — hybrid break-glass principles (dual control by default; constrained audited emergency exception).
+- [x] D-027 — free/no-cost-first provider evaluation and explicit approval before any paid/metered commitment.
+
+Remaining Phase 1 P0 work is evidence and operationalisation: legal/security hold governance; exact break-glass roles/duration/notification/reviewer SLAs; authorization/data-model/threat-model reconciliation; current provider capability and legal/privacy review; verified identity propagation; broad tenant isolation and concurrency tests; invitation atomicity; encrypted backup/restore; export/deletion; file access; quota/abuse and operational recovery; cost controls; and explicit Phase 1 exit acceptance.
+
+**Status:** policy baseline approved; Phase 1 remains open pending evidence and exit review. Phase 2 remains blocked. Candidate A is not selected.
