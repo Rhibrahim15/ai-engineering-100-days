@@ -227,3 +227,9 @@ The user approved member session limits of 12-hour idle / 7-day absolute, platfo
 ## D-RECOVERY-001 approval — 2 December 2026
 
 The user approved fail-closed exceptional recovery: if all registered recovery channels are lost and the identity provider cannot establish sufficiently strong ownership proof, account recovery is denied. Support-agent overrides using personal details, workspace knowledge, support messages, or invitation links are prohibited. Provider recovery capability verification and tests remain open. Legal/security hold governance, break-glass operating parameters, provider evaluation, and remaining proof-of-fit evidence also remain open. Phase 1 remains open; Phase 2 remains blocked pending explicit acceptance.
+
+## Phase 1 policy roundup — 2 December 2026
+
+The user approved all recommended Phase 1 policy decisions: invitation/provisioning (D-INV-001–007), MFA (D-ACC-001), session limits and step-up freshness (D-SESSION-001), fail-closed exceptional recovery (D-RECOVERY-001), account deletion/retention (D-024/D-025), member export (D-026), hybrid break-glass principles (D-021/D-023), and free/no-cost-first provider constraints (D-027).
+
+This approval closes the outstanding policy-approval portion of the review; it does not close the technical/provider evidence gate. Legal/security hold governance and operational break-glass parameters still require precise runbooks. Provider selection, identity/session enforcement, broader authorization/isolation tests, invitations, backup/restore, export/deletion, file access, quota/abuse and operational recovery evidence remain outstanding. Candidate A remains unselected. **Phase 1 remains open; Phase 2 remains blocked pending evidence review and explicit Phase 1 exit acceptance.**
