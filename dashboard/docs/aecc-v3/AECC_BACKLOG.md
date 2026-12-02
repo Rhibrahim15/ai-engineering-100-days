@@ -231,8 +231,8 @@ The original Phase 1 checklist remains open where it requires implementation, pr
 ## Phase 1 account lifecycle/recovery design progress — 2 December 2026
 
 - [x] Document account states, verified session lifecycle, email changes, recovery, compromise response, suspension, deletion, retention, audit, and required tests in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`.
-- [ ] Decide mandatory versus risk-based MFA and minimum assurance requirements.
-- [ ] Decide session idle/absolute expiry and reauthentication windows.
+- [x] Approve D-ACC-001: MFA mandatory for platform administrators; encouraged for members; step-up required for sensitive actions.
+- [ ] Decide session idle/absolute expiry and reauthentication windows, including step-up freshness.
 - [ ] Review exceptional recovery when all registered recovery channels are lost.
 - [ ] Verify identity-provider support for session revocation, verified-email claims, recovery, and identity deletion.
 - [ ] Review and explicitly accept the account lifecycle/recovery design.
