@@ -1,4 +1,3 @@
-
 import type {
   AccountId,
   WorkspaceId,
@@ -10,6 +9,7 @@ import {
 } from '../../domain/models/workspace.ts'
 
 import type {
+  AuthorizedWorkspaceScope,
   TrustedExecutionContext,
   WorkspaceRepositories,
 } from '../ports/workspace-access.ts'
@@ -19,6 +19,7 @@ export type WorkspaceAuthorizationResult =
       readonly allowed: true
       readonly accountId: AccountId
       readonly role: WorkspaceRole
+      readonly scope: AuthorizedWorkspaceScope
     }
   | {
       readonly allowed: false
@@ -37,6 +38,11 @@ export type WorkspaceAuthorizationResult =
  * - Repository queries must be scoped by both account and workspace.
  * - The returned records must match the requested scope.
  * - Workspace and membership invariants must pass.
+ *
+ * The returned scope is created only after all checks succeed. Its brand
+ * prevents accidental construction by ordinary TypeScript callers; the
+ * trusted server and persistence adapter must still enforce authorization
+ * at runtime.
  */
 export async function authorizeWorkspace(
   context: TrustedExecutionContext | null,
@@ -86,9 +92,18 @@ export async function authorizeWorkspace(
     }
   }
 
+  const scope = Object.freeze({
+    accountId,
+    workspaceId: record.workspace.id,
+    membershipId: record.membership.id,
+    role: record.membership.role,
+    correlationId: context.correlationId,
+  }) as AuthorizedWorkspaceScope
+
   return {
     allowed: true,
     accountId,
     role: record.membership.role,
+    scope,
   }
 }
