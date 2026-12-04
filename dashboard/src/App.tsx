@@ -7,6 +7,7 @@ import agroLingoLogo from './assets/projects/agrolingo-logo.png'
 import agroChainXLogo from './assets/projects/agrochainx-logo.png'
 import hifzMateLogo from './assets/projects/hifzmate-logo.svg'
 import kxSanctuaryLogo from './assets/projects/kx-sanctuary-logo.svg'
+import { useWorkspaceClock } from './hooks/useWorkspaceClock'
 
 type IconName =
   | 'grid' | 'book' | 'calendar' | 'activity' | 'flask' | 'brain'
@@ -118,6 +119,7 @@ function WorkspaceLayout() {
 }
 
 function Overview() {
+  const { dateLabel, timeLabel, timeZone, greeting } = useWorkspaceClock()
   const pillars = [
     ['01', 'Computer Science & Mathematics', 'Foundations, algorithms, systems and mathematical reasoning'],
     ['02', 'Machine Learning & AI Engineering', 'Models, deep learning, NLP, LLMs and deployment'],
@@ -129,8 +131,31 @@ function Overview() {
   ]
   return <div className="page-stack">
     <div className="page-heading">
-      <div><div className="eyebrow">THURSDAY, 26 NOVEMBER 2026 Â· YOUR ENGINEERING SPACE</div><h1>Good afternoon.</h1><p className="page-subtitle">A place to develop your craft, investigate meaningful problems and turn ideas into working systems.</p></div>
-      <div className="heading-actions"><span className="local-badge"><span className="status-dot"/> Local workspace</span><button className="button button-primary" onClick={() => document.getElementById('today-focus')?.scrollIntoView({ behavior: 'smooth' })}><Icon name="plus" size={16}/> Plan today</button></div>
+      <div>
+        <div className="eyebrow">
+          {dateLabel.toUpperCase()} · YOUR ENGINEERING SPACE
+        </div>
+        <h1>{greeting}</h1>
+        <p className="page-subtitle">
+          A place to develop your craft, investigate meaningful problems and turn ideas into working systems.
+        </p>
+      </div>
+      <div className="heading-actions">
+        <span className="local-badge" title={`Local timezone: ${timeZone}`}>
+          <span className="status-dot" />
+          {timeLabel} · {timeZone}
+        </span>
+        <button
+          className="button button-primary"
+          onClick={() =>
+            document.getElementById('today-focus')?.scrollIntoView({
+              behavior: 'smooth',
+            })
+          }
+        >
+          <Icon name="plus" size={16} /> Plan today
+        </button>
+      </div>
     </div>
     <section className="welcome-panel">
       <div className="welcome-copy"><span className="welcome-kicker"><Icon name="spark" size={15}/> YOUR LONG-TERM ENGINEERING JOURNEY</span><h2>Learn with intention.<br/><em>Build with evidence.</em></h2><p>AECC brings your learning, research, problem-solving and engineering practice into one focused environment.</p><div className="welcome-actions"><a href="#today-focus" className="button button-light">Continue your day <Icon name="arrow" size={16}/></a><span className="welcome-note">100-day challenge Â· First development cycle</span></div></div>
