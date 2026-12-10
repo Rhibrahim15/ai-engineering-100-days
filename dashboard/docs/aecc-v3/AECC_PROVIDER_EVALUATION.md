@@ -1,6 +1,6 @@
 # AECC Provider and Infrastructure Evaluation v0.1
 
-**Status:** Preliminary desk-research snapshot dated 30 November 2026. This is an evaluation record, not a provider selection or implementation approval. Free-tier terms change; re-verify every plan and contract immediately before account setup or deployment.
+**Status:** Historical desk-research snapshot dated 30 November 2026. Candidate A was subsequently approved as AECC's implementation target on 10 December 2026 (D-028 / ADR-001), subject to D-027. The quota and plan details below are not current guarantees; re-verify every plan and contract immediately before account setup, resource creation, or deployment.
 
 ## 1. Governing constraint
 
@@ -67,9 +67,9 @@ Official provider sources consulted for this snapshot:
 
 **Candidate C — Cloudflare-native stack:** Cloudflare Pages + Workers + D1 + R2. Advantages: coherent edge platform and simple deployment topology. Risks: SQLite/D1 rather than Postgres, daily hard query quotas, R2 billing activation, and portability/migration work.
 
-None is selected. Candidate A is the leading option for deeper technical validation, not an approved choice.
+**Decision update — 10 December 2026:** Candidate A is approved as the implementation target, subject to D-027. This resolves the target architecture choice; it does not mean the stack is production-ready or that every provider capability has passed validation. Candidate B and C remain documented alternatives if Candidate A fails a mandatory gate.
 
-## 6. Required proof-of-fit before selection
+## 6. Required validation before production activation
 
 - Verify provider account eligibility, payment-card requirements, terms of service, data regions, subprocessors, and billing settings.
 - Confirm free-tier overage behaviour and ensure no automatic paid upgrade or charge can occur.
@@ -94,4 +94,4 @@ None is selected. Candidate A is the leading option for deeper technical validat
 
 ## 8. Next step
 
-Build a weighted comparison and run a disposable proof-of-fit only after the user approves the candidate shortlist. No production account, paid plan, billing method, database, or provider integration is to be created as part of this document.
+Implement the Candidate A adapter foundation locally and verify each provider-specific capability against the mandatory gates. Revalidate current terms, free quotas, card/billing requirements, overage behaviour, data region, privacy and recovery before creating or enabling resources. No payment method, paid plan, automatic upgrade, billable overage, production data, or production deployment is authorised by this document. R2 remains excluded pending its own explicit billing/no-charge review.

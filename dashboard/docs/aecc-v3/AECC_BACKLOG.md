@@ -45,7 +45,9 @@ Priority: **P0** = prerequisite/safety gate; **P1** = core delivery; **P2** = la
 - [ ] Define AI context boundaries, secure provider secrets, member quotas, platform spending caps, and emergency disable.
 - [ ] Record Architecture Decision Records; do not assume another project's provider choice.
 
-## Phase 2 — Core application and data foundation (P0) — ACTIVE, provider-neutral foundation first
+## Phase 2 — Core application and data foundation (P0) — ACTIVE, Candidate A implementation target
+
+**Architecture decision:** D-028 / ADR-001 approves Cloudflare Pages + Workers, Neon PostgreSQL, and Better Auth as the implementation target, subject to D-027. Implement behind provider adapters. Local and synthetic-data work may proceed; production/member data, paid activation, R2, and deployment remain gated by current provider verification and P0 security/operational evidence.
 
 - [ ] Incrementally modularise app shell and routing.
 - [ ] Build an accessible, lightweight animated splash using the actual AECC logo; respect reduced-motion preferences.

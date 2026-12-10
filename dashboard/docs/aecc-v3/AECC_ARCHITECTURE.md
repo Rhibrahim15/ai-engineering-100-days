@@ -52,7 +52,7 @@ Trusted server boundary
   |-- audit, rate limits, monitoring
 ```
 
-The exact deployment topology and provider choices remain subject to Phase 2 P0 provider validation and a separate explicit selection decision. Do not assume a specific backend, database, auth provider, or hosting platform.
+The implementation target is recorded in `AECC_ADR_001_CANDIDATE_A_IMPLEMENTATION_TARGET.md`: Cloudflare Pages + Workers, Neon PostgreSQL, and Better Auth, with R2 excluded pending a separate no-charge/billing review. This target decision does not waive Phase 2 P0 provider validation, security, privacy, backup, recovery, or release gates. Provider-specific code must remain behind adapters; do not let domain/application logic depend on vendor SDK types.
 
 Account lifecycle, verified-session recovery, suspension, deletion, and retention requirements are specified in `AECC_ACCOUNT_LIFECYCLE_AND_RECOVERY.md`. Invitation policy and atomic provisioning requirements are specified in `AECC_INVITATION_REDEMPTION_AND_WORKSPACE_PROVISIONING.md`. These are accepted provider-neutral policy/design baselines, not implementation evidence or provider selections.
 
@@ -165,7 +165,7 @@ Before selecting a provider, compare viable options using:
 - Affordability and cost governance: no paid activation without explicit user approval; budget caps, per-member quotas, alerts, rate limits, and kill switches for metered services.
 - Deployment fit and environment support.
 
-The preliminary provider comparison is documented in `AECC_PROVIDER_EVALUATION.md` v0.1. Candidate A is currently the leading option for deeper validation only; no provider is selected. No backend, database, authentication, or hosting provider is selected by this architecture. A provider selected for another project must not be assumed. Under D-027, compare free/no-cost options first. A free tier is acceptable only if its security, privacy, reliability, data export, and operational constraints are understood; never rely on a nominally free tier whose overage or automatic upgrade can create an unapproved charge. Do not enable paid services without the user's explicit prior approval and a cost estimate.
+Provider selection is resolved by D-028 and ADR-001: Candidate A (Cloudflare Pages + Workers, Neon PostgreSQL, Better Auth) is AECC's approved implementation target. The decision is not production-readiness approval. R2 remains optional and excluded until its billing activation, card requirement, overage behaviour, and hard no-charge boundary are verified. Revalidate current provider terms, quotas, regions, subprocessors, privacy, export/deletion, backup/restore and billing behaviour before creating or enabling each resource. No paid plan, payment method, automatic upgrade, billable overage, production data, or production deployment is authorised without separate explicit approval. Maintain provider-neutral domain/application contracts and isolate vendor-specific behaviour behind adapters.
 
 ## 8. Invitation and workspace provisioning boundary
 

@@ -1,6 +1,6 @@
 # AECC Provider Scorecard and Proof-of-Fit Plan v0.1
 
-**Status:** Provisional desk-research scorecard, 30 November 2026. The user approved a narrowly scoped disposable Candidate A proof-of-fit on 30 November 2026. This is not a provider selection, production deployment, billing approval, or production-readiness finding.
+**Status:** Historical provisional scorecard, 30 November 2026. Candidate A was approved as AECC's implementation target on 10 December 2026 (D-028 / ADR-001), subject to D-027. The scorecard and disposable proof-of-fit remain supporting evidence, not production-readiness or billing approval.
 
 ## 1. Decision boundary
 
@@ -139,4 +139,13 @@ Important limitations:
 
 ### Scorecard treatment
 
-Do not automatically increase the aggregate candidate score from this single test. Record the result as positive POF evidence against the runtime-compatibility and narrow RLS-isolation criteria; revise numeric scores only after the remaining comparable tests and evidence review. Candidate A remains the leading proof-of-fit candidate, not an approved production stack.
+Do not automatically increase the aggregate candidate score from this single test. Record the result as positive POF evidence against the runtime-compatibility and narrow RLS-isolation criteria; revise numeric scores only after the remaining comparable tests and evidence review. The founder has since approved Candidate A as the implementation target; the historical scores are not a production-readiness rating.
+
+
+## 9. Implementation-target decision update — 10 December 2026
+
+The founder explicitly approved Candidate A as AECC's implementation target, subject to D-027. The selected target is Cloudflare Pages + Cloudflare Workers + Neon PostgreSQL + Better Auth. R2 remains optional and is excluded from the initial implementation until its billing activation, payment-card requirement, overage behaviour, and hard no-charge boundary are independently verified.
+
+The 1 December 2026 disposable proof-of-fit remains limited to its synthetic identity and tested RLS scenarios (14/14 reported checks). It does not prove the production authentication-to-database identity path, successful own-tenant writes across the application, broad concurrency/pool isolation, revocation races, backup/restore, export/deletion, file access, quota exhaustion, or operational recovery.
+
+Implementation may proceed behind provider adapters and with local/synthetic data. Live production/member capabilities remain blocked until the relevant P0 gates are evidenced and accepted. No payment method, paid plan, automatic upgrade, billable overage, production domain/data, or public deployment is authorised. See ADR-001 and D-028.

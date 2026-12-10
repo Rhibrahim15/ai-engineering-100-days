@@ -227,3 +227,32 @@ Start with provider-neutral foundations only: inspect the current dashboard stru
 Provider comparison and free-tier revalidation; identity-provider verification; server-session-to-request-principal propagation; full tenant authorization and write/concurrency/pool tests; atomic invitation provisioning; recovery/session/step-up/revocation tests; backup/restore; export/deletion; file access; quota/abuse; operational recovery; legal/security-hold and break-glass runbooks; RPO/RTO and cost controls. Candidate A remains a POF candidate, not a selected provider. No production/member data, provider selection, paid activation, payment method, automatic upgrade, or unapproved metered service is authorised.
 
 **Next task:** Phase 2 / Task 2.1 — inspect and map the existing dashboard modules and current domain concepts, then define the provider-neutral domain model and validation contract. Do not begin live authentication or database integration yet.
+
+
+## Candidate A implementation-target approval — 10 December 2026
+
+The founder explicitly approved Candidate A as AECC's implementation target, subject to D-027. Record D-028 and ADR-001 as authoritative. Target: Cloudflare Pages + Cloudflare Workers + Neon PostgreSQL + Better Auth. R2 is optional and excluded until its payment-card/billing activation, overage, and no-charge boundary are independently verified.
+
+### Verified local baseline reported by the user
+
+- Branch: `work/aecc-personal-workspace-v3`.
+- HEAD: `50df755` (`docs(aecc): record scope-bound repository contract`); branch was up to date with origin.
+- Preserved uncommitted changes: `day01/README.md`, `day01/notes.md`, and `day01/reflection.md`. Do not reset, clean, stash, or overwrite these without the user's instruction.
+- From the dashboard directory, `npm test`: 58 passed, 0 failed.
+- `npm run lint`: 0 warnings, 0 errors.
+- `npm run build`: successful.
+- The initial `Set-Location .\dashboard` failed because the user was already inside the dashboard directory; subsequent checks ran successfully from the current directory.
+
+### Immediate implementation sequence
+
+1. Implement the provider-neutral trusted request principal, workspace authorization, repository ports and transaction/unit-of-work contract.
+2. Define server/runtime package boundary and Worker entry without disturbing the existing Vite dashboard or challenge automation.
+3. Add Better Auth behind an auth/session adapter; map verified sessions to immutable internal account IDs and preserve approved session/recovery/step-up policy.
+4. Add Neon migrations and a transaction adapter through the supported Worker connectivity path; verify Hyperdrive/driver transaction pinning and parameterized transaction-local identity.
+5. Add least-privilege runtime role, forced RLS, scoped repositories and integration tests.
+6. Prove own-tenant writes, cross-tenant denial, concurrency/pool reuse, revocation races, rollback and identity cleanup.
+7. Complete backup/restore, export/deletion, quota, privacy, region, monitoring, recovery and incident gates before production activation.
+
+### Non-authorisations and safety gates
+
+D-027 remains binding. No payment method, paid plan, automatic upgrade, billable overage, R2 activation, production domain/data, member onboarding, or public deployment is authorised. Revalidate current provider terms, free quotas, region, privacy, billing and no-cost boundaries before creating or enabling each resource. The disposable POF result (14/14) is narrow evidence only, not production isolation proof. Do not mark tasks complete without implementation and test evidence.
